@@ -13,7 +13,7 @@ knitr::opts_chunk$set(echo = TRUE)
 ## Tentative Project Title
 Social Determinants of Health and HIV Outcomes in the U.S.
 
-## Group Members & UNIs: 
+## Group Members & UNIs
 * Madeline Sharp (mts2203)
 * Ali Early (ase2146)
 * Amitra Hoq (anh2179) 
