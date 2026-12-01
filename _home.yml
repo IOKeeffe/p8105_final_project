@@ -1,0 +1,23 @@
+output_dir: "."
+name: "prep-mental-health-kenya"
+output_dir: "."
+site: rmarkdown::default_site
+output:
+  html_document:
+    theme: cerulean
+    includes:
+      in_header: header.html
+      after_body: footer.html
+navbar:
+  title: ""
+  left:
+    - text: "Home"
+      icon: fa-home
+      href: index.html
+  right:
+    - text: "Data"
+      href: index.html
+    - text: "Exploratory Analysis"
+      href: index.html
+    - text: "Report"
+      href: index.html

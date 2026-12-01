@@ -1,0 +1,16 @@
+---
+title: "PrEP Adherence & Depressive Symptoms in Western Kenya"
+author: "Ian O'Keeffe, Madeline Sharp, Amitra Hoq, Ali Early"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+---
+
+
+```{r setup, include=FALSE}
+data = read.csv("./data/Repository_dataset_limited.csv")
+```
+
+## Welcome to our site
+Opening text
