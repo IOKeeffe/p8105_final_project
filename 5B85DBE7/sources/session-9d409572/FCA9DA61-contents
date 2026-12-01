@@ -1,5 +1,5 @@
 ---
-title: "Exploratory Analysis"
+title: "Exploratory Data Analysis"
 output:
   html_document:
     theme: yeti
@@ -10,8 +10,10 @@ output:
 ### Section 1
 How are moderate-to-severe depressive symptom status associated with PrEP adherence in the past 7 days? 
 
+
 ### Section 2
 How do PHQ-9 item scores impact PrEP adherence in the past 7 days? 
+
 
 ### Section 3
 How do other HIV risk exposures impact PrEP adherence in the past 7 days?

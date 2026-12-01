@@ -1,0 +1,31 @@
+---
+title: "Depressive Symptoms and PrEP Adherence Among Young Women in Western Kenya"
+output:
+  html_document:
+    theme: yeti
+    toc: true
+    toc_float: true
+---
+
+<br>
+
+```{r setup, include=FALSE}
+data = read.csv("./data/Repository_dataset_limited.csv")
+```
+
+## Relationship between Mental Health Status and PrEP Adherence
+Oral pre-exposure prophylaxis (PrEP) adherence among young women aged 18-24 in Western Kenya is shaped by mental health conditions and social determinants of health (SDoH).[Ali will conduct a mini lit review to add content here]. This analysis examines how depressive symptoms and individual-level characteristics shape oral PrEP adherence in the last 7 days.
+
+<br>
+
+## Group Members & UNIs
+* Madeline Sharp (mts2203)
+* Ali Early (ase2146)
+* Amitra Hoq (anh2179) 
+* Ian Okeeffe (imo2121)
+
+<br>
+
+link to report
+link to screencast
+link to github repo

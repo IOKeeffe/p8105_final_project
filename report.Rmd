@@ -8,4 +8,55 @@ output:
 ---
 
 <br>
+
+## Motivation 
+Our team brings academic and professional interest in infectious disease epidemiology, mental health, and global health, supported by prior coursework and/or research experience across these topic areas. We are particularly interested in the relationship between depressive symptom status and PrEP adherence. Given this focus, our final project examines the factors influencing PrEP adherence among young women in Western Kenya. Our goal is to deepen our understanding of how depressive symptoms interact with potential barriers to inform future global interventions.
+
 <br>
+
+## Related Work
+Anything that inspired you, such as a paper, a web site, or something we discussed in class. 
++ Could someone add something here that stood out to them?
+
+<br>
+
+## Initial Questions
+What questions are you trying to answer? How did these questions evolve over the course of the project? What new questions did you consider in the course of your analysis?
+
+#### Present Research Questions
+**Among young women aged 18-24 in Western Kenya, how are depressive symptoms (measured by the PHQ-9) associated with PrEP adherence in the past 7 days?**
+* How are moderate-to-severe depressive symptom status associated with PrEP adherence in the past 7 days?
+* How do PHQ-9 item scores impact PrEP adherence in the past 7 days? 
+* How do other HIV risk exposures impact PrEP adherence in the past 7 days?
+
+<br>
+
+
+## Data
+Source, scraping method, cleaning, etc.
+
+<br>
+
+### Exploratory Data Analysis
+Visualizations, summaries, and exploratory statistical analyses. Justify the steps you took, and show any major changes to your ideas.
+
+<br>
+
+## Additional Analysis
+If you undertake formal statistical analyses, describe these in detail
+
+<br>
+
+## Discussion
+What were your findings? Are they what you expect? What insights into the data can you make?
+
+<br>
+#### Limitations
+
+<br>
+
+#### Future Directions
+
+<br>
+
+## Conclusion

@@ -6,11 +6,11 @@ navbar:
     - text: "Home"
       href: index.html
   right:
-    - text: "Data"
+    - text: "Data Source"
       href: data.html
-    - text: "Exploratory Analysis"
+    - text: "EDA"
       href: analysis.html
-    - text: "Report"
+    - text: "Project Report"
       href: report.html
 output:
   html_document:
