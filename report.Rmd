@@ -1,5 +1,5 @@
 ---
-title: "Report"
+title: "Project Report"
 output:
   html_document:
     theme: yeti
@@ -23,8 +23,9 @@ Anything that inspired you, such as a paper, a web site, or something we discuss
 ## Initial Questions
 What questions are you trying to answer? How did these questions evolve over the course of the project? What new questions did you consider in the course of your analysis?
 
-#### Present Research Questions
+### Present Research Questions
 **Among young women aged 18-24 in Western Kenya, how are depressive symptoms (measured by the PHQ-9) associated with PrEP adherence in the past 7 days?**
+
 * How are moderate-to-severe depressive symptom status associated with PrEP adherence in the past 7 days?
 * How do PHQ-9 item scores impact PrEP adherence in the past 7 days? 
 * How do other HIV risk exposures impact PrEP adherence in the past 7 days?
@@ -32,8 +33,13 @@ What questions are you trying to answer? How did these questions evolve over the
 <br>
 
 
-## Data
-Source, scraping method, cleaning, etc.
+## Data Source and Cleaning
+
+#### Source
+
+#### Scraping Method
+
+#### Cleaning
 
 <br>
 
@@ -51,11 +57,8 @@ If you undertake formal statistical analyses, describe these in detail
 What were your findings? Are they what you expect? What insights into the data can you make?
 
 <br>
-#### Limitations
 
-<br>
-
-#### Future Directions
+### Limitations
 
 <br>
 
