@@ -1,5 +1,5 @@
 ---
-title: "PrEP Adherence and Depressive Symptoms Among Young Women in Western Kenya in 2026"
+title: "PrEP Adherence and Depressive Symptoms Among Young Women in Western Kenya (2023-2024)"
 output:
   html_document:
     theme: yeti
@@ -7,6 +7,7 @@ output:
     toc_float: true
 ---
 
+<br>
 
 ```{r setup, include=FALSE}
 data = read.csv("./data/Repository_dataset_limited.csv")
@@ -22,10 +23,14 @@ This analysis uses cross-sectional survey data (N=300) published publicly on (Dr
 <br>
 <br>
 
+![Map of Kenya](kenya.jpg)
+
+<br>
+<br>
 
 ## Research Questions
-**Overall:** Among young women aged 18-24 in Western Kenya, how are depressive symptoms (measured by the PHQ-9) associated with PrEP adherence in the past 7 days?
-1. How are moderate-to-severe depressive symptom status associated with PrEP adherence in the past 7 days? 
+**Our overall research question:** Among young women aged 18-24 in Western Kenya, how are depressive symptoms (measured by the PHQ-9) associated with PrEP adherence in the past 7 days?
+1. How are moderate-to-severe depressive symptom status associated with PrEP adherence in the past 7 days?
 2. How do PHQ-9 item scores impact PrEP adherence in the past 7 days? 
 3. How do other HIV risk exposures impact PrEP adherence in the past 7 days?
 
@@ -41,3 +46,9 @@ Our team shares professional and academic interest in infectious disease epidemi
 * Ali Early (ase2146)
 * Amitra Hoq (anh2179) 
 * Ian Okeeffe (imo2121)
+
+<br>
+<br>
+<br>
+
+## Screencast
