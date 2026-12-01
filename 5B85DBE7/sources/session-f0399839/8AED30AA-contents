@@ -12,9 +12,6 @@ output:
 data = read.csv("./data/Repository_dataset_limited.csv")
 ```
 
-<br>
-<br>
-
 ## About
 Oral pre-exposure prophylaxis (PrEP) adherence among young women aged 18-24 in Western Kenya is shaped by mental health conditions and social determinants of health (SDoH). This analysis examines how depressive symptoms and individual-level characteristics shape oral PrEP adherence in the last 7 days.
 
