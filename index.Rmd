@@ -9,7 +9,6 @@ output:
 
 <br>
 
-
 ```{r setup, include=FALSE}
 data = read.csv("./data/Repository_dataset_limited.csv")
 ```
@@ -18,29 +17,20 @@ data = read.csv("./data/Repository_dataset_limited.csv")
 Oral pre-exposure prophylaxis (PrEP) adherence among young women aged 18-24 in Western Kenya is shaped by mental health conditions and social determinants of health (SDoH). This analysis examines how depressive symptoms and individual-level characteristics shape oral PrEP adherence in the last 7 days.
 
 <br>
-<br>
 
 ## Data Source
-This analysis uses cross-sectional survey data (N=300) published publicly on (Dryad by Ouma & Graham, 2026)[https://datadryad.org/dataset/doi:10.5061/dryad.6q573n6b9?utm_source=chatgpt.com]. Participants were young women enrolled an randomized controlled trial at a study site in  Western Kenya through the Kenya Medical Research Institute from 2023 to 2024.
+This analysis uses cross-sectional survey data (N=300) published publicly on [Dryad by Ouma & Graham, 2026](https://datadryad.org/dataset/doi:10.5061/dryad.6q573n6b9?utm_source=chatgpt.com). Participants were young women enrolled an randomized controlled trial at a study site in  Western Kenya through the Kenya Medical Research Institute from 2023 to 2024.
 
-![Map of Kenya](kenya.jpg)
-
-<br>
 <br>
 
 ## Research Question
-**Among young women aged 18-24 in Western Kenya, how are depressive symptoms (measured by the PHQ-9) associated with PrEP adherence in the past 7 days?**
-* How are moderate-to-severe depressive symptom status associated with PrEP adherence in the past 7 days?
-* How do PHQ-9 item scores impact PrEP adherence in the past 7 days? 
-* How do other HIV risk exposures impact PrEP adherence in the past 7 days?
+** *Among young women aged 18-24 in Western Kenya, how are depressive symptoms (measured by the PHQ-9) associated with PrEP adherence in the past 7 days?**
+  * How are moderate-to-severe depressive symptom status associated with PrEP adherence in the past 7 days?
+  * How do PHQ-9 item scores impact PrEP adherence in the past 7 days? 
+  * How do other HIV risk exposures impact PrEP adherence in the past 7 days?
 
 <br>
-<br>
 
-## Motivation 
-Our team shares professional and academic interest in infectious disease epidemiology, mental health integration, and health systems, especially how mental health and structural and interpersonal factors affect HIV prevention. These intersecting topic areas resonated most strongly with our team, and therefore shaped our final project.
-<br>
-<br>
 ## Group Members & UNIs
 * Madeline Sharp (mts2203)
 * Ali Early (ase2146)
@@ -48,6 +38,10 @@ Our team shares professional and academic interest in infectious disease epidemi
 * Ian Okeeffe (imo2121)
 
 <br>
+
+## Motivation 
+Our team shares professional and academic interest in infectious disease epidemiology, mental health integration, and health systems, especially how mental health and structural and interpersonal factors affect HIV prevention. These intersecting topic areas resonated most strongly with our team, and therefore shaped our final project.
+
 <br>
 <br>
 
