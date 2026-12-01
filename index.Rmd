@@ -2,7 +2,7 @@
 title: "PrEP Adherence & Depressive Symptoms in Western Kenya"
 output:
   html_document:
-    theme: lumen
+    theme: yeti
     toc: true
     toc_float: true
 ---

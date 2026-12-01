@@ -1,0 +1,25 @@
+name: "prep-mental-health-kenya"
+output_dir: "."
+navbar:
+  title: ""
+  left:
+    - text: "Home"
+      icon: fa-home
+      href: index.html
+  right:
+    - text: "Data"
+      icon: fas fa-file-lines
+      href: index.html
+    - text: "Exploratory Analysis"
+      icon: fas laptop
+      href: index.html
+    - text: "Report"
+      href: index.html
+      icon: far fa-pen-to-square
+      
+output:
+  html_document:
+    theme: yeti
+    toc: true
+    toc_float: true
+    code_folding: hide
