@@ -2,7 +2,7 @@ Final Project Proposal
 ================
 
 - [Tentative Project Title](#tentative-project-title)
-- [Group Members & UNIs:](#group-members--unis)
+- [Group Members & UNIs](#group-members--unis)
 - [Motivation](#motivation)
 - [Final Deliverables](#final-deliverables)
 - [Anticipated Data Sources](#anticipated-data-sources)
@@ -12,9 +12,10 @@ Final Project Proposal
 
 ## Tentative Project Title
 
-Social Determinants of Health and HIV Outcomes in the U.S.
+Social Determinants of Health and HIV Outcomes Among Adolescent Girls
+and Young Women in Western Kenya in 2026
 
-## Group Members & UNIs:
+## Group Members & UNIs
 
 - Madeline Sharp (mts2203)
 - Ali Early (ase2146)
@@ -23,43 +24,33 @@ Social Determinants of Health and HIV Outcomes in the U.S.
 
 ## Motivation
 
-HIV outcomes across the U.S. are heavily influenced by social
-determinants of health (SDoH) and concurrent mental health conditions.
-Our team shares a strong professional and academic interest in
-infectious disease epidemiology, mental health integration, and health
-systems. These intersecting areas resonated most strongly with our team
-and ultimately shaped our choice of topic for this project.
+HIV outcomes are heavily influenced by social determinants of health
+(SDoH) and concurrent mental health conditions. Our team shares a strong
+professional and academic interest in infectious disease epidemiology,
+mental health integration, and health systems. These intersecting areas
+resonated most strongly with our team and ultimately shaped our choice
+of topic for this project.
 
 ## Final Deliverables
 
 Website hosted via GitHub.
 
-- 4-5 figures, including geospatial/GIS maps of regional disparities,
-  box plots, etc.
+- 4-5 figures, including box plots, etc.
 - A written report detailing our findings.
 - A screencast overviewing the project.
 
 ## Anticipated Data Sources
 
-- Datasets: Centers for Disease Control and Prevention (CDC) –
-  Behavioral and Clinical Characteristics of Persons with Diagnosed HIV
-  Infection; HIV Risk, Prevention, and Testing Behaviors Among Men Who
-  Have Sex with Men; HIV Risk, Prevention, and Testing Behaviors Among
-  Persons Who Inject Drugs
-- Variables: Regional identifiers, SDoH indicators, behavioral health
-  metrics, clinical outcomes (antiretroviral therapy adherence, viral
-  suppression).
+- Datasets: Evaluation of depressive symptoms, HIV vulnerability and
+  oral PrEP use and adherence among adolescent girls and young women in
+  Western Kenya: A cross-sectional study
+- Variables: SDoH indicators, HIV outcomes
 
 ## Planned Analyses, Visualizations, & Coding Challenges
 
 - Data Cleaning & EDA: Cleaning using tidyverse to handle datasets,
   adjust survey indicators, manage missingness, etc.
-
-- Geospatial & Statistical Viz: Utilizing leaflet or ggplot2 spatial
-  layers to visualize regional disparities.
-
 - Anticipated Challenges:
-
   1.  Coordinating simultaneous code contributions as a collaborative
       team
   2.  Balancing deadlines alongside concurrent coursework and final exam

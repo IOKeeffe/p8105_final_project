@@ -1,13 +1,5 @@
-output_dir: "."
 name: "prep-mental-health-kenya"
 output_dir: "."
-site: rmarkdown::default_site
-output:
-  html_document:
-    theme: cerulean
-    includes:
-      in_header: header.html
-      after_body: footer.html
 navbar:
   title: ""
   left:
@@ -16,8 +8,18 @@ navbar:
       href: index.html
   right:
     - text: "Data"
+      icon: fas fa-file-lines
       href: index.html
     - text: "Exploratory Analysis"
+      icon: fas laptop
       href: index.html
     - text: "Report"
       href: index.html
+      icon: far fa-pen-to-square
+      
+output:
+  html_document:
+    theme: lumen
+    toc: true
+    toc_float: true
+    code_folding: hide
