@@ -1,5 +1,5 @@
 ---
-title: "PrEP Adherence & Depressive Symptoms in Western Kenya"
+title: "PrEP Adherence and Depressive Symptoms Among Young Women in Western Kenya in 2026"
 output:
   html_document:
     theme: yeti
@@ -12,5 +12,23 @@ output:
 data = read.csv("./data/Repository_dataset_limited.csv")
 ```
 
-## Welcome to our site
-Opening text
+<br>
+<br>
+
+## Motivation 
+HIV outcomes are heavily influenced by social determinants of health (SDoH) and concurrent mental health conditions. Our team shares a strong professional and academic interest in infectious disease epidemiology, mental health integration, and health systems. These intersecting areas resonated most strongly with our team and ultimately shaped our choice of topic for this project.
+
+<br>
+<br>
+
+## Data Source
+
+
+<br>
+<br>
+
+## Group Members & UNIs
+* Madeline Sharp (mts2203)
+* Ali Early (ase2146)
+* Amitra Hoq (anh2179) 
+* Ian Okeeffe (imo2121)
