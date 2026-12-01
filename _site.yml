@@ -7,11 +7,11 @@ navbar:
       href: index.html
   right:
     - text: "Data"
-      href: index.html
+      href: data.html
     - text: "Exploratory Analysis"
-      href: index.html
+      href: analysis.html
     - text: "Report"
-      href: index.html
+      href: report.html
 output:
   html_document:
     theme: yeti
