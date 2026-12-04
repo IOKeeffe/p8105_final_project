@@ -11,10 +11,7 @@ Madeline Sharp
 # loading the CSV data
 kenya_df = 
   read_csv(
-    file = paste0(
-      "/Users/madelinesharp/Documents/Edification/Work/CUMC/",
-      "Courses (2026-2028)/Fall 2026/BISTP8105/Final/Sources/",
-      "Repository_dataset_limited.csv"), 
+    file = ("data/Repository_dataset_limited.csv"), 
     na = c("", "NA", ".")
     ) |>
   janitor::clean_names()

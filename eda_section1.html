@@ -369,10 +369,7 @@ div.tocify {
 <pre class="r"><code># loading the CSV data
 kenya_df = 
   read_csv(
-    file = paste0(
-      &quot;/Users/madelinesharp/Documents/Edification/Work/CUMC/&quot;,
-      &quot;Courses (2026-2028)/Fall 2026/BISTP8105/Final/Sources/&quot;,
-      &quot;Repository_dataset_limited.csv&quot;), 
+    file = (&quot;data/Repository_dataset_limited.csv&quot;), 
     na = c(&quot;&quot;, &quot;NA&quot;, &quot;.&quot;)
     ) |&gt;
   janitor::clean_names()
