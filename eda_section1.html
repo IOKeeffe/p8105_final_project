@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+<meta name="author" content="Madeline Sharp" />
+
+<meta name="date" content="2026-12-01" />
+
+<title>DS Final Project EDA Section 1</title>
+
+<script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/yeti.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<script src="site_libs/navigation-1.1/codefolding.js"></script>
+<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+<style type="text/css">
+.code-folding-btn { margin-bottom: 4px; }
+</style>
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html"></a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li>
+  <a href="data.html">Data Source</a>
+</li>
+<li>
+  <a href="analysis.html">Exploratory Data Analysis</a>
+</li>
+<li>
+  <a href="report.html">Project Report</a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+<div class="btn-group pull-right float-right">
+<button type="button" class="btn btn-default btn-xs btn-secondary btn-sm dropdown-toggle" data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span>Code</span> <span class="caret"></span></button>
+<ul class="dropdown-menu dropdown-menu-right" style="min-width: 50px;">
+<li><a id="rmd-show-all-code" href="#">Show All Code</a></li>
+<li><a id="rmd-hide-all-code" href="#">Hide All Code</a></li>
+</ul>
+</div>
+
+
+
+<h1 class="title toc-ignore">DS Final Project EDA Section 1</h1>
+<h4 class="author">Madeline Sharp</h4>
+<h4 class="date">2026-12-01</h4>
+
+</div>
+
+
+<div id="data-preparation-and-inspection" class="section level1">
+<h1>1. Data Preparation and Inspection</h1>
+<div id="loading-and-inspecting-the-csv-data" class="section level2">
+<h2>1.1 Loading and Inspecting the CSV Data</h2>
+<pre class="r"><code># loading the CSV data
+kenya_df = 
+  read_csv(
+    file = paste0(
+      &quot;/Users/madelinesharp/Documents/Edification/Work/CUMC/&quot;,
+      &quot;Courses (2026-2028)/Fall 2026/BISTP8105/Final/Sources/&quot;,
+      &quot;Repository_dataset_limited.csv&quot;), 
+    na = c(&quot;&quot;, &quot;NA&quot;, &quot;.&quot;)
+    ) |&gt;
+  janitor::clean_names()
+
+# examining the dataset&#39;s dimensions
+dim(kenya_df)</code></pre>
+<pre><code>## [1] 300  31</code></pre>
+<pre class="r"><code># examining dataset
+glimpse(kenya_df)</code></pre>
+<pre><code>## Rows: 300
+## Columns: 31
+## $ pt_id             &lt;chr&gt; &quot;50-001&quot;, &quot;50-002&quot;, &quot;50-003&quot;, &quot;50-004&quot;, &quot;50-005&quot;, &quot;5…
+## $ ever_preg         &lt;dbl&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1…
+## $ phq_1             &lt;dbl&gt; 0, 0, 0, 0, 0, 3, 0, 1, 2, 0, 2, 1, 0, 0, 0, 1, 0, 2…
+## $ phq_2             &lt;dbl&gt; 0, 0, 0, 0, 0, 0, 2, 1, 0, 1, 2, 1, 0, 0, 2, 1, 0, 1…
+## $ phq_3             &lt;dbl&gt; 0, 0, 0, 2, 0, 1, 0, 0, 2, 1, 3, 0, 3, 0, 1, 0, 1, 2…
+## $ phq_4             &lt;dbl&gt; 0, 3, 1, 0, 0, 2, 0, 1, 0, 0, 2, 1, 0, 0, 0, 0, 0, 1…
+## $ phq_5             &lt;dbl&gt; 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 2, 1, 2, 0, 1, 0, 0, 2…
+## $ phq_6             &lt;dbl&gt; 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0…
+## $ phq_7             &lt;dbl&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0…
+## $ phq_8             &lt;dbl&gt; 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0…
+## $ phq_9             &lt;dbl&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0…
+## $ phq_10            &lt;dbl&gt; 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1…
+## $ phq_11            &lt;dbl&gt; 1, 1, 1, 1, 2, 2, 1, 2, 2, 1, 2, 2, 2, 2, 1, 2, 2, 3…
+## $ under21           &lt;lgl&gt; FALSE, TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALS…
+## $ educatb           &lt;chr&gt; &quot;primary&quot;, &quot;post_primary&quot;, &quot;post_primary&quot;, &quot;primary&quot;…
+## $ marital           &lt;chr&gt; &quot;single&quot;, &quot;married&quot;, &quot;married&quot;, &quot;married&quot;, &quot;single&quot;,…
+## $ salaried          &lt;chr&gt; &quot;No&quot;, &quot;Yes&quot;, &quot;No&quot;, &quot;Yes&quot;, &quot;Yes&quot;, &quot;No&quot;, &quot;No&quot;, &quot;Yes&quot;, …
+## $ student           &lt;chr&gt; &quot;No&quot;, &quot;No&quot;, &quot;No&quot;, &quot;No&quot;, &quot;No&quot;, &quot;No&quot;, &quot;No&quot;, &quot;No&quot;, &quot;No&quot;…
+## $ parityf           &lt;chr&gt; &quot;Once&quot;, &quot;More than Once&quot;, &quot;Once&quot;, &quot;Once&quot;, &quot;Once&quot;, &quot;M…
+## $ risk              &lt;chr&gt; &quot;Dont Know&quot;, &quot;low&quot;, &quot;low&quot;, &quot;low&quot;, &quot;low&quot;, &quot;low&quot;, &quot;low…
+## $ mult_partners     &lt;chr&gt; &quot;Yes&quot;, &quot;NO&quot;, &quot;Yes&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;N…
+## $ ptner_age         &lt;chr&gt; &quot;&lt;25 years&quot;, &quot;≥25 years&quot;, &quot;≥25 years&quot;, &quot;≥25 years&quot;, …
+## $ partner_positivef &lt;chr&gt; &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;Not…
+## $ condomlessf       &lt;chr&gt; &quot;NO&quot;, &quot;YES&quot;, &quot;YES&quot;, &quot;NO&quot;, &quot;YES&quot;, &quot;YES&quot;, &quot;YES&quot;, &quot;YES&quot;…
+## $ pepf              &lt;chr&gt; &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;…
+## $ stif              &lt;chr&gt; &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;…
+## $ ipvf              &lt;chr&gt; &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;YES&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;YES&quot;, &quot;N…
+## $ trans_sexf        &lt;chr&gt; &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;…
+## $ prep_usef         &lt;chr&gt; &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;…
+## $ depressiveb       &lt;dbl&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0…
+## $ adherenceb        &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, &quot;Yes&quot;, NA, NA, &quot;No&quot;, &quot;Ye…</code></pre>
+</div>
+<div id="summarizing-the-dataset" class="section level2">
+<h2>1.2 Summarizing the Dataset</h2>
+<p>The dataset comprised 300 participants and 31 variables. Variables
+included pt_id, ever_preg, phq_1, phq_2, phq_3, phq_4, phq_5, phq_6,
+phq_7, phq_8, phq_9, phq_10, phq_11, under21, educatb, marital,
+salaried, student, parityf, risk, mult_partners, ptner_age,
+partner_positivef, condomlessf, pepf, stif, ipvf, trans_sexf, prep_usef,
+depressiveb, adherenceb. The primary exposure variable,
+<code>depressiveb</code>, was stored as numeric, while the outcome
+variable, <code>adherenceb</code>, was stored as character. These
+variables will be examined further to assess their distributions,
+completeness, and suitability for subsequent statistical analyses.</p>
+</div>
+</div>
+<div id="descriptive-analysis" class="section level1">
+<h1>2. Descriptive Analysis</h1>
+<div id="examining-depression-and-prep-adherence-distributions"
+class="section level2">
+<h2>2.1 Examining Depression and PrEP Adherence Distributions</h2>
+<pre class="r"><code># examining moderate-to-severe depression and PrEP adherence statuses
+kenya_df |&gt;
+  select(depressiveb, adherenceb) |&gt;
+  mutate(
+    across(everything(), as.character)
+  ) |&gt;
+  pivot_longer(
+    cols = everything(),
+    names_to = &quot;variable&quot;,
+    values_to = &quot;category&quot;
+  ) |&gt;
+  filter(!is.na(category)) |&gt;
+  count(variable, category) |&gt;
+  group_by(variable) |&gt;
+  mutate(
+    percentage = n / sum(n) * 100
+  ) |&gt;
+  ungroup()</code></pre>
+<pre><code>## # A tibble: 4 × 4
+##   variable    category     n percentage
+##   &lt;chr&gt;       &lt;chr&gt;    &lt;int&gt;      &lt;dbl&gt;
+## 1 adherenceb  No          33       56.9
+## 2 adherenceb  Yes         25       43.1
+## 3 depressiveb 0          257       85.7
+## 4 depressiveb 1           43       14.3</code></pre>
+<pre class="r"><code># examining depression status by PrEP adherence status
+kenya_df |&gt;
+  count(depressiveb, adherenceb) |&gt;
+  group_by(depressiveb) |&gt;
+  mutate(
+    percentage = n / sum(n) * 100
+  ) |&gt;
+  ungroup()</code></pre>
+<pre><code>## # A tibble: 6 × 4
+##   depressiveb adherenceb     n percentage
+##         &lt;dbl&gt; &lt;chr&gt;      &lt;int&gt;      &lt;dbl&gt;
+## 1           0 No            27      10.5 
+## 2           0 Yes           23       8.95
+## 3           0 &lt;NA&gt;         207      80.5 
+## 4           1 No             6      14.0 
+## 5           1 Yes            2       4.65
+## 6           1 &lt;NA&gt;          35      81.4</code></pre>
+</div>
+<div id="summarizing-the-depression-and-prep-adherence-distributions"
+class="section level2">
+<h2>2.2 Summarizing the Depression and PrEP Adherence Distributions</h2>
+<p>Among the 300 participants, 14.3% (n = 43) had moderate-to-severe
+depressive symptoms, while 85.7% (n = 257) did not. PrEP adherence
+information was available for 58 participants. Of these, 43.1% (n = 25)
+were classified as adherent and 56.9% (n = 33) as non-adherent.</p>
+<p>When stratified by depressive symptom status, 46% of participants
+without moderate-to-severe depressive symptoms were adherent, compared
+with 25% of those with moderate-to-severe depressive symptoms.</p>
+<p>These findings suggest a potentially lower proportion of PrEP
+adherence among participants with moderate-to-severe depressive
+symptoms. However, only 8 participants with moderate-to-severe
+depressive symptoms had available adherence information, limiting the
+precision of this comparison.</p>
+</div>
+<div id="examining-missingness-and-prep-use" class="section level2">
+<h2>2.3 Examining Missingness and PrEP Use</h2>
+<pre class="r"><code># examining missingness across `depressiveb` and `adherenceb` variables
+kenya_df |&gt;
+  summarize(
+    missing_depression = sum(is.na(depressiveb)),
+    missing_adherence = sum(is.na(adherenceb))
+  )</code></pre>
+<pre><code>## # A tibble: 1 × 2
+##   missing_depression missing_adherence
+##                &lt;int&gt;             &lt;int&gt;
+## 1                  0               242</code></pre>
+<pre class="r"><code># examining PrEP use status
+kenya_df |&gt;
+  count(prep_usef) |&gt;
+  mutate(
+    percentage = n / sum(n) * 100
+  )</code></pre>
+<pre><code>## # A tibble: 2 × 3
+##   prep_usef     n percentage
+##   &lt;chr&gt;     &lt;int&gt;      &lt;dbl&gt;
+## 1 NO          242       80.7
+## 2 YES          58       19.3</code></pre>
+<pre class="r"><code># examining PrEP use by adherence status
+kenya_df |&gt;
+  count(prep_usef, adherenceb)</code></pre>
+<pre><code>## # A tibble: 5 × 3
+##   prep_usef adherenceb     n
+##   &lt;chr&gt;     &lt;chr&gt;      &lt;int&gt;
+## 1 NO        Yes            1
+## 2 NO        &lt;NA&gt;         241
+## 3 YES       No            33
+## 4 YES       Yes           24
+## 5 YES       &lt;NA&gt;           1</code></pre>
+</div>
+<div id="summarizing-missingness-and-prep-use" class="section level2">
+<h2>2.4 Summarizing Missingness and PrEP Use</h2>
+<p>There were no missing observations for <code>depressiveb</code>,
+whereas <code>adherenceb</code> had 242 missing observations (80.7%).
+Regarding PrEP use, 19.3% (n = 58) of participants reported using PrEP,
+while 80.7% (n = 242) reported not using PrEP.</p>
+<p>The cross-tabulation of PrEP use and adherence status revealed that
+57 participants reporting PrEP use had available adherence information,
+of whom 42.1% (n = 24) were adherent and 57.9% (n = 33) were
+non-adherent. Among participants reporting no PrEP use, 241 had missing
+adherence information, while 1 was classified as adherent.</p>
+<p>These findings suggest that adherence information was primarily
+available among participants reporting PrEP use. Two observations were
+inconsistent with this pattern: one participant reported no PrEP use but
+was classified as adherent, while another reported PrEP use but had
+missing adherence information. These observations will be considered
+when defining the analytical sample for the regression model.</p>
+</div>
+</div>
+<div id="analytical-sample-and-statistical-modeling"
+class="section level1">
+<h1>3. Analytical Sample and Statistical Modeling</h1>
+<div id="preparing-the-analytical-sample" class="section level2">
+<h2>3.1 Preparing the Analytical Sample</h2>
+<pre class="r"><code># defining the analytical sample
+prep_analysis_df =
+  kenya_df |&gt;
+  filter(
+    prep_usef == &quot;YES&quot;,
+    !is.na(adherenceb),
+    !is.na(depressiveb)
+  ) |&gt;
+  mutate(
+    adherence = case_when(
+      adherenceb == &quot;Yes&quot; ~ 1,
+      adherenceb == &quot;No&quot; ~ 0
+    )
+  )
+
+# examining analytical sample dimensions
+dim(prep_analysis_df)</code></pre>
+<pre><code>## [1] 57 32</code></pre>
+<pre class="r"><code># examining depression and adherence distributions
+prep_analysis_df |&gt;
+  count(depressiveb, adherence)</code></pre>
+<pre><code>## # A tibble: 4 × 3
+##   depressiveb adherence     n
+##         &lt;dbl&gt;     &lt;dbl&gt; &lt;int&gt;
+## 1           0         0    27
+## 2           0         1    22
+## 3           1         0     6
+## 4           1         1     2</code></pre>
+</div>
+<div id="summarizing-the-analytical-sample" class="section level2">
+<h2>3.2 Summarizing the Analytical Sample</h2>
+<p>The analytical sample comprised 57 participants who reported PrEP use
+and had complete information on depressive symptom status and adherence.
+Of these, 49 did not have moderate-to-severe depressive symptoms, while
+8 did. Overall, 24 participants were classified as adherent and 33 as
+non-adherent.</p>
+<p>When stratified by depressive symptom status, 44.9% of participants
+without moderate-to-severe depressive symptoms were adherent, compared
+with 25% of participants with moderate-to-severe depressive symptoms.
+These findings suggest a potentially lower proportion of PrEP adherence
+among participants experiencing moderate-to-severe depressive symptoms.
+However, the small number of participants in the latter group warrants
+caution when interpreting this difference.</p>
+</div>
+<div id="fitting-the-unadjusted-logistic-regression"
+class="section level2">
+<h2>3.3 Fitting the Unadjusted Logistic Regression</h2>
+<pre class="r"><code># fitting the unadjusted logistic regression model
+unadjusted_model =
+  glm(
+    adherence ~ depressiveb,
+    data = prep_analysis_df,
+    family = binomial(link = &quot;logit&quot;)
+  )
+
+# examining model results
+summary(unadjusted_model)</code></pre>
+<pre><code>## 
+## Call:
+## glm(formula = adherence ~ depressiveb, family = binomial(link = &quot;logit&quot;), 
+##     data = prep_analysis_df)
+## 
+## Coefficients:
+##             Estimate Std. Error z value Pr(&gt;|z|)
+## (Intercept)  -0.2048     0.2872  -0.713    0.476
+## depressiveb  -0.8938     0.8655  -1.033    0.302
+## 
+## (Dispersion parameter for binomial family taken to be 1)
+## 
+##     Null deviance: 77.592  on 56  degrees of freedom
+## Residual deviance: 76.415  on 55  degrees of freedom
+## AIC: 80.415
+## 
+## Number of Fisher Scoring iterations: 4</code></pre>
+</div>
+<div id="summarizing-the-unadjusted-logistic-regression"
+class="section level2">
+<h2>3.4 Summarizing the Unadjusted Logistic Regression</h2>
+<p>The unadjusted logistic regression examined the association between
+moderate-to-severe depressive symptoms and PrEP adherence among
+participants reporting PrEP use. The estimated regression coefficient
+for depressive symptom status was negative (β = −0.894), indicating
+lower estimated log-odds of adherence among participants with
+moderate-to-severe depressive symptoms compared with those without these
+symptoms.</p>
+<p>The association was not statistically significant (p = 0.302),
+providing insufficient evidence of an association between depressive
+symptom status and PrEP adherence in this sample. The standard error of
+the estimated coefficient (SE = 0.866) also indicates considerable
+uncertainty in the estimate.</p>
+<p>These findings suggest a potentially negative association between
+moderate-to-severe depressive symptoms and PrEP adherence. However,
+further examination using odds ratios and corresponding 95% confidence
+intervals is necessary to assess the magnitude and precision of the
+estimated association.</p>
+</div>
+<div id="estimating-the-odds-ratio-and-95-confidence-interval"
+class="section level2">
+<h2>3.5 Estimating the Odds Ratio and 95% Confidence Interval</h2>
+<pre class="r"><code># calculating odds ratios and 95% confidence intervals
+unadjusted_model |&gt;
+  tidy(
+    conf.int = TRUE,
+    exponentiate = TRUE
+  ) |&gt;
+  filter(term == &quot;depressiveb&quot;)</code></pre>
+<pre><code>## # A tibble: 1 × 7
+##   term        estimate std.error statistic p.value conf.low conf.high
+##   &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+## 1 depressiveb    0.409     0.866     -1.03   0.302   0.0561      1.98</code></pre>
+</div>
+<div id="summarizing-the-regression-results" class="section level2">
+<h2>3.6 Summarizing the Regression Results</h2>
+<p>The unadjusted logistic regression suggested that participants with
+moderate-to-severe depressive symptoms had lower odds of PrEP adherence
+compared with those without moderate-to-severe depressive symptoms (OR =
+0.41, 95% CI: 0.06–1.98). However, this association was not
+statistically significant (p = 0.302). The wide confidence interval
+indicates considerable uncertainty in the estimated association,
+potentially reflecting the small analytical sample and limited number of
+participants with moderate-to-severe depressive symptoms. Therefore,
+there is insufficient evidence to conclude that depressive symptom
+status is associated with PrEP adherence in this sample.</p>
+</div>
+</div>
+<div id="visualization-and-descriptive-comparison"
+class="section level1">
+<h1>4. Visualization and Descriptive Comparison</h1>
+<div id="prep-adherence-by-depression-status" class="section level2">
+<h2>4.1 PrEP Adherence by Depression Status</h2>
+<pre class="r"><code># summarizing adherence by depression status
+adherence_summary =
+  prep_analysis_df |&gt;
+  group_by(depressiveb) |&gt;
+  summarize(
+    total = n(),
+    adherent = sum(adherence == 1),
+    non_adherent = sum(adherence == 0),
+    adherence_percentage = mean(adherence == 1) * 100,
+    .groups = &quot;drop&quot;
+  ) |&gt;
+  mutate(
+    depression_status = case_when(
+      depressiveb == 0 ~ &quot;No moderate-to-severe symptoms&quot;,
+      depressiveb == 1 ~ &quot;Moderate-to-severe symptoms&quot;
+    )
+  ) |&gt;
+  select(
+    depression_status,
+    total,
+    adherent,
+    non_adherent,
+    adherence_percentage
+  )
+
+# displaying a reader-friendly table
+adherence_summary |&gt;
+  knitr::kable(
+    col.names = c(
+      &quot;Depression Status&quot;,
+      &quot;Total Participants&quot;,
+      &quot;Adherent&quot;,
+      &quot;Non-adherent&quot;,
+      &quot;Adherence (%)&quot;
+    ),
+    caption = &quot;PrEP adherence by depressive symptom status&quot;,
+    digits = 1,
+    align = &quot;lrrrr&quot;
+  )</code></pre>
+<table>
+<caption>PrEP adherence by depressive symptom status</caption>
+<colgroup>
+<col width="36%" />
+<col width="22%" />
+<col width="10%" />
+<col width="15%" />
+<col width="16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Depression Status</th>
+<th align="right">Total Participants</th>
+<th align="right">Adherent</th>
+<th align="right">Non-adherent</th>
+<th align="right">Adherence (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">No moderate-to-severe symptoms</td>
+<td align="right">49</td>
+<td align="right">22</td>
+<td align="right">27</td>
+<td align="right">44.9</td>
+</tr>
+<tr class="even">
+<td align="left">Moderate-to-severe symptoms</td>
+<td align="right">8</td>
+<td align="right">2</td>
+<td align="right">6</td>
+<td align="right">25.0</td>
+</tr>
+</tbody>
+</table>
+<pre class="r"><code># preparing adherence proportions by depression status
+adherence_plot_df =
+  prep_analysis_df |&gt;
+  mutate(
+    depression_status = case_when(
+      depressiveb == 0 ~ &quot;No moderate-to-severe symptoms&quot;,
+      depressiveb == 1 ~ &quot;Moderate-to-severe symptoms&quot;
+    ),
+    adherence_status = case_when(
+      adherence == 1 ~ &quot;Adherent&quot;,
+      adherence == 0 ~ &quot;Non-adherent&quot;
+    )
+  ) |&gt;
+  count(depression_status, adherence_status) |&gt;
+  group_by(depression_status) |&gt;
+  mutate(
+    percentage = n / sum(n) * 100
+  ) |&gt;
+  ungroup()
+
+# creating a 100% stacked bar plot
+adherence_plot_df |&gt;
+  ggplot(
+    aes(
+      x = depression_status,
+      y = percentage,
+      fill = adherence_status
+    )
+  ) +
+  geom_col(width = 0.6) +
+  geom_text(
+    aes(label = paste0(round(percentage, 1), &quot;%&quot;)),
+    position = position_stack(vjust = 0.5),
+    size = 4
+  ) +
+  scale_y_continuous(
+    labels = scales::label_percent(scale = 1),
+    limits = c(0, 100),
+    expand = expansion(mult = c(0, 0.02))
+  ) +
+  scale_fill_viridis_d() +
+  labs(
+    title = &quot;PrEP Adherence by Depressive Symptom Status&quot;,
+    x = &quot;Depressive Symptom Status&quot;,
+    y = &quot;Participants (%)&quot;,
+    fill = &quot;Adherence Status&quot;
+  )</code></pre>
+<p><img src="eda_section1_files/figure-html/visualizing_statuses-1.png" alt="" width="90%" /></p>
+<pre class="r"><code># creating forest plot of unadjusted odds ratio
+unadjusted_model |&gt;
+  tidy(conf.int = TRUE, exponentiate = TRUE) |&gt;
+  filter(term == &quot;depressiveb&quot;) |&gt;
+  mutate(term = &quot;Moderate-to-severe depressive symptoms&quot;) |&gt;
+  ggplot(aes(x = estimate, y = term)) +
+  geom_vline(xintercept = 1, linetype = &quot;dashed&quot;, colour = &quot;grey50&quot;) +
+  geom_errorbar(
+    aes(xmin = conf.low, xmax = conf.high),
+    width = 0.15,
+    orientation = &quot;y&quot;
+) +
+  geom_point(size = 3, colour = &quot;#287C8E&quot;) +
+  scale_x_log10() +
+  labs(
+    title = &quot;Association Between Depressive Symptoms and PrEP Adherence&quot;,
+    x = &quot;Odds Ratio (log scale)&quot;,
+    y = NULL
+  )</code></pre>
+<p><img src="eda_section1_files/figure-html/visualizing_statuses-2.png" alt="" width="90%" /></p>
+</div>
+<div id="summarizing-the-visualizations" class="section level2">
+<h2>4.2 Summarizing the Visualizations</h2>
+<p>Among the 57 participants, 49 did not have moderate-to-severe
+depressive symptoms, while 8 did. The descriptive table shows that 22 of
+the 49 participants without moderate-to-severe symptoms were adherent
+(44.9%), compared with 2 of the 8 participants with moderate-to-severe
+symptoms (25.0%).</p>
+<p>The 100% stacked bar plot illustrates this difference in adherence
+distributions, with non-adherence more common among participants with
+moderate-to-severe depressive symptoms (75.0% versus 55.1%).</p>
+<p>The forest plot presents the corresponding unadjusted logistic
+regression estimate. Participants with moderate-to-severe depressive
+symptoms had lower estimated odds of PrEP adherence (OR = 0.41, 95% CI:
+0.06–1.98). However, this association was not statistically significant
+(p = 0.302).</p>
+<p>Overall, the findings suggest a potentially negative association
+between moderate-to-severe depressive symptoms and PrEP adherence,
+although substantial uncertainty remains due to the small number of
+participants with depressive symptoms.</p>
+</div>
+</div>
+<div id="adjusted-statistical-analysis" class="section level1">
+<h1>5. Adjusted Statistical Analysis</h1>
+<div id="examining-potential-confounding-variables"
+class="section level2">
+<h2>5.1 Examining Potential Confounding Variables</h2>
+<pre class="r"><code># selecting potential confounding variables
+candidate_confounders_df =
+  prep_analysis_df |&gt;
+  select(
+    under21,
+    educatb,
+    marital,
+    salaried,
+    student,
+    parityf,
+    risk,
+    mult_partners,
+    ptner_age,
+    partner_positivef,
+    condomlessf,
+    pepf,
+    stif,
+    ipvf,
+    trans_sexf
+  )
+
+# examining distributions and missingness
+candidate_confounders_df |&gt;
+  mutate(
+    across(everything(), as.character)
+  ) |&gt;
+  pivot_longer(
+    cols = everything(),
+    names_to = &quot;variable&quot;,
+    values_to = &quot;category&quot;
+  ) |&gt;
+  mutate(
+    category = replace_na(category, &quot;Missing&quot;)
+  ) |&gt;
+  count(variable, category) |&gt;
+  group_by(variable) |&gt;
+  mutate(
+    percentage = n / sum(n) * 100
+  ) |&gt;
+  ungroup()</code></pre>
+<pre><code>## # A tibble: 35 × 4
+##    variable      category         n percentage
+##    &lt;chr&gt;         &lt;chr&gt;        &lt;int&gt;      &lt;dbl&gt;
+##  1 condomlessf   NO              21       36.8
+##  2 condomlessf   YES             36       63.2
+##  3 educatb       post_primary    44       77.2
+##  4 educatb       primary         13       22.8
+##  5 ipvf          NO              48       84.2
+##  6 ipvf          YES              9       15.8
+##  7 marital       married         15       26.3
+##  8 marital       single          42       73.7
+##  9 mult_partners NO              44       77.2
+## 10 mult_partners Yes             13       22.8
+## # ℹ 25 more rows</code></pre>
+</div>
+<div id="summarizing-potential-confounding-variables"
+class="section level2">
+<h2>5.2 Summarizing Potential Confounding Variables</h2>
+<p>The distributions of potential confounding variables were examined
+among the 57 participants in the analytical sample. Several variables
+had reasonably represented categories, including age
+(<code>under21</code>), educational attainment (<code>educatb</code>),
+marital status (<code>marital</code>), employment status
+(<code>salaried</code>) and partner age (<code>ptner_age</code>). Other
+variables had relatively sparse categories, particularly previous PEP
+use (<code>pepf</code>), transactional sex (<code>trans_sexf</code>) and
+partner HIV-positive status (<code>partner_positivef</code>). For
+example, only one participant reported previous PEP use, while five
+reported having an HIV-positive partner.</p>
+<p>These findings highlight differences in the distribution and
+representation of potential confounding variables within the analytical
+sample. Variables with sparse categories may be unsuitable for inclusion
+in conventional multivariable logistic regression because of the risk of
+unstable estimates. Consequently, further consideration of the
+variables’ theoretical relevance, distributions and potential
+relationships with depressive symptom status and PrEP adherence is
+necessary before selecting an appropriate adjustment set.</p>
+</div>
+<div id="examining-potential-confounders-by-depression-status"
+class="section level2">
+<h2>5.3 Examining Potential Confounders by Depression Status</h2>
+<pre class="r"><code># examining candidate confounders by depression status
+prep_analysis_df |&gt;
+  select(
+    depressiveb,
+    under21,
+    educatb,
+    marital,
+    salaried,
+    student,
+    parityf,
+    risk,
+    mult_partners,
+    ptner_age,
+    partner_positivef,
+    condomlessf,
+    pepf,
+    stif,
+    ipvf,
+    trans_sexf
+  ) |&gt;
+  mutate(
+    across(
+      -depressiveb,
+      as.character
+    )
+  ) |&gt;
+  pivot_longer(
+    cols = -depressiveb,
+    names_to = &quot;variable&quot;,
+    values_to = &quot;category&quot;
+  ) |&gt;
+  count(variable, category, depressiveb) |&gt;
+  group_by(variable, depressiveb) |&gt;
+  mutate(
+    percentage = n / sum(n) * 100
+  ) |&gt;
+  ungroup()</code></pre>
+<pre><code>## # A tibble: 66 × 5
+##    variable    category     depressiveb     n percentage
+##    &lt;chr&gt;       &lt;chr&gt;              &lt;dbl&gt; &lt;int&gt;      &lt;dbl&gt;
+##  1 condomlessf NO                     0    17       34.7
+##  2 condomlessf NO                     1     4       50  
+##  3 condomlessf YES                    0    32       65.3
+##  4 condomlessf YES                    1     4       50  
+##  5 educatb     post_primary           0    37       75.5
+##  6 educatb     post_primary           1     7       87.5
+##  7 educatb     primary                0    12       24.5
+##  8 educatb     primary                1     1       12.5
+##  9 ipvf        NO                     0    41       83.7
+## 10 ipvf        NO                     1     7       87.5
+## # ℹ 56 more rows</code></pre>
+</div>
+<div id="summarizing-potential-confounders-by-depressive-symptom-status"
+class="section level2">
+<h2>5.4 Summarizing Potential Confounders by Depressive Symptom
+Status</h2>
+<p>The distribution of potential confounding variables differed across
+depressive symptom groups. Notably, participants with moderate-to-severe
+depressive symptoms were more likely to report having a partner aged
+under 25 years (87.5% versus 46.9%) and medium perceived HIV risk (62.5%
+versus 20.4%) compared with participants without moderate-to-severe
+depressive symptoms. All participants with moderate-to-severe depressive
+symptoms were single, compared with 69.4% of those without
+moderate-to-severe symptoms. Post-primary education was common in both
+groups (87.5% versus 75.5%), while employment status and reported
+intimate partner violence showed relatively similar distributions.</p>
+<p>Several variables also contained sparse categories, particularly
+marital status and partner age, which may create estimation difficulties
+if included in multivariable logistic regression. These descriptive
+findings identify potential differences in participant characteristics
+across depressive symptom groups but do not establish confounding.
+Further examination of their distributions by PrEP adherence status,
+alongside consideration of their theoretical and causal relevance, is
+necessary before selecting variables for adjustment.</p>
+</div>
+<div id="examining-potential-confounders-by-prep-adherence-status"
+class="section level2">
+<h2>5.5 Examining Potential Confounders by PrEP Adherence Status</h2>
+<pre class="r"><code># examining candidate confounders by adherence status
+prep_analysis_df |&gt;
+  select(
+    adherence,
+    under21,
+    educatb,
+    marital,
+    salaried,
+    student,
+    parityf,
+    risk,
+    mult_partners,
+    ptner_age,
+    partner_positivef,
+    condomlessf,
+    pepf,
+    stif,
+    ipvf,
+    trans_sexf
+  ) |&gt;
+  mutate(
+    across(
+      -adherence,
+      as.character
+    )
+  ) |&gt;
+  pivot_longer(
+    cols = -adherence,
+    names_to = &quot;variable&quot;,
+    values_to = &quot;category&quot;
+  ) |&gt;
+  count(variable, category, adherence) |&gt;
+  group_by(variable, adherence) |&gt;
+  mutate(
+    percentage = n / sum(n) * 100
+  ) |&gt;
+  ungroup()</code></pre>
+<pre><code>## # A tibble: 68 × 5
+##    variable    category     adherence     n percentage
+##    &lt;chr&gt;       &lt;chr&gt;            &lt;dbl&gt; &lt;int&gt;      &lt;dbl&gt;
+##  1 condomlessf NO                   0    11       33.3
+##  2 condomlessf NO                   1    10       41.7
+##  3 condomlessf YES                  0    22       66.7
+##  4 condomlessf YES                  1    14       58.3
+##  5 educatb     post_primary         0    25       75.8
+##  6 educatb     post_primary         1    19       79.2
+##  7 educatb     primary              0     8       24.2
+##  8 educatb     primary              1     5       20.8
+##  9 ipvf        NO                   0    27       81.8
+## 10 ipvf        NO                   1    21       87.5
+## # ℹ 58 more rows</code></pre>
+</div>
+<div id="summarizing-potential-confounders-by-prep-adherence-status"
+class="section level2">
+<h2>5.6 Summarizing Potential Confounders by PrEP Adherence Status</h2>
+<p>The distribution of potential confounding variables was compared
+between participants classified as adherent and non-adherent.
+Post-primary education was similarly prevalent among adherent and
+non-adherent participants (79.2% versus 75.8%), as was salaried
+employment (37.5% versus 42.4%). Reported intimate partner violence was
+somewhat more common among non-adherent participants (18.2% versus
+12.5%), while reported STI history was also more prevalent in this group
+(24.2% versus 8.3%). Multiple partnerships were reported by 27.3% of
+non-adherent participants compared with 16.7% of adherent
+participants.</p>
+<p>Other characteristics, including age, marital status and partner age,
+showed relatively similar distributions across adherence groups. These
+descriptive differences provide an initial understanding of participant
+characteristics potentially related to PrEP adherence. However, they do
+not establish independent associations or identify confounders. Variable
+selection for the adjusted model should therefore also consider
+theoretical relevance, potential causal relationships, temporal ordering
+and the limited sample size.</p>
+</div>
+<div id="selecting-variables-for-adjustment" class="section level2">
+<h2>5.7 Selecting Variables for Adjustment</h2>
+<pre class="r"><code># identifying variables selected for initial adjustment
+adjustment_variables =
+  prep_analysis_df |&gt;
+  select(
+    depressiveb,
+    adherence,
+    under21,
+    educatb
+  )
+
+# examining the selected variables
+glimpse(adjustment_variables)</code></pre>
+<pre><code>## Rows: 57
+## Columns: 4
+## $ depressiveb &lt;dbl&gt; 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0…
+## $ adherence   &lt;dbl&gt; 0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1…
+## $ under21     &lt;lgl&gt; FALSE, FALSE, TRUE, TRUE, FALSE, TRUE, TRUE, FALSE, FALSE,…
+## $ educatb     &lt;chr&gt; &quot;post_primary&quot;, &quot;primary&quot;, &quot;post_primary&quot;, &quot;post_primary&quot;,…</code></pre>
+<pre class="r"><code># examining completeness
+adjustment_variables |&gt;
+  summarize(
+    across(
+      everything(),
+      ~ sum(is.na(.x))
+    )
+  )</code></pre>
+<pre><code>## # A tibble: 1 × 4
+##   depressiveb adherence under21 educatb
+##         &lt;int&gt;     &lt;int&gt;   &lt;int&gt;   &lt;int&gt;
+## 1           0         0       0       0</code></pre>
+</div>
+<div id="summarizing-variable-selection-for-adjustment"
+class="section level2">
+<h2>5.8 Summarizing Variable Selection for Adjustment</h2>
+<p>Age (under21) and educational attainment (educatb) were selected as
+initial candidate adjustment variables based on their potential
+relevance to depressive symptom status and PrEP adherence. The resulting
+dataset contained 57 participants with complete information on
+depressive symptom status, PrEP adherence and both candidate adjustment
+variables. No additional observations were excluded due to missing
+data.</p>
+<p>Given the limited analytical sample and the small number of
+participants with moderate-to-severe depressive symptoms, a parsimonious
+adjustment strategy was prioritised. These variables were therefore
+retained for further assessment in the adjusted logistic regression
+model, subject to evaluation of model stability and the appropriateness
+of the proposed adjustment set.</p>
+</div>
+<div id="fitting-the-adjusted-logistic-regression"
+class="section level2">
+<h2>5.9 Fitting the Adjusted Logistic Regression</h2>
+<pre class="r"><code># fitting the adjusted logistic regression model
+adjusted_model =
+  glm(
+    adherence ~ depressiveb + under21 + educatb,
+    data = adjustment_variables,
+    family = binomial(link = &quot;logit&quot;)
+  )
+
+# examining adjusted model results
+summary(adjusted_model)</code></pre>
+<pre><code>## 
+## Call:
+## glm(formula = adherence ~ depressiveb + under21 + educatb, family = binomial(link = &quot;logit&quot;), 
+##     data = adjustment_variables)
+## 
+## Coefficients:
+##                Estimate Std. Error z value Pr(&gt;|z|)
+## (Intercept)     0.06988    0.42136   0.166    0.868
+## depressiveb    -1.03628    0.88887  -1.166    0.244
+## under21TRUE    -0.44787    0.56417  -0.794    0.427
+## educatbprimary -0.31378    0.66357  -0.473    0.636
+## 
+## (Dispersion parameter for binomial family taken to be 1)
+## 
+##     Null deviance: 77.592  on 56  degrees of freedom
+## Residual deviance: 75.606  on 53  degrees of freedom
+## AIC: 83.606
+## 
+## Number of Fisher Scoring iterations: 4</code></pre>
+</div>
+<div id="summarizing-the-adjusted-logistic-regression"
+class="section level2">
+<h2>5.10 Summarizing the Adjusted Logistic Regression</h2>
+<p>An adjusted logistic regression model was fitted to examine the
+association between moderate-to-severe depressive symptoms and PrEP
+adherence while accounting for age and educational attainment. The
+coefficient for depressive symptom status was negative (-1.036),
+suggesting lower log odds of PrEP adherence among participants with
+moderate-to-severe depressive symptoms after adjustment. However, this
+association was not statistically significant (p = 0.244).</p>
+<p>Neither age (p = 0.427) nor educational attainment (p = 0.636) was
+statistically significantly associated with PrEP adherence in the
+adjusted model. These findings should be interpreted cautiously given
+the small analytical sample and limited number of participants with
+moderate-to-severe depressive symptoms. Adjusted odds ratios and their
+corresponding 95% confidence intervals are examined in the subsequent
+analysis to quantify the magnitude and precision of these
+associations.</p>
+</div>
+<div id="estimating-adjusted-odds-ratios-and-95-confidence-intervals"
+class="section level2">
+<h2>5.11 Estimating Adjusted Odds Ratios and 95% Confidence
+Intervals</h2>
+<pre class="r"><code># calculating adjusted odds ratios and 95% confidence intervals
+adjusted_model |&gt;
+  tidy(
+    conf.int = TRUE,
+    exponentiate = TRUE
+  )</code></pre>
+<pre><code>## # A tibble: 4 × 7
+##   term           estimate std.error statistic p.value conf.low conf.high
+##   &lt;chr&gt;             &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+## 1 (Intercept)       1.07      0.421     0.166   0.868   0.469       2.50
+## 2 depressiveb       0.355     0.889    -1.17    0.244   0.0468      1.79
+## 3 under21TRUE       0.639     0.564    -0.794   0.427   0.205       1.91
+## 4 educatbprimary    0.731     0.664    -0.473   0.636   0.187       2.63</code></pre>
+</div>
+<div
+id="summarizing-the-adjusted-odds-ratios-and-95-confidence-intervals"
+class="section level2">
+<h2>5.12 Summarizing the Adjusted Odds Ratios and 95% Confidence
+Intervals</h2>
+<p>After adjustment for age and educational attainment, participants
+with moderate-to-severe depressive symptoms had lower estimated odds of
+PrEP adherence compared with participants without moderate-to-severe
+depressive symptoms (adjusted OR = 0.35, 95% CI: 0.05–1.79). However,
+this association was not statistically significant (p = 0.244).</p>
+<p>The adjusted odds ratio was slightly lower than the unadjusted
+estimate (OR = 0.41, 95% CI: 0.06–1.98), suggesting that adjustment
+modestly strengthened the estimated inverse association. Nevertheless,
+both confidence intervals included the null value of 1, indicating
+considerable uncertainty in the estimates.</p>
+<p>Age (adjusted OR = 0.64, 95% CI: 0.21–1.91, p = 0.427) and primary
+education (adjusted OR = 0.73, 95% CI: 0.19–2.63, p = 0.636) were also
+not statistically significantly associated with PrEP adherence. Overall,
+adjustment did not materially change the interpretation of the primary
+association, which remained negative but statistically inconclusive.</p>
+</div>
+<div id="comparing-unadjusted-and-adjusted-associations"
+class="section level2">
+<h2>5.13 Comparing Unadjusted and Adjusted Associations</h2>
+<pre class="r"><code># extracting unadjusted odds ratios
+unadjusted_results =
+  unadjusted_model |&gt;
+  tidy(
+    conf.int = TRUE,
+    exponentiate = TRUE
+  ) |&gt;
+  filter(term == &quot;depressiveb&quot;) |&gt;
+  mutate(model = &quot;Unadjusted&quot;)
+
+# extracting adjusted odds ratios
+adjusted_results =
+  adjusted_model |&gt;
+  tidy(
+    conf.int = TRUE,
+    exponentiate = TRUE
+  ) |&gt;
+  filter(term == &quot;depressiveb&quot;) |&gt;
+  mutate(model = &quot;Adjusted&quot;)
+
+# combining regression results
+combined_results =
+  bind_rows(
+    unadjusted_results,
+    adjusted_results
+  ) |&gt;
+  select(
+    model,
+    estimate,
+    conf.low,
+    conf.high,
+    p.value
+  )
+
+# displaying comparison table
+combined_results |&gt;
+  knitr::kable(
+    col.names = c(
+      &quot;Model&quot;,
+      &quot;Odds Ratio&quot;,
+      &quot;Lower 95% CI&quot;,
+      &quot;Upper 95% CI&quot;,
+      &quot;P-value&quot;
+    ),
+    digits = 3,
+    caption = &quot;Comparison of unadjusted and adjusted associations&quot;
+  )</code></pre>
+<table>
+<caption>Comparison of unadjusted and adjusted associations</caption>
+<thead>
+<tr class="header">
+<th align="left">Model</th>
+<th align="right">Odds Ratio</th>
+<th align="right">Lower 95% CI</th>
+<th align="right">Upper 95% CI</th>
+<th align="right">P-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Unadjusted</td>
+<td align="right">0.409</td>
+<td align="right">0.056</td>
+<td align="right">1.981</td>
+<td align="right">0.302</td>
+</tr>
+<tr class="even">
+<td align="left">Adjusted</td>
+<td align="right">0.355</td>
+<td align="right">0.047</td>
+<td align="right">1.788</td>
+<td align="right">0.244</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div
+id="summarizing-the-comparison-of-unadjusted-and-adjusted-associations"
+class="section level2">
+<h2>5.14 Summarizing the Comparison of Unadjusted and Adjusted
+Associations</h2>
+<p>Comparison of the unadjusted and adjusted logistic regression models
+demonstrated a modest change in the estimated association between
+depressive symptom status and PrEP adherence following adjustment for
+age and educational attainment. The unadjusted odds ratio was 0.41 (95%
+CI: 0.06–1.98, p = 0.302), compared with an adjusted odds ratio of 0.35
+(95% CI: 0.05–1.79, p = 0.244).</p>
+<p>Both models suggested lower odds of PrEP adherence among participants
+with moderate-to-severe depressive symptoms. Adjustment resulted in a
+slightly lower odds ratio and narrower confidence interval, although
+substantial uncertainty remained. Neither estimate was statistically
+significant, and both confidence intervals included the null value.</p>
+<p>Overall, adjustment for age and educational attainment did not
+substantially alter the direction or interpretation of the observed
+association. However, the limited analytical sample and small number of
+participants with moderate-to-severe depressive symptoms restrict the
+precision and reliability of these estimates.</p>
+</div>
+<div id="visualizing-the-unadjusted-and-adjusted-associations"
+class="section level2">
+<h2>5.15 Visualizing the Unadjusted and Adjusted Associations</h2>
+<pre class="r"><code># preparing results for the combined forest plot
+combined_results |&gt;
+  mutate(
+    model = factor(
+      model,
+      levels = c(&quot;Unadjusted&quot;, &quot;Adjusted&quot;)
+    ),
+    model_label = case_when(
+      model == &quot;Unadjusted&quot; ~ &quot;Unadjusted model&quot;,
+      model == &quot;Adjusted&quot; ~ &quot;Adjusted model&quot;
+    )
+  ) |&gt;
+  ggplot(
+    aes(
+      x = estimate,
+      y = model_label,
+      colour = model
+    )
+  ) +
+  geom_vline(
+    xintercept = 1,
+    linetype = &quot;dashed&quot;,
+    colour = &quot;grey50&quot;
+  ) +
+  geom_errorbar(
+    aes(
+      xmin = conf.low,
+      xmax = conf.high
+    ),
+    width = 0.15,
+    orientation = &quot;y&quot;
+  ) +
+  geom_point(size = 3) +
+  scale_x_log10() +
+  scale_colour_viridis_d() +
+  labs(
+    title = &quot;Unadjusted and Adjusted Associations Between&quot;,
+    subtitle = &quot;Depressive Symptoms and PrEP Adherence&quot;,
+    x = &quot;Odds Ratio (log scale)&quot;,
+    y = NULL,
+    colour = &quot;Regression Model&quot;
+  ) +
+  theme(
+    legend.position = &quot;none&quot;
+  )</code></pre>
+<p><img src="eda_section1_files/figure-html/visualizing_unadjusted_adjusted-1.png" alt="" width="90%" /></p>
+</div>
+<div id="summarizing-the-visualizations-1" class="section level2">
+<h2>5.16 Summarizing the Visualizations</h2>
+<p>The combined forest plot illustrates the estimated associations
+between moderate-to-severe depressive symptoms and PrEP adherence from
+the unadjusted and adjusted logistic regression models. Both point
+estimates were below the null value of 1, indicating lower estimated
+odds of PrEP adherence among participants with moderate-to-severe
+depressive symptoms.</p>
+<p>The unadjusted model produced an odds ratio of 0.41 (95% CI:
+0.06–1.98), while the adjusted model produced an odds ratio of 0.35 (95%
+CI: 0.05–1.79). Adjustment for age and educational attainment resulted
+in a modest shift in the estimated association towards a stronger
+inverse relationship.</p>
+<p>However, both confidence intervals crossed the reference line at an
+odds ratio of 1, consistent with the absence of statistically
+significant evidence of an association in either model. The wide
+confidence intervals also demonstrate considerable uncertainty
+surrounding both estimates.</p>
+<p>Overall, the visualization reinforces the findings from the
+regression analyses: moderate-to-severe depressive symptoms were
+associated with lower estimated odds of PrEP adherence, but the
+available data provide insufficient evidence to establish a
+statistically significant association.</p>
+</div>
+</div>
+<div id="limitations" class="section level1">
+<h1>6. Limitations</h1>
+<p>Several limitations should be considered when interpreting these
+findings.</p>
+<ol style="list-style-type: decimal">
+<li><p><strong>Small analytical sample:</strong> The analytical sample
+comprised 57 participants, of whom only 8 had moderate-to-severe
+depressive symptoms. Furthermore, only 2 participants in this group were
+classified as adherent. This limited sample size reduces the precision
+of the estimated associations and restricts the number of covariates
+that can reasonably be included in an adjusted model. Consequently, the
+findings should be interpreted cautiously.</p></li>
+<li><p><strong>Substantial missing adherence information:</strong>
+Adherence information was missing for 242 (80.7%) of the original 300
+participants. Consequently, the primary analysis was restricted to
+participants reporting PrEP use with available adherence information.
+This substantial missingness may have introduced selection bias if
+participants with and without available adherence information differed
+systematically in their depressive symptom status or other relevant
+characteristics.</p></li>
+<li><p><strong>Imprecision of the estimated association:</strong> Both
+the unadjusted and adjusted estimates were imprecise, as reflected by
+their wide 95% confidence intervals. The unadjusted model produced an
+odds ratio of 0.41 (95% CI: 0.06–1.98), while the adjusted model
+produced an odds ratio of 0.35 (95% CI: 0.05–1.79). Both confidence
+intervals included the null value of 1, indicating considerable
+uncertainty regarding the magnitude and direction of the underlying
+association. The limited number of participants with moderate-to-severe
+depressive symptoms likely contributed to this imprecision.</p></li>
+<li><p><strong>Potential residual confounding:</strong> The initial
+analysis used unadjusted logistic regression and did not account for
+potential confounding. An adjusted model subsequently incorporated age
+and educational attainment. Although the estimated odds ratio changed
+modestly following adjustment, other potentially relevant demographic,
+socioeconomic and behavioural characteristics were not included.
+Therefore, residual confounding may remain. Furthermore, the selection
+of adjustment variables was constrained by the small analytical sample
+and the need to avoid an overly complex model.</p></li>
+<li><p><strong>Potential instability of the adjusted model:</strong> The
+adjusted logistic regression included age and educational attainment
+alongside depressive symptom status. However, the small number of
+participants with moderate-to-severe depressive symptoms relative to the
+number of model parameters may have resulted in unstable estimates.
+Conventional logistic regression may be particularly sensitive to sparse
+data, limiting the reliability and reproducibility of the adjusted
+estimates. Further assessment using methods designed for small-sample
+logistic regression would be beneficial.</p></li>
+<li><p><strong>Limited generalizability:</strong> The findings may have
+limited generalizability beyond the participants included in the
+analytical sample. In particular, the analysis was restricted to
+participants reporting PrEP use with available adherence information.
+The substantial missingness and small number of participants with
+moderate-to-severe depressive symptoms further limit the extent to which
+these findings can be applied to broader populations of PrEP
+users.</p></li>
+</ol>
+<p>Additionally, a data-quality discrepancy was identified in which one
+participant reported no PrEP use but was classified as adherent. This
+observation was excluded from the primary analysis because the
+analytical sample was restricted to participants reporting PrEP use. The
+discrepancy could not be resolved using the available dataset
+documentation.</p>
+<p>A sensitivity analysis incorporating this additional observation was
+therefore not conducted because the validity of its adherence
+classification could not be established. Including a participant with an
+uncertain adherence classification could have produced a
+methodologically inappropriate alternative analysis. Further
+investigation using the original study documentation would be necessary
+to determine whether such an analysis is justified.</p>
+</div>
+<div id="conclusion" class="section level1">
+<h1>7. Conclusion</h1>
+<p>This analysis examined the association between moderate-to-severe
+depressive symptoms and PrEP adherence among participants reporting PrEP
+use in a dataset of 300 participants. The primary analytical sample
+comprised 57 participants with available information on depressive
+symptom status and PrEP adherence.</p>
+<p>The unadjusted logistic regression suggested that participants with
+moderate-to-severe depressive symptoms had lower odds of PrEP adherence
+compared with those without moderate-to-severe depressive symptoms (OR =
+0.41, 95% CI: 0.06–1.98, p = 0.302). Following adjustment for age and
+educational attainment, the estimated association remained inverse, with
+an adjusted odds ratio of 0.35 (95% CI: 0.05–1.79, p = 0.244). Although
+adjustment modestly strengthened the estimated inverse association,
+neither model provided statistically significant evidence of an
+association between depressive symptom status and PrEP adherence.</p>
+<p>These findings suggest a potential negative relationship between
+moderate-to-severe depressive symptoms and PrEP adherence; however,
+substantial uncertainty remains. The small analytical sample, limited
+number of participants with moderate-to-severe depressive symptoms,
+substantial missing adherence information and potential instability of
+the adjusted model restrict the strength of the conclusions that can be
+drawn.</p>
+<p>Further research involving larger samples, more complete adherence
+data and appropriately specified adjusted statistical models is needed
+to better understand the relationship between depressive symptoms and
+PrEP adherence. Such research may help clarify whether depressive
+symptoms represent an important factor associated with adherence and
+inform strategies to support PrEP use among individuals experiencing
+mental health difficulties.</p>
+</div>
+
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+<script>
+$(document).ready(function () {
+  window.initializeCodeFolding("hide" === "show");
+});
+</script>
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

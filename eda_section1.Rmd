@@ -1,5 +1,5 @@
 ---
-title: "DS Final Project EDA"
+title: "DS Final Project EDA Section 1"
 author: "Madeline Sharp"
 date: "2026-12-01"
 output: github_document

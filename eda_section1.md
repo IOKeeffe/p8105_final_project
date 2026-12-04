@@ -1,4 +1,4 @@
-DS Final Project EDA
+DS Final Project EDA Section 1
 ================
 Madeline Sharp
 2026-12-01
