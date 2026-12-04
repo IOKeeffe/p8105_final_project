@@ -1,7 +1,5 @@
 DS Final Project EDA Section 1
 ================
-Madeline Sharp
-2026-12-01
 
 # 1. Data Preparation and Inspection
 
