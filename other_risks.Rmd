@@ -6,15 +6,41 @@ output: github_document
 ---
 # Other risk factors
 ```{r setup, include=FALSE}
+options(digits=4)
+
+library(tidyverse)
 
 source("./source/load_kenya_df.R")
 source("./source/clean_data.R")
-library(tidyverse)
+
+prep = load_kenya_df() |> 
+  clean_data(rename_cols = TRUE)
 ```
+
+## Transactional Sex and Prep Use
+```{r}
+
+prep_adherence <- prep |>
+  filter(prep_use == 1L, !is.na(adherence_7d))
+
+prep_adherence |>
+  group_by(transactional_sex) |>
+  summarize(
+    n = n(),
+    n_adherent = sum(adherence_7d),
+    pct_adherent = round(100 * mean(adherence_7d), 1),
+    .groups = "drop"
+  )
+```
+
+Among participants who reported PrEP use and had a recorded adherence outcome, 0 of 6 who reported transactional sex met the seven day adherence threshold, compared to 24 / 51 (47.1%) who did not report transactional sex. Since this we have 0 counts, we can use Fisher's exact test to assess the association:
 
 ```{r}
-prep = load_kenya_df() |> 
-  clean_data()
+tx_table <- prep_adherence |>
+  with(table(transactional_sex, adherence_7d))
 
+tx_table
+tx_fisher_test = fisher.test(tx_table)
+tx_p = tx_fisher_test$p.value
 ```
-
+The unadjusted Fisher's test gives us a p-value of `r tx_p`, we reject the null hypothesis that PrEP adherence is the same across the two groups. 
