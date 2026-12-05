@@ -1,0 +1,20 @@
+---
+title: "Other Risk Factors"
+author: "Ian O'Keeffe"
+date: "2026-12-05"
+output: github_document
+---
+# Other risk factors
+```{r setup, include=FALSE}
+
+source("./source/load_kenya_df.R")
+source("./source/clean_data.R")
+library(tidyverse)
+```
+
+```{r}
+prep = load_kenya_df() |> 
+  clean_data()
+
+```
+
