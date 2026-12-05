@@ -12,10 +12,15 @@ library(tidyverse)
 
 source("./source/load_kenya_df.R")
 source("./source/clean_data.R")
+```
+
+```{r load and clean data}
 
 prep = load_kenya_df() |> 
   clean_data(rename_cols = TRUE)
+
 ```
+
 
 ## Transactional Sex and Prep Use
 ```{r}
@@ -44,3 +49,37 @@ tx_fisher_test = fisher.test(tx_table)
 tx_p = tx_fisher_test$p.value
 ```
 The unadjusted Fisher's test gives us a p-value of `r tx_p`, we reject the null hypothesis that PrEP adherence is the same across the two groups. 
+
+
+We can run the same Fisher test against other variables that could indicate risk:
+```{r}
+exposure_vars <- c(
+  "transactional_sex",
+  "condomless_last_sex",
+  "multiple_partners",
+  "partner_age",
+  "partner_hiv_positive",
+  "perceived_hiv_risk",
+  "pep_past_month",
+  "sti_past_month",
+  "ipv_past_month"
+)
+
+fisher_p <- function(exposure, data) {
+  data |>
+    select(all_of(exposure), adherence_7d) |>
+    table() |>
+    fisher.test() |>
+    broom::tidy() |>
+    pull(p.value)
+}
+
+fisher_results <- tibble(exposure = exposure_vars) |>
+  mutate(
+    p_value = purrr::map_dbl(exposure, fisher_p, data = prep_adherence),
+    p_holm = p.adjust(p_value, method = "holm")
+  ) |>
+  arrange(p_value)
+knitr::kable(fisher_results, digits = 3)
+```
+Only transactional sex has a statistically significant p-value. When we perform multiple fisher tests for exposures, the risk of a type 1 error arises. We perform a Holm adjustment to account, and none are statistically significant after this adjustment.
