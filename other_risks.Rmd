@@ -5,9 +5,9 @@ date: "2026-12-05"
 output: github_document
 ---
 
-# Other risk factors
+# HIV Risk Exposures and Seven-Day PrEP Adherence
 ```{r setup, include=FALSE}
-options(digits=4,
+knitr::opts_chunk$set(digits=4,
         fig.width=9,
         fig.height=9)
 
@@ -19,13 +19,19 @@ source("./source/clean_data.R")
 
 ```{r load and clean data, include=FALSE}
 
-prep = load_kenya_df() |> 
+prep_df = load_kenya_df() |> 
   clean_data(rename_cols = TRUE)
 
+prep_adherence <- prep_df |>
+  filter(prep_use == 1L, !is.na(adherence_7d))
 ```
 
-```{r}
-prep |>
+## Summary
+
+We measured whether various HIV risk exposures were associated with 7 day PrEP adherence among participants who reported having used PrEP since their previous visit. Adherence is defined as having used PrEP for at least five out of the past seven days. `r prep_df %>% filter(prep_use == 1) |> count() |> pull(n)` participants reported PrEP use. Of these, `r prep_df |> filter(prep_use == 1) %>% count(adherence_7d) |> filter(adherence_7d == 0) |> pull(n)` fell below the threshold and `r prep_df |> filter(prep_use == 1) %>% count(adherence_7d) |> filter(adherence_7d == 1) |> pull(n)` met the threshold. There was 1 missing adherence response, which was excluded from the analysis.
+
+```{r create summary histogram}
+prep_df |>
   filter(prep_use == 1L) |>
   mutate(
     adherence_status = case_when(
@@ -52,10 +58,21 @@ prep |>
   theme_minimal(base_size = 12)
 ```
 
-
 ## Risk factors and Prep adherence
 We pivot the exposure columns longer to easily compare.
 ```{r pivot by exposure}
+exposure_vars <- c(
+  "transactional_sex",
+  "condomless_last_sex",
+  "multiple_partners",
+  "partner_age",
+  "partner_hiv_positive",
+  "perceived_hiv_risk",
+  "pep_past_month",
+  "sti_past_month",
+  "ipv_past_month"
+)
+
 adherence_by_exposure <- prep_adherence |>
   select(adherence_7d, all_of(exposure_vars)) |>
   pivot_longer(
@@ -77,6 +94,7 @@ adherence_by_exposure <- prep_adherence |>
 ```
 
 We make a group of plots to examine the relationship between prep use and various exposures.
+
 ```{r create adherence plots}
 adherence_plot_data <- adherence_by_exposure |>
   mutate(
@@ -119,13 +137,10 @@ ggplot(adherence_plot_data, aes(x = prop_adherent, y = group_label)) +
   ) +
   theme_minimal()
 ```
-
+The largest difference was by reported transactional sex, although the 95% confidence interval extends to close to 50%. Adherence was lower among those who reported an STI diagnoses compared to those who did not. 
 
 ## Fishers test for exposures
 ```{r}
-
-prep_adherence <- prep |>
-  filter(prep_use == 1L, !is.na(adherence_7d))
 
 tx_chart = prep_adherence |>
   group_by(transactional_sex) |>
@@ -139,33 +154,9 @@ tx_chart = prep_adherence |>
 knitr::kable(tx_chart)
 ```
 
-Among participants who reported PrEP use and had a recorded adherence outcome, 0 of 6 who reported transactional sex met the seven day adherence threshold, compared to 24 / 51 (47.1%) who did not report transactional sex. Since this we have 0 counts, we can use Fisher's exact test to assess the association:
+Among participants who reported PrEP use and had a recorded adherence outcome, 0 of 6 who reported transactional sex met the seven day adherence threshold, compared to 24 / 51 (47.1%) who did not report transactional sex. We use Fisher's exact test because several exposure groups were small. We also run the test against the other exposure groups, including a Holm adjustment to account for type 1 error.
 
 ```{r}
-tx_table <- prep_adherence |>
-  with(table(transactional_sex, adherence_7d))
-
-tx_table
-tx_fisher_test = fisher.test(tx_table)
-tx_p = tx_fisher_test$p.value
-```
-The unadjusted Fisher's test gives us a p-value of `r tx_p`, we reject the null hypothesis that PrEP adherence is the same across the two groups. 
-
-
-We can run the same Fisher test against other variables that could indicate risk:
-```{r}
-exposure_vars <- c(
-  "transactional_sex",
-  "condomless_last_sex",
-  "multiple_partners",
-  "partner_age",
-  "partner_hiv_positive",
-  "perceived_hiv_risk",
-  "pep_past_month",
-  "sti_past_month",
-  "ipv_past_month"
-)
-
 fisher_p <- function(exposure, data) {
   data |>
     select(all_of(exposure), adherence_7d) |>
@@ -181,6 +172,17 @@ fisher_results <- tibble(exposure = exposure_vars) |>
     p_holm = p.adjust(p_value, method = "holm")
   ) |>
   arrange(p_value)
-knitr::kable(fisher_results)
+
+tx_p <- fisher_results |>
+  filter(exposure == "transactional_sex") |>
+  pull(p_value)
+
+fisher_results |>
+  transmute(
+    Exposure = str_to_sentence(str_replace_all(exposure, "_", " ")),
+    `Unadjusted p-value` = p_value,
+    `Holm-adjusted p-value` = p_holm
+  ) |>
+  knitr::kable(digits = 3)
 ```
-Only transactional sex has a statistically significant p-value. When we perform multiple fisher tests for exposures, the risk of a type 1 error arises. We perform a Holm adjustment to account, and none are statistically significant after this adjustment.
+The unadjusted Fisher's test gives us an unadjusted p-value of `r tx_p`, for transactional sex, the only statistically significant outcome. After performing a Holm adjustment to account for this, none of the risk factors are statistically significant after this adjustment.
