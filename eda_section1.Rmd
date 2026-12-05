@@ -10,6 +10,8 @@ library(tidyverse)
 # loading broom library
 library(broom)
 
+source("./source/load_kenya_df.R")
+
 # setting chunk options
 knitr::opts_chunk$set(
   fig.width = 6,
@@ -39,12 +41,7 @@ scale_fill_discrete = scale_fill_viridis_d
 
 ```{r loading_inspecting_data, message = F}
 # loading the CSV data
-kenya_df = 
-  read_csv(
-    file = ("data/Repository_dataset_limited.csv"), 
-    na = c("", "NA", ".")
-    ) |>
-  janitor::clean_names()
+kenya_df = load_kenya_df()
 
 # examining the dataset's dimensions
 dim(kenya_df)
