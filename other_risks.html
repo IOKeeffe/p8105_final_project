@@ -365,44 +365,312 @@ div.tocify {
 </div>
 
 
-<div id="other-risk-factors" class="section level1">
-<h1>Other risk factors</h1>
-<div id="transactional-sex-and-prep-use" class="section level2">
-<h2>Transactional Sex and Prep Use</h2>
-<pre class="r"><code>prep_adherence &lt;- prep |&gt;
-  filter(prep_use == 1L, !is.na(adherence_7d))
+<div id="hiv-risk-exposures-and-seven-day-prep-adherence"
+class="section level1">
+<h1>HIV Risk Exposures and Seven-Day PrEP Adherence</h1>
+<div id="summary" class="section level2">
+<h2>Summary</h2>
+<p>We measured whether various HIV risk exposures were associated with 7
+day PrEP adherence among participants who reported having used PrEP
+since their previous visit. Adherence is defined as having used PrEP for
+at least five out of the past seven days. 58 participants reported PrEP
+use. Of these, 33 fell below the threshold and 24 met the threshold.
+There was 1 missing adherence response, which was excluded from the
+analysis.</p>
+<pre class="r"><code>prep_df |&gt;
+  filter(prep_use == 1L) |&gt;
+  mutate(
+    adherence_status = case_when(
+      adherence_7d == 1L ~ &quot;Met threshold&quot;,
+      adherence_7d == 0L ~ &quot;Below threshold&quot;,
+      is.na(adherence_7d) ~ &quot;Missing response&quot;
+    ),
+    adherence_status = factor(
+      adherence_status,
+      levels = c(&quot;Met threshold&quot;, &quot;Below threshold&quot;, &quot;Missing response&quot;)
+    )
+  ) |&gt;
+  count(adherence_status) |&gt;
+  ggplot(aes(x = adherence_status, y = n)) +
+  geom_col(fill = &quot;steelblue&quot;, width = 0.6) +
+  geom_text(aes(label = n), vjust = -0.5) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
+  labs(
+    title = &quot;Seven-day adherence among reported PrEP users&quot;,
+    x = NULL,
+    y = &quot;Participants&quot;,
+    caption = &quot;Adherence threshold was PrEP use on at least 5 of the past 7 days.&quot;
+  ) +
+  theme_minimal(base_size = 12)</code></pre>
+<p><img src="other_risks_files/figure-html/create%20summary%20histogram-1.png" alt="" width="864" /></p>
+</div>
+<div id="risk-factors-and-prep-adherence" class="section level2">
+<h2>Risk factors and Prep adherence</h2>
+<p>We pivot the exposure columns longer to easily compare.</p>
+<pre class="r"><code>exposure_vars &lt;- c(
+  &quot;transactional_sex&quot;,
+  &quot;condomless_last_sex&quot;,
+  &quot;multiple_partners&quot;,
+  &quot;partner_age&quot;,
+  &quot;partner_hiv_positive&quot;,
+  &quot;perceived_hiv_risk&quot;,
+  &quot;pep_past_month&quot;,
+  &quot;sti_past_month&quot;,
+  &quot;ipv_past_month&quot;
+)
 
-prep_adherence |&gt;
+adherence_by_exposure &lt;- prep_adherence |&gt;
+  select(adherence_7d, all_of(exposure_vars)) |&gt;
+  pivot_longer(
+    cols = all_of(exposure_vars),
+    names_to = &quot;exposure&quot;,
+    values_to = &quot;response&quot;,
+    values_transform = list(response = as.character)
+  ) |&gt;
+  drop_na(response) |&gt;
+  group_by(exposure, response) |&gt;
+  summarize(
+    n = n(),
+    n_adherent = sum(adherence_7d),
+    prop_adherent = mean(adherence_7d),
+    .groups = &quot;drop&quot;
+  )</code></pre>
+<p>We make a group of plots to examine the relationship between prep use
+and various exposures.</p>
+<pre class="r"><code>adherence_plot_data &lt;- adherence_by_exposure |&gt;
+  mutate(
+    ci = map2(n_adherent, n, \(events, total) {
+      binom.test(events, total) |&gt;
+        broom::tidy() |&gt;
+        select(conf.low, conf.high)
+    }),
+    response_label = case_when(
+      exposure == &quot;condomless_last_sex&quot; &amp; response == &quot;0&quot; ~ &quot;Used a condom&quot;,
+      exposure == &quot;condomless_last_sex&quot; &amp; response == &quot;1&quot; ~ &quot;Condomless&quot;,
+      response == &quot;0&quot; ~ &quot;No&quot;,
+      response == &quot;1&quot; ~ &quot;Yes&quot;,
+      TRUE ~ str_to_sentence(response)
+    ),
+    group_label = str_c(response_label, &quot; (&quot;, n_adherent, &quot;/&quot;, n, &quot;)&quot;),
+    exposure_label = str_to_sentence(str_replace_all(exposure, &quot;_&quot;, &quot; &quot;))
+  ) |&gt;
+  unnest(ci)
+
+ggplot(adherence_plot_data, aes(x = prop_adherent, y = group_label)) +
+  geom_segment(
+    aes(x = conf.low, xend = conf.high, yend = group_label),
+    color = &quot;grey&quot;
+  ) +
+  geom_point(size = 2.5, color = &quot;blue&quot;) +
+  facet_wrap(
+    vars(exposure_label),
+    scales = &quot;free_y&quot;,
+    ncol = 2
+  ) +
+  scale_x_continuous(
+    labels = scales::label_percent(),
+    breaks = seq(0, 1, by = 0.25)
+  ) +
+  labs(
+    x = &quot;Met seven-day PrEP adherence threshold&quot;,
+    y = NULL,
+    caption = &quot;Lines show exact 95% binomial confidence intervals.&quot;
+  ) +
+  theme_minimal()</code></pre>
+<p><img src="other_risks_files/figure-html/create%20adherence%20plots-1.png" alt="" width="864" />
+The largest difference was by reported transactional sex, although the
+95% confidence interval extends to close to 50%. Adherence was lower
+among those who reported an STI diagnoses compared to those who did
+not.</p>
+</div>
+<div id="fishers-test-for-exposures" class="section level2">
+<h2>Fishers test for exposures</h2>
+<pre class="r"><code>tx_chart = prep_adherence |&gt;
   group_by(transactional_sex) |&gt;
   summarize(
     n = n(),
     n_adherent = sum(adherence_7d),
     pct_adherent = round(100 * mean(adherence_7d), 1),
     .groups = &quot;drop&quot;
-  )</code></pre>
-<pre><code>## # A tibble: 2 × 4
-##   transactional_sex     n n_adherent pct_adherent
-##               &lt;int&gt; &lt;int&gt;      &lt;int&gt;        &lt;dbl&gt;
-## 1                 0    51         24         47.1
-## 2                 1     6          0          0</code></pre>
+  )
+
+knitr::kable(tx_chart)</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th align="right">transactional_sex</th>
+<th align="right">n</th>
+<th align="right">n_adherent</th>
+<th align="right">pct_adherent</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">0</td>
+<td align="right">51</td>
+<td align="right">24</td>
+<td align="right">47.1</td>
+</tr>
+<tr class="even">
+<td align="right">1</td>
+<td align="right">6</td>
+<td align="right">0</td>
+<td align="right">0.0</td>
+</tr>
+</tbody>
+</table>
 <p>Among participants who reported PrEP use and had a recorded adherence
 outcome, 0 of 6 who reported transactional sex met the seven day
 adherence threshold, compared to 24 / 51 (47.1%) who did not report
-transactional sex. Since this we have 0 counts, we can use Fisher’s
-exact test to assess the association:</p>
-<pre class="r"><code>tx_table &lt;- prep_adherence |&gt;
-  with(table(transactional_sex, adherence_7d))
+transactional sex. We use Fisher’s exact test because several exposure
+groups were small.</p>
+<pre class="r"><code>fisher_p &lt;- function(exposure, data) {
+  data |&gt;
+    select(all_of(exposure), adherence_7d) |&gt;
+    table() |&gt;
+    fisher.test() |&gt;
+    broom::tidy() |&gt;
+    pull(p.value)
+}
 
-tx_table</code></pre>
-<pre><code>##                  adherence_7d
-## transactional_sex  0  1
-##                 0 27 24
-##                 1  6  0</code></pre>
-<pre class="r"><code>tx_fisher_test = fisher.test(tx_table)
-tx_p = tx_fisher_test$p.value</code></pre>
-<p>The unadjusted Fisher’s test gives us a p-value of 0.034, we reject
-the null hypothesis that PrEP adherence is the same across the two
-groups.</p>
+fisher_results &lt;- tibble(exposure = exposure_vars) |&gt;
+  mutate(
+    p_value = purrr::map_dbl(exposure, fisher_p, data = prep_adherence),
+    p_holm = p.adjust(p_value, method = &quot;holm&quot;)
+  ) |&gt;
+  arrange(p_value)
+
+tx_p &lt;- fisher_results |&gt;
+  filter(exposure == &quot;transactional_sex&quot;) |&gt;
+  pull(p_value)
+
+fisher_results |&gt;
+  transmute(
+    Exposure = str_to_sentence(str_replace_all(exposure, &quot;_&quot;, &quot; &quot;)),
+    `Unadjusted p-value` = p_value,
+    `Holm-adjusted p-value` = p_holm
+  ) |&gt;
+  knitr::kable(digits = 3)</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Exposure</th>
+<th align="right">Unadjusted p-value</th>
+<th align="right">Holm-adjusted p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Transactional sex</td>
+<td align="right">0.034</td>
+<td align="right">0.308</td>
+</tr>
+<tr class="even">
+<td align="left">Sti past month</td>
+<td align="right">0.204</td>
+<td align="right">1.000</td>
+</tr>
+<tr class="odd">
+<td align="left">Multiple partners</td>
+<td align="right">0.524</td>
+<td align="right">1.000</td>
+</tr>
+<tr class="even">
+<td align="left">Condomless last sex</td>
+<td align="right">0.585</td>
+<td align="right">1.000</td>
+</tr>
+<tr class="odd">
+<td align="left">Partner age</td>
+<td align="right">0.593</td>
+<td align="right">1.000</td>
+</tr>
+<tr class="even">
+<td align="left">Ipv past month</td>
+<td align="right">0.720</td>
+<td align="right">1.000</td>
+</tr>
+<tr class="odd">
+<td align="left">Partner hiv positive</td>
+<td align="right">0.781</td>
+<td align="right">1.000</td>
+</tr>
+<tr class="even">
+<td align="left">Perceived hiv risk</td>
+<td align="right">0.846</td>
+<td align="right">1.000</td>
+</tr>
+<tr class="odd">
+<td align="left">Pep past month</td>
+<td align="right">1.000</td>
+<td align="right">1.000</td>
+</tr>
+</tbody>
+</table>
+<pre class="r"><code>knitr::kable(fisher_results)</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th align="left">exposure</th>
+<th align="right">p_value</th>
+<th align="right">p_holm</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">transactional_sex</td>
+<td align="right">0.0342305</td>
+<td align="right">0.3080742</td>
+</tr>
+<tr class="even">
+<td align="left">sti_past_month</td>
+<td align="right">0.2036794</td>
+<td align="right">1.0000000</td>
+</tr>
+<tr class="odd">
+<td align="left">multiple_partners</td>
+<td align="right">0.5241046</td>
+<td align="right">1.0000000</td>
+</tr>
+<tr class="even">
+<td align="left">condomless_last_sex</td>
+<td align="right">0.5847492</td>
+<td align="right">1.0000000</td>
+</tr>
+<tr class="odd">
+<td align="left">partner_age</td>
+<td align="right">0.5925460</td>
+<td align="right">1.0000000</td>
+</tr>
+<tr class="even">
+<td align="left">ipv_past_month</td>
+<td align="right">0.7196751</td>
+<td align="right">1.0000000</td>
+</tr>
+<tr class="odd">
+<td align="left">partner_hiv_positive</td>
+<td align="right">0.7805294</td>
+<td align="right">1.0000000</td>
+</tr>
+<tr class="even">
+<td align="left">perceived_hiv_risk</td>
+<td align="right">0.8461298</td>
+<td align="right">1.0000000</td>
+</tr>
+<tr class="odd">
+<td align="left">pep_past_month</td>
+<td align="right">1.0000000</td>
+<td align="right">1.0000000</td>
+</tr>
+</tbody>
+</table>
+<p>The unadjusted Fisher’s test gives us a p-value of 0.0342305, we
+reject the null hypothesis that PrEP adherence is the same across the
+two groups. Only transactional sex has a statistically significant
+unadjusted p-value, 0.034. When we perform multiple fisher tests for
+exposures, the risk of a type 1 error arises. We perform a Holm
+adjustment to account for this, and none are statistically significant
+after this adjustment.</p>
 </div>
 </div>
 
