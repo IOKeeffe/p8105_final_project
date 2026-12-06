@@ -227,7 +227,7 @@ adherence_summary =
     adherence_percentage
   )
 
-# displaying a reader-friendly table
+# displaying a table
 adherence_summary |>
   knitr::kable(
     col.names = c(
@@ -284,7 +284,7 @@ adherence_plot_df |>
     ),
     position = position_stack(vjust = 0.5),
     size = 4,
-    fontface = "bold"
+    fontface = "plain"
   ) +
   scale_y_continuous(
     labels = scales::label_percent(scale = 1),
@@ -302,8 +302,11 @@ adherence_plot_df |>
     y = "Participants (%)",
     fill = "Adherence Status"
   ) +
-  theme_minimal() +
-  theme(legend.position = "bottom")
+theme(
+  legend.position = "bottom",
+  plot.title = element_text(hjust = 0.5, lineheight = 1.5),
+  plot.title.position = "plot"
+)
 
 # creating forest plot of unadjusted odds ratio
 unadjusted_model |>
@@ -320,14 +323,17 @@ unadjusted_model |>
     linewidth = 0.8
   ) +
   geom_point(size = 3, colour = vir_cols[1], fill = vir_cols[2], shape = 21, stroke = 1.2) +
-  scale_x_log10() +
+scale_x_log10(expand = expansion(mult = c(0.15, 0.25))) +
   labs(
     title = "Association Between Depressive Symptom Status and PrEP Adherence",
     x = "Odds Ratio (Log Scale)",
     y = NULL
   ) +
   theme_minimal() +
-  theme(legend.position = "bottom") 
+  theme(legend.position = "bottom",
+  plot.title = element_text(hjust = 1, lineheight = 1.15),
+  plot.title.position = "plot"
+)
 ```
 
 ## 4.2 Summarizing the Visualizations
