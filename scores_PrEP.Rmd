@@ -1,0 +1,499 @@
+---
+title: "PHQ-9 Item Scores and PrEP Adherence"
+author: "Amitra Hoq"
+date: "2026-12-06"
+output: github_document
+---
+
+
+```{r setup, include = F}
+library(tidyverse)
+library(broom)
+
+source("./source/load_kenya_df.R")
+source("./source/clean_data.R")
+
+knitr::opts_chunk$set(
+  fig.width = 6,
+  fig.asp = .6,
+  out.width = "90%"
+)
+
+theme_set(theme_minimal() + theme(legend.position = "bottom"))
+
+options(
+  ggplot2.continuous.colour = "viridis",
+  ggplot2.continuous.fill = "viridis"
+)
+
+scale_colour_discrete = scale_colour_viridis_d
+scale_fill_discrete = scale_fill_viridis_d
+```
+
+# Methods
+Following Ouma et al. (2025), modified Poisson regression with robust standard errors was used to estimate risk ratios. Because few participants were adherent (25 in the published study; 24 in our analytical sample), the published study did not model adherence; we report item-level and interaction models as exploratory, alongside logistic regression for comparison with our analysis of how moderate-to-severe depressive symptom status is associated with PrEP adherence in the past 7 days.
+
+# 1. Analytical Sample
+
+```{r analytical_sample, message = F}
+# loading and cleaning the data (renames columns; yes/no variables recoded to 1/0)
+kenya_df =
+  load_kenya_df() |>
+  clean_data(rename_cols = TRUE)
+
+# PHQ-9 items (phq_1 to phq_9, each scored 0-3) used for the total score
+phq_items = paste0("phq_", 1:9)
+
+# individual questions modelled in Section 3: nine symptoms + past-year depression
+all_items = paste0("phq_", 1:10)
+
+# readable labels for PHQ questions (from the study codebook)
+phq_labels = c(
+  phq_1 = "1. Down, depressed, irritable, hopeless",
+  phq_2 = "2. Little interest or pleasure",
+  phq_3 = "3. Sleep problems",
+  phq_4 = "4. Appetite/weight changes",
+  phq_5 = "5. Tired/little energy",
+  phq_6 = "6. Feeling bad about self",
+  phq_7 = "7. Trouble concentrating",
+  phq_8 = "8. Slowed down or restless",
+  phq_9 = "9. Thoughts of death/self-harm",
+  phq_10 = "10. Depressed most days, past year (yes/no)",
+  phq_11 = "11. Functional difficulty (0-4)"
+)
+
+# defining the analytical sample: PrEP users with 7-day adherence data
+phq_df =
+  kenya_df |>
+  filter(
+    prep_use == 1,
+    !is.na(adherence_7d)
+  ) |>
+  mutate(
+    adherence = adherence_7d,
+    phq_total = rowSums(across(all_of(phq_items))),
+    phq_total_5 = phq_total / 5
+  )
+
+# examining analytical sample dimensions
+dim(phq_df)
+
+# checking that total score >= 10 matches `depressiveb`
+phq_df |>
+  count(phq_total >= 10, depressiveb)
+```
+
+# 2. Descriptive Analysis
+
+## 2.1 PHQ-9 Total Score by Adherence Status
+
+```{r total_score_by_adherence, message = F}
+# summarizing PHQ-9 total score by adherence status
+phq_df |>
+  mutate(adherence_status = if_else(adherence == 1, "Adherent", "Non-adherent")) |>
+  group_by(adherence_status) |>
+  summarize(
+    n = n(),
+    mean_phq = mean(phq_total),
+    sd_phq = sd(phq_total),
+    median_phq = median(phq_total),
+    q1 = quantile(phq_total, 0.25),
+    q3 = quantile(phq_total, 0.75)
+  ) |>
+  knitr::kable(digits = 2, caption = "PHQ-9 total score by 7-day PrEP adherence")
+
+# Wilcoxon rank-sum test comparing total score distributions
+wilcox.test(phq_total ~ adherence, data = phq_df, exact = FALSE) |>
+  tidy()
+
+# boxplot of PHQ-9 total score by adherence
+phq_df |>
+  mutate(adherence_status = if_else(adherence == 1, "Adherent", "Non-adherent")) |>
+  ggplot(aes(x = adherence_status, y = phq_total, fill = adherence_status)) +
+  geom_boxplot(width = 0.5, alpha = 0.6, outlier.shape = NA) +
+  geom_jitter(width = 0.1, height = 0.15, alpha = 0.6) +
+  geom_hline(yintercept = 10, linetype = "dashed", colour = "grey50") +
+  labs(
+    title = "PHQ-9 Total Score by 7-Day PrEP Adherence",
+    subtitle = "Dashed line = moderate-to-severe cut-off (10)",
+    x = NULL,
+    y = "PHQ-9 total score (0-27)"
+  ) +
+  theme(legend.position = "none")
+```
+
+## 2.2 Item-Level Scores by Adherence Status
+
+```{r item_scores_by_adherence, message = F}
+# long format: one row per participant per item
+phq_long =
+  phq_df |>
+  select(pt_id, adherence, all_of(phq_items)) |>
+  pivot_longer(
+    cols = all_of(phq_items),
+    names_to = "item",
+    values_to = "score"
+  ) |>
+  mutate(
+    item_label = factor(phq_labels[item], levels = rev(phq_labels)),
+    adherence_status = if_else(adherence == 1, "Adherent", "Non-adherent")
+  )
+
+# mean score and % endorsing (score >= 1) by item and adherence
+item_summary =
+  phq_long |>
+  group_by(item_label, adherence_status) |>
+  summarize(
+    mean_score = mean(score),
+    pct_endorsed = mean(score >= 1) * 100,
+    .groups = "drop"
+  )
+
+item_summary |>
+  pivot_wider(
+    names_from = adherence_status,
+    values_from = c(mean_score, pct_endorsed)
+  ) |>
+  arrange(desc(item_label)) |>
+  knitr::kable(
+    digits = 2,
+    col.names = c("PHQ-9 item", "Mean (adherent)", "Mean (non-adherent)",
+                  "% endorsed (adherent)", "% endorsed (non-adherent)"),
+    caption = "PHQ-9 item scores by 7-day PrEP adherence"
+  )
+
+# dot plot of mean item scores
+item_summary |>
+  ggplot(aes(x = mean_score, y = item_label, colour = adherence_status)) +
+  geom_line(aes(group = item_label), colour = "grey70") +
+  geom_point(size = 3) +
+  labs(
+    title = "Mean PHQ-9 Item Score by PrEP Adherence",
+    x = "Mean item score (0-3)",
+    y = NULL,
+    colour = NULL
+  ) +
+  theme(plot.title.position = "plot")
+```
+
+# 3. Individual PHQ Questions vs PrEP Adherence (phq_1 to phq_10)
+
+Each question was entered in its own unadjusted model. Items 1-9 are scored 0-3, so estimates are per one-point increase. Item 10 (depressed most days in the past year) is yes/no, so its estimate compares "yes" with "no". Two approaches were used:
+
+- **Logistic regression** gives the odds ratio (OR) of adherence.
+- **Modified Poisson regression** (Poisson GLM with robust sandwich standard errors; Zou, 2004) gives the risk ratio (RR). Adherence is common here (24 of 57, 42%), so the OR overstates the RR, and the RR is easier to interpret.
+
+Holm adjustment accounts for the 10 tests in each approach. The functional difficulty question (phq_11) is not a symptom and is analysed separately in Section 4.
+
+```{r item_distributions, message = F}
+# response distribution of every question in the analytical sample
+phq_df |>
+  select(all_of(c(all_items, "phq_11"))) |>
+  pivot_longer(everything(), names_to = "item", values_to = "score") |>
+  count(item, score) |>
+  pivot_wider(names_from = score, values_from = n, values_fill = 0, names_prefix = "score_") |>
+  arrange(as.numeric(str_remove(item, "phq_"))) |>
+  knitr::kable(caption = "Response distribution of each PHQ question (PrEP users)")
+```
+
+```{r robust_poisson_helper, message = F}
+# robust (HC0 sandwich) standard errors for a Poisson GLM, written out so that
+# no extra packages are needed (gives the same result as sandwich::vcovHC(type = "HC0"))
+tidy_modified_poisson = function(model) {
+  X = model.matrix(model)
+  mu = fitted(model)
+  y = model$y
+  bread = solve(crossprod(X, X * mu))
+  meat = crossprod(X * (y - mu))
+  robust_se = sqrt(diag(bread %*% meat %*% bread))
+
+  tibble(
+    term = names(coef(model)),
+    log_rr = coef(model),
+    std.error = robust_se
+  ) |>
+    mutate(
+      estimate = exp(log_rr),
+      conf.low = exp(log_rr - qnorm(0.975) * std.error),
+      conf.high = exp(log_rr + qnorm(0.975) * std.error),
+      p.value = 2 * pnorm(-abs(log_rr / std.error))
+    ) |>
+    select(term, estimate, std.error, conf.low, conf.high, p.value)
+}
+```
+
+```{r item_models, message = F}
+# logistic regression: one model per question
+item_logistic =
+  map_dfr(all_items, \(item) {
+    glm(
+      reformulate(item, response = "adherence"),
+      data = phq_df,
+      family = binomial(link = "logit")
+    ) |>
+      tidy(conf.int = TRUE, exponentiate = TRUE) |>
+      filter(term == item)
+  }) |>
+  mutate(
+    model = "Logistic (OR)",
+    p_holm = p.adjust(p.value, method = "holm")
+  )
+
+# modified Poisson regression: one model per question
+item_poisson =
+  map_dfr(all_items, \(item) {
+    glm(
+      reformulate(item, response = "adherence"),
+      data = phq_df,
+      family = poisson(link = "log")
+    ) |>
+      tidy_modified_poisson() |>
+      filter(term == item)
+  }) |>
+  mutate(
+    model = "Modified Poisson (RR)",
+    p_holm = p.adjust(p.value, method = "holm")
+  )
+
+item_results =
+  bind_rows(item_logistic, item_poisson) |>
+  mutate(item_label = factor(phq_labels[term], levels = rev(phq_labels)))
+
+# side-by-side table
+item_results |>
+  mutate(est_ci = sprintf("%.2f (%.2f-%.2f)", estimate, conf.low, conf.high)) |>
+  select(item_label, model, est_ci, p.value, p_holm) |>
+  pivot_wider(
+    names_from = model,
+    values_from = c(est_ci, p.value, p_holm),
+    names_glue = "{model}: {.value}"
+  ) |>
+  arrange(desc(item_label)) |>
+  select(
+    item_label,
+    starts_with("Logistic"),
+    starts_with("Modified")
+  ) |>
+  knitr::kable(
+    digits = 3,
+    col.names = c("Question", "OR (95% CI)", "P-value", "Holm p",
+                  "RR (95% CI)", "P-value", "Holm p"),
+    caption = "PrEP adherence by PHQ question (unadjusted; per 1-point increase for items 1-9, yes vs no for item 10)"
+  )
+
+# forest plot comparing OR and RR for each question
+item_results |>
+  ggplot(aes(x = estimate, y = item_label, colour = model)) +
+  geom_vline(xintercept = 1, linetype = "dashed", colour = "grey50") +
+  geom_errorbar(
+    aes(xmin = conf.low, xmax = conf.high),
+    width = 0.3,
+    orientation = "y",
+    position = position_dodge(width = 0.6)
+  ) +
+  geom_point(size = 2.5, position = position_dodge(width = 0.6)) +
+  scale_x_log10() +
+  labs(
+    title = "PHQ Questions and 7-Day PrEP Adherence",
+    x = "Estimate (log scale)",
+    y = NULL,
+    colour = NULL
+  ) +
+  theme(plot.title.position = "plot")
+```
+
+# 4. Functional Difficulty (phq_11) and PrEP Adherence
+
+phq_11 asks how difficult the problems on the form have made it to work, take care of things at home or get along with other people (0-4). It is not part of the PHQ-9 total. It was analysed as a score (per level), as two yes/no cut-offs, and adjusted for the PHQ-9 total score to ask whether difficulty is related to adherence beyond symptom severity.
+
+```{r functional_difficulty, message = F}
+phq_df =
+  phq_df |>
+  mutate(
+    difficulty_any = as.integer(phq_11 >= 1),
+    difficulty_high = as.integer(phq_11 >= 2)
+  )
+
+# adherence by difficulty level
+phq_df |>
+  count(phq_11, adherence) |>
+  pivot_wider(
+    names_from = adherence,
+    values_from = n,
+    values_fill = 0,
+    names_prefix = "adherent_"
+  ) |>
+  knitr::kable(caption = "PrEP adherence by functional difficulty level")
+
+# model formulas
+difficulty_models = list(
+  "Per level (0-4)" = adherence ~ phq_11,
+  "Any difficulty (>= 1)" = adherence ~ difficulty_any,
+  "Higher difficulty (>= 2)" = adherence ~ difficulty_high,
+  "Per level, adjusted for PHQ-9 total" = adherence ~ phq_11 + phq_total_5
+)
+
+difficulty_terms = c("phq_11", "difficulty_any", "difficulty_high")
+
+# logistic regression (OR)
+difficulty_logistic =
+  imap_dfr(difficulty_models, \(fm, name) {
+    glm(fm, data = phq_df, family = binomial(link = "logit")) |>
+      tidy(conf.int = TRUE, exponentiate = TRUE) |>
+      filter(term %in% difficulty_terms) |>
+      mutate(model = name)
+  })
+
+# modified Poisson regression (RR)
+difficulty_poisson =
+  imap_dfr(difficulty_models, \(fm, name) {
+    glm(fm, data = phq_df, family = poisson(link = "log")) |>
+      tidy_modified_poisson() |>
+      filter(term %in% difficulty_terms) |>
+      mutate(model = name)
+  })
+
+left_join(
+  difficulty_logistic |>
+    mutate(or_ci = sprintf("%.2f (%.2f-%.2f)", estimate, conf.low, conf.high)) |>
+    select(model, or_ci, or_p = p.value),
+  difficulty_poisson |>
+    mutate(rr_ci = sprintf("%.2f (%.2f-%.2f)", estimate, conf.low, conf.high)) |>
+    select(model, rr_ci, rr_p = p.value),
+  by = "model"
+) |>
+  knitr::kable(
+    digits = 3,
+    col.names = c("Model", "OR (95% CI)", "P-value", "RR (95% CI)", "P-value"),
+    caption = "Functional difficulty and 7-day PrEP adherence"
+  )
+```
+
+# 5. PHQ-9 Total Score Models
+
+The total score is scaled per 5 points, which matches the PHQ-9 severity bands (5, 10, 15, 20).
+
+```{r total_score_models, message = F}
+# unadjusted model
+total_unadj =
+  glm(adherence ~ phq_total_5, data = phq_df, family = binomial(link = "logit"))
+
+# adjusted for age and education (same adjustment set as EDA Section 1)
+total_adj =
+  glm(adherence ~ phq_total_5 + under21 + educatb, data = phq_df, family = binomial(link = "logit"))
+
+bind_rows(
+  tidy(total_unadj, conf.int = TRUE, exponentiate = TRUE) |> mutate(model = "Unadjusted"),
+  tidy(total_adj, conf.int = TRUE, exponentiate = TRUE) |> mutate(model = "Adjusted (age, education)")
+) |>
+  filter(term == "phq_total_5") |>
+  select(model, estimate, conf.low, conf.high, p.value) |>
+  knitr::kable(
+    digits = 3,
+    col.names = c("Model", "OR (per 5 points)", "Lower 95% CI", "Upper 95% CI", "P-value"),
+    caption = "Association between PHQ-9 total score and PrEP adherence"
+  )
+```
+
+# 6. Variation Across Individual-Level Characteristics (Effect Modification)
+
+For each third variable, we fit (1) a model with the PHQ-9 total score and the third variable, and (2) a model that adds their interaction. A likelihood ratio test (LRT) compares the two models. We also report the stratum-specific odds ratio for the PHQ-9 total score in each subgroup.
+
+```{r effect_modification, message = F, warning = F}
+# candidate effect modifiers with reasonable cell sizes
+modifiers = c(
+  under21 = "Age < 21",
+  educatb = "Education",
+  marital = "Marital status",
+  salaried = "Salaried employment",
+  partner_age = "Partner age",
+  multiple_partners = "Multiple partners",
+  ipv_past_month = "Intimate partner violence"
+)
+
+em_results =
+  map_dfr(names(modifiers), \(v) {
+    d =
+      phq_df |>
+      filter(!is.na(.data[[v]])) |>
+      mutate(
+        modifier = as.character(.data[[v]]),
+        modifier = recode(modifier, "0" = "No", "1" = "Yes")
+      )
+
+    main_model = glm(adherence ~ phq_total_5 + modifier, data = d, family = binomial)
+    int_model = glm(adherence ~ phq_total_5 * modifier, data = d, family = binomial)
+    p_int = anova(main_model, int_model, test = "LRT")$`Pr(>Chi)`[2]
+
+    d |>
+      group_by(modifier) |>
+      group_modify(\(s, key) {
+        glm(adherence ~ phq_total_5, data = s, family = binomial) |>
+          tidy(conf.int = TRUE, exponentiate = TRUE) |>
+          filter(term == "phq_total_5") |>
+          mutate(n = nrow(s), n_adherent = sum(s$adherence))
+      }) |>
+      ungroup() |>
+      mutate(variable = modifiers[[v]], p_interaction = p_int)
+  })
+
+em_results |>
+  select(variable, modifier, n, n_adherent, estimate, conf.low, conf.high, p_interaction) |>
+  knitr::kable(
+    digits = 3,
+    col.names = c("Characteristic", "Subgroup", "n", "Adherent", "OR (per 5 points)",
+                  "Lower 95% CI", "Upper 95% CI", "Interaction p (LRT)"),
+    caption = "Stratum-specific associations between PHQ-9 total score and PrEP adherence"
+  )
+
+# forest plot of stratum-specific odds ratios
+em_results |>
+  mutate(
+    label = paste0(variable, ": ", modifier, " (n = ", n, ")"),
+    label = fct_rev(fct_inorder(label))
+  ) |>
+  ggplot(aes(x = estimate, y = label, colour = variable)) +
+  geom_vline(xintercept = 1, linetype = "dashed", colour = "grey50") +
+  geom_errorbar(aes(xmin = conf.low, xmax = conf.high), width = 0.2, orientation = "y") +
+  geom_point(size = 3) +
+  scale_x_log10() +
+  labs(
+    title = "PHQ-9 Total Score and PrEP Adherence by Subgroup",
+    x = "Odds Ratio per 5-point increase (log scale)",
+    y = NULL
+  ) +
+  theme(
+    legend.position = "none",
+    plot.title.position = "plot"
+  )
+```
+
+## 6.1 Age as an Effect Modifier
+
+```{r age_interaction, message = F}
+# interaction model for age
+age_int_model =
+  glm(adherence ~ phq_total_5 * under21, data = phq_df, family = binomial(link = "logit"))
+
+age_int_model |>
+  tidy(conf.int = TRUE, exponentiate = TRUE) |>
+  knitr::kable(digits = 3, caption = "PHQ-9 total score x age interaction model")
+
+# predicted probability of adherence across PHQ-9 total score by age group
+expand_grid(
+  phq_total = 0:20,
+  under21 = c(FALSE, TRUE)
+) |>
+  mutate(phq_total_5 = phq_total / 5) |>
+  mutate(pred = predict(age_int_model, newdata = pick(everything()), type = "response")) |>
+  mutate(age_group = if_else(under21, "Under 21", "21 and older")) |>
+  ggplot(aes(x = phq_total, y = pred, colour = age_group)) +
+  geom_line(linewidth = 1) +
+  scale_y_continuous(labels = scales::label_percent(), limits = c(0, 1)) +
+  labs(
+    title = "Predicted PrEP Adherence by PHQ-9 Total Score and Age",
+    x = "PHQ-9 total score",
+    y = "Predicted probability of adherence",
+    colour = "Age group"
+  )
+```

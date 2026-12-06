@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+<meta name="author" content="Amitra Hoq" />
+
+<meta name="date" content="2026-12-06" />
+
+<title>PHQ-9 Item Scores and PrEP Adherence</title>
+
+<script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/yeti.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<script src="site_libs/navigation-1.1/codefolding.js"></script>
+<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+<style type="text/css">
+.code-folding-btn { margin-bottom: 4px; }
+</style>
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html"></a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li>
+  <a href="data.html">Data Source</a>
+</li>
+<li>
+  <a href="analysis.html">Exploratory Data Analysis</a>
+</li>
+<li>
+  <a href="other_risks.html">Other Risk Factors</a>
+</li>
+<li>
+  <a href="report.html">Project Report</a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+<div class="btn-group pull-right float-right">
+<button type="button" class="btn btn-default btn-xs btn-secondary btn-sm dropdown-toggle" data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span>Code</span> <span class="caret"></span></button>
+<ul class="dropdown-menu dropdown-menu-right" style="min-width: 50px;">
+<li><a id="rmd-show-all-code" href="#">Show All Code</a></li>
+<li><a id="rmd-hide-all-code" href="#">Hide All Code</a></li>
+</ul>
+</div>
+
+
+
+<h1 class="title toc-ignore">PHQ-9 Item Scores and PrEP Adherence</h1>
+<h4 class="author">Amitra Hoq</h4>
+<h4 class="date">2026-12-06</h4>
+
+</div>
+
+
+<div id="methods" class="section level1">
+<h1>Methods</h1>
+<p>Following Ouma et al. (2025), modified Poisson regression with robust
+standard errors was used to estimate risk ratios. Because few
+participants were adherent (25 in the published study; 24 in our
+analytical sample), the published study did not model adherence; we
+report item-level and interaction models as exploratory, alongside
+logistic regression for comparison with our analysis of how
+moderate-to-severe depressive symptom status is associated with PrEP
+adherence in the past 7 days.</p>
+</div>
+<div id="analytical-sample" class="section level1">
+<h1>1. Analytical Sample</h1>
+<pre class="r"><code># loading and cleaning the data (renames columns; yes/no variables recoded to 1/0)
+kenya_df =
+  load_kenya_df() |&gt;
+  clean_data(rename_cols = TRUE)
+
+# PHQ-9 items (phq_1 to phq_9, each scored 0-3) used for the total score
+phq_items = paste0(&quot;phq_&quot;, 1:9)
+
+# individual questions modelled in Section 3: nine symptoms + past-year depression
+all_items = paste0(&quot;phq_&quot;, 1:10)
+
+# readable labels for PHQ questions (from the study codebook)
+phq_labels = c(
+  phq_1 = &quot;1. Down, depressed, irritable, hopeless&quot;,
+  phq_2 = &quot;2. Little interest or pleasure&quot;,
+  phq_3 = &quot;3. Sleep problems&quot;,
+  phq_4 = &quot;4. Appetite/weight changes&quot;,
+  phq_5 = &quot;5. Tired/little energy&quot;,
+  phq_6 = &quot;6. Feeling bad about self&quot;,
+  phq_7 = &quot;7. Trouble concentrating&quot;,
+  phq_8 = &quot;8. Slowed down or restless&quot;,
+  phq_9 = &quot;9. Thoughts of death/self-harm&quot;,
+  phq_10 = &quot;10. Depressed most days, past year (yes/no)&quot;,
+  phq_11 = &quot;11. Functional difficulty (0-4)&quot;
+)
+
+# defining the analytical sample: PrEP users with 7-day adherence data
+phq_df =
+  kenya_df |&gt;
+  filter(
+    prep_use == 1,
+    !is.na(adherence_7d)
+  ) |&gt;
+  mutate(
+    adherence = adherence_7d,
+    phq_total = rowSums(across(all_of(phq_items))),
+    phq_total_5 = phq_total / 5
+  )
+
+# examining analytical sample dimensions
+dim(phq_df)</code></pre>
+<pre><code>## [1] 57 34</code></pre>
+<pre class="r"><code># checking that total score &gt;= 10 matches `depressiveb`
+phq_df |&gt;
+  count(phq_total &gt;= 10, depressiveb)</code></pre>
+<pre><code>## # A tibble: 2 × 3
+##   `phq_total &gt;= 10` depressiveb     n
+##   &lt;lgl&gt;                   &lt;dbl&gt; &lt;int&gt;
+## 1 FALSE                       0    49
+## 2 TRUE                        1     8</code></pre>
+</div>
+<div id="descriptive-analysis" class="section level1">
+<h1>2. Descriptive Analysis</h1>
+<div id="phq-9-total-score-by-adherence-status" class="section level2">
+<h2>2.1 PHQ-9 Total Score by Adherence Status</h2>
+<pre class="r"><code># summarizing PHQ-9 total score by adherence status
+phq_df |&gt;
+  mutate(adherence_status = if_else(adherence == 1, &quot;Adherent&quot;, &quot;Non-adherent&quot;)) |&gt;
+  group_by(adherence_status) |&gt;
+  summarize(
+    n = n(),
+    mean_phq = mean(phq_total),
+    sd_phq = sd(phq_total),
+    median_phq = median(phq_total),
+    q1 = quantile(phq_total, 0.25),
+    q3 = quantile(phq_total, 0.75)
+  ) |&gt;
+  knitr::kable(digits = 2, caption = &quot;PHQ-9 total score by 7-day PrEP adherence&quot;)</code></pre>
+<table>
+<caption>PHQ-9 total score by 7-day PrEP adherence</caption>
+<thead>
+<tr class="header">
+<th align="left">adherence_status</th>
+<th align="right">n</th>
+<th align="right">mean_phq</th>
+<th align="right">sd_phq</th>
+<th align="right">median_phq</th>
+<th align="right">q1</th>
+<th align="right">q3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Adherent</td>
+<td align="right">24</td>
+<td align="right">4.38</td>
+<td align="right">3.44</td>
+<td align="right">4</td>
+<td align="right">1.75</td>
+<td align="right">6.25</td>
+</tr>
+<tr class="even">
+<td align="left">Non-adherent</td>
+<td align="right">33</td>
+<td align="right">5.85</td>
+<td align="right">4.56</td>
+<td align="right">6</td>
+<td align="right">1.00</td>
+<td align="right">9.00</td>
+</tr>
+</tbody>
+</table>
+<pre class="r"><code># Wilcoxon rank-sum test comparing total score distributions
+wilcox.test(phq_total ~ adherence, data = phq_df, exact = FALSE) |&gt;
+  tidy()</code></pre>
+<pre><code>## # A tibble: 1 × 4
+##   statistic p.value method                                           alternative
+##       &lt;dbl&gt;   &lt;dbl&gt; &lt;chr&gt;                                            &lt;chr&gt;      
+## 1      472.   0.222 Wilcoxon rank sum test with continuity correcti… two.sided</code></pre>
+<pre class="r"><code># boxplot of PHQ-9 total score by adherence
+phq_df |&gt;
+  mutate(adherence_status = if_else(adherence == 1, &quot;Adherent&quot;, &quot;Non-adherent&quot;)) |&gt;
+  ggplot(aes(x = adherence_status, y = phq_total, fill = adherence_status)) +
+  geom_boxplot(width = 0.5, alpha = 0.6, outlier.shape = NA) +
+  geom_jitter(width = 0.1, height = 0.15, alpha = 0.6) +
+  geom_hline(yintercept = 10, linetype = &quot;dashed&quot;, colour = &quot;grey50&quot;) +
+  labs(
+    title = &quot;PHQ-9 Total Score by 7-Day PrEP Adherence&quot;,
+    subtitle = &quot;Dashed line = moderate-to-severe cut-off (10)&quot;,
+    x = NULL,
+    y = &quot;PHQ-9 total score (0-27)&quot;
+  ) +
+  theme(legend.position = &quot;none&quot;)</code></pre>
+<p><img src="scores_PrEP_files/figure-html/total_score_by_adherence-1.png" alt="" width="90%" /></p>
+</div>
+<div id="item-level-scores-by-adherence-status" class="section level2">
+<h2>2.2 Item-Level Scores by Adherence Status</h2>
+<pre class="r"><code># long format: one row per participant per item
+phq_long =
+  phq_df |&gt;
+  select(pt_id, adherence, all_of(phq_items)) |&gt;
+  pivot_longer(
+    cols = all_of(phq_items),
+    names_to = &quot;item&quot;,
+    values_to = &quot;score&quot;
+  ) |&gt;
+  mutate(
+    item_label = factor(phq_labels[item], levels = rev(phq_labels)),
+    adherence_status = if_else(adherence == 1, &quot;Adherent&quot;, &quot;Non-adherent&quot;)
+  )
+
+# mean score and % endorsing (score &gt;= 1) by item and adherence
+item_summary =
+  phq_long |&gt;
+  group_by(item_label, adherence_status) |&gt;
+  summarize(
+    mean_score = mean(score),
+    pct_endorsed = mean(score &gt;= 1) * 100,
+    .groups = &quot;drop&quot;
+  )
+
+item_summary |&gt;
+  pivot_wider(
+    names_from = adherence_status,
+    values_from = c(mean_score, pct_endorsed)
+  ) |&gt;
+  arrange(desc(item_label)) |&gt;
+  knitr::kable(
+    digits = 2,
+    col.names = c(&quot;PHQ-9 item&quot;, &quot;Mean (adherent)&quot;, &quot;Mean (non-adherent)&quot;,
+                  &quot;% endorsed (adherent)&quot;, &quot;% endorsed (non-adherent)&quot;),
+    caption = &quot;PHQ-9 item scores by 7-day PrEP adherence&quot;
+  )</code></pre>
+<table>
+<caption>PHQ-9 item scores by 7-day PrEP adherence</caption>
+<colgroup>
+<col width="32%" />
+<col width="12%" />
+<col width="16%" />
+<col width="17%" />
+<col width="20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">PHQ-9 item</th>
+<th align="right">Mean (adherent)</th>
+<th align="right">Mean (non-adherent)</th>
+<th align="right">% endorsed (adherent)</th>
+<th align="right">% endorsed (non-adherent)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">1. Down, depressed, irritable, hopeless</td>
+<td align="right">0.71</td>
+<td align="right">0.94</td>
+<td align="right">54.17</td>
+<td align="right">60.61</td>
+</tr>
+<tr class="even">
+<td align="left">2. Little interest or pleasure</td>
+<td align="right">0.71</td>
+<td align="right">0.79</td>
+<td align="right">50.00</td>
+<td align="right">54.55</td>
+</tr>
+<tr class="odd">
+<td align="left">3. Sleep problems</td>
+<td align="right">0.50</td>
+<td align="right">0.85</td>
+<td align="right">33.33</td>
+<td align="right">51.52</td>
+</tr>
+<tr class="even">
+<td align="left">4. Appetite/weight changes</td>
+<td align="right">0.50</td>
+<td align="right">0.88</td>
+<td align="right">33.33</td>
+<td align="right">54.55</td>
+</tr>
+<tr class="odd">
+<td align="left">5. Tired/little energy</td>
+<td align="right">0.50</td>
+<td align="right">0.94</td>
+<td align="right">37.50</td>
+<td align="right">60.61</td>
+</tr>
+<tr class="even">
+<td align="left">6. Feeling bad about self</td>
+<td align="right">0.46</td>
+<td align="right">0.55</td>
+<td align="right">37.50</td>
+<td align="right">36.36</td>
+</tr>
+<tr class="odd">
+<td align="left">7. Trouble concentrating</td>
+<td align="right">0.29</td>
+<td align="right">0.45</td>
+<td align="right">25.00</td>
+<td align="right">33.33</td>
+</tr>
+<tr class="even">
+<td align="left">8. Slowed down or restless</td>
+<td align="right">0.38</td>
+<td align="right">0.24</td>
+<td align="right">25.00</td>
+<td align="right">15.15</td>
+</tr>
+<tr class="odd">
+<td align="left">9. Thoughts of death/self-harm</td>
+<td align="right">0.33</td>
+<td align="right">0.21</td>
+<td align="right">16.67</td>
+<td align="right">18.18</td>
+</tr>
+</tbody>
+</table>
+<pre class="r"><code># dot plot of mean item scores
+item_summary |&gt;
+  ggplot(aes(x = mean_score, y = item_label, colour = adherence_status)) +
+  geom_line(aes(group = item_label), colour = &quot;grey70&quot;) +
+  geom_point(size = 3) +
+  labs(
+    title = &quot;Mean PHQ-9 Item Score by PrEP Adherence&quot;,
+    x = &quot;Mean item score (0-3)&quot;,
+    y = NULL,
+    colour = NULL
+  ) +
+  theme(plot.title.position = &quot;plot&quot;)</code></pre>
+<p><img src="scores_PrEP_files/figure-html/item_scores_by_adherence-1.png" alt="" width="90%" /></p>
+</div>
+</div>
+<div id="individual-phq-questions-vs-prep-adherence-phq_1-to-phq_10"
+class="section level1">
+<h1>3. Individual PHQ Questions vs PrEP Adherence (phq_1 to phq_10)</h1>
+<p>Each question was entered in its own unadjusted model. Items 1-9 are
+scored 0-3, so estimates are per one-point increase. Item 10 (depressed
+most days in the past year) is yes/no, so its estimate compares “yes”
+with “no”. Two approaches were used:</p>
+<ul>
+<li><strong>Logistic regression</strong> gives the odds ratio (OR) of
+adherence.</li>
+<li><strong>Modified Poisson regression</strong> (Poisson GLM with
+robust sandwich standard errors; Zou, 2004) gives the risk ratio (RR).
+Adherence is common here (24 of 57, 42%), so the OR overstates the RR,
+and the RR is easier to interpret.</li>
+</ul>
+<p>Holm adjustment accounts for the 10 tests in each approach. The
+functional difficulty question (phq_11) is not a symptom and is analysed
+separately in Section 4.</p>
+<pre class="r"><code># response distribution of every question in the analytical sample
+phq_df |&gt;
+  select(all_of(c(all_items, &quot;phq_11&quot;))) |&gt;
+  pivot_longer(everything(), names_to = &quot;item&quot;, values_to = &quot;score&quot;) |&gt;
+  count(item, score) |&gt;
+  pivot_wider(names_from = score, values_from = n, values_fill = 0, names_prefix = &quot;score_&quot;) |&gt;
+  arrange(as.numeric(str_remove(item, &quot;phq_&quot;))) |&gt;
+  knitr::kable(caption = &quot;Response distribution of each PHQ question (PrEP users)&quot;)</code></pre>
+<table>
+<caption>Response distribution of each PHQ question (PrEP
+users)</caption>
+<thead>
+<tr class="header">
+<th align="left">item</th>
+<th align="right">score_0</th>
+<th align="right">score_1</th>
+<th align="right">score_2</th>
+<th align="right">score_3</th>
+<th align="right">score_4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">phq_1</td>
+<td align="right">24</td>
+<td align="right">21</td>
+<td align="right">9</td>
+<td align="right">3</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">phq_2</td>
+<td align="right">27</td>
+<td align="right">20</td>
+<td align="right">7</td>
+<td align="right">3</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">phq_3</td>
+<td align="right">32</td>
+<td align="right">16</td>
+<td align="right">3</td>
+<td align="right">6</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">phq_4</td>
+<td align="right">31</td>
+<td align="right">14</td>
+<td align="right">9</td>
+<td align="right">3</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">phq_5</td>
+<td align="right">28</td>
+<td align="right">20</td>
+<td align="right">4</td>
+<td align="right">5</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">phq_6</td>
+<td align="right">36</td>
+<td align="right">14</td>
+<td align="right">6</td>
+<td align="right">1</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">phq_7</td>
+<td align="right">40</td>
+<td align="right">13</td>
+<td align="right">3</td>
+<td align="right">1</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">phq_8</td>
+<td align="right">46</td>
+<td align="right">7</td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">phq_9</td>
+<td align="right">47</td>
+<td align="right">7</td>
+<td align="right">1</td>
+<td align="right">2</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">phq_10</td>
+<td align="right">20</td>
+<td align="right">37</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">phq_11</td>
+<td align="right">14</td>
+<td align="right">21</td>
+<td align="right">16</td>
+<td align="right">5</td>
+<td align="right">1</td>
+</tr>
+</tbody>
+</table>
+<pre class="r"><code># robust (HC0 sandwich) standard errors for a Poisson GLM, written out so that
+# no extra packages are needed (gives the same result as sandwich::vcovHC(type = &quot;HC0&quot;))
+tidy_modified_poisson = function(model) {
+  X = model.matrix(model)
+  mu = fitted(model)
+  y = model$y
+  bread = solve(crossprod(X, X * mu))
+  meat = crossprod(X * (y - mu))
+  robust_se = sqrt(diag(bread %*% meat %*% bread))
+
+  tibble(
+    term = names(coef(model)),
+    log_rr = coef(model),
+    std.error = robust_se
+  ) |&gt;
+    mutate(
+      estimate = exp(log_rr),
+      conf.low = exp(log_rr - qnorm(0.975) * std.error),
+      conf.high = exp(log_rr + qnorm(0.975) * std.error),
+      p.value = 2 * pnorm(-abs(log_rr / std.error))
+    ) |&gt;
+    select(term, estimate, std.error, conf.low, conf.high, p.value)
+}</code></pre>
+<pre class="r"><code># logistic regression: one model per question
+item_logistic =
+  map_dfr(all_items, \(item) {
+    glm(
+      reformulate(item, response = &quot;adherence&quot;),
+      data = phq_df,
+      family = binomial(link = &quot;logit&quot;)
+    ) |&gt;
+      tidy(conf.int = TRUE, exponentiate = TRUE) |&gt;
+      filter(term == item)
+  }) |&gt;
+  mutate(
+    model = &quot;Logistic (OR)&quot;,
+    p_holm = p.adjust(p.value, method = &quot;holm&quot;)
+  )
+
+# modified Poisson regression: one model per question
+item_poisson =
+  map_dfr(all_items, \(item) {
+    glm(
+      reformulate(item, response = &quot;adherence&quot;),
+      data = phq_df,
+      family = poisson(link = &quot;log&quot;)
+    ) |&gt;
+      tidy_modified_poisson() |&gt;
+      filter(term == item)
+  }) |&gt;
+  mutate(
+    model = &quot;Modified Poisson (RR)&quot;,
+    p_holm = p.adjust(p.value, method = &quot;holm&quot;)
+  )
+
+item_results =
+  bind_rows(item_logistic, item_poisson) |&gt;
+  mutate(item_label = factor(phq_labels[term], levels = rev(phq_labels)))
+
+# side-by-side table
+item_results |&gt;
+  mutate(est_ci = sprintf(&quot;%.2f (%.2f-%.2f)&quot;, estimate, conf.low, conf.high)) |&gt;
+  select(item_label, model, est_ci, p.value, p_holm) |&gt;
+  pivot_wider(
+    names_from = model,
+    values_from = c(est_ci, p.value, p_holm),
+    names_glue = &quot;{model}: {.value}&quot;
+  ) |&gt;
+  arrange(desc(item_label)) |&gt;
+  select(
+    item_label,
+    starts_with(&quot;Logistic&quot;),
+    starts_with(&quot;Modified&quot;)
+  ) |&gt;
+  knitr::kable(
+    digits = 3,
+    col.names = c(&quot;Question&quot;, &quot;OR (95% CI)&quot;, &quot;P-value&quot;, &quot;Holm p&quot;,
+                  &quot;RR (95% CI)&quot;, &quot;P-value&quot;, &quot;Holm p&quot;),
+    caption = &quot;PrEP adherence by PHQ question (unadjusted; per 1-point increase for items 1-9, yes vs no for item 10)&quot;
+  )</code></pre>
+<table style="width:100%;">
+<caption>PrEP adherence by PHQ question (unadjusted; per 1-point
+increase for items 1-9, yes vs no for item 10)</caption>
+<colgroup>
+<col width="40%" />
+<col width="15%" />
+<col width="7%" />
+<col width="6%" />
+<col width="15%" />
+<col width="7%" />
+<col width="6%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Question</th>
+<th align="left">OR (95% CI)</th>
+<th align="right">P-value</th>
+<th align="right">Holm p</th>
+<th align="left">RR (95% CI)</th>
+<th align="right">P-value</th>
+<th align="right">Holm p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">1. Down, depressed, irritable, hopeless</td>
+<td align="left">0.73 (0.38-1.35)</td>
+<td align="right">0.329</td>
+<td align="right">1.000</td>
+<td align="left">0.83 (0.58-1.19)</td>
+<td align="right">0.306</td>
+<td align="right">1</td>
+</tr>
+<tr class="even">
+<td align="left">2. Little interest or pleasure</td>
+<td align="left">0.90 (0.47-1.65)</td>
+<td align="right">0.732</td>
+<td align="right">1.000</td>
+<td align="left">0.94 (0.65-1.36)</td>
+<td align="right">0.736</td>
+<td align="right">1</td>
+</tr>
+<tr class="odd">
+<td align="left">3. Sleep problems</td>
+<td align="left">0.67 (0.35-1.18)</td>
+<td align="right">0.191</td>
+<td align="right">1.000</td>
+<td align="left">0.78 (0.52-1.16)</td>
+<td align="right">0.217</td>
+<td align="right">1</td>
+</tr>
+<tr class="even">
+<td align="left">4. Appetite/weight changes</td>
+<td align="left">0.61 (0.31-1.12)</td>
+<td align="right">0.130</td>
+<td align="right">1.000</td>
+<td align="left">0.74 (0.47-1.15)</td>
+<td align="right">0.175</td>
+<td align="right">1</td>
+</tr>
+<tr class="odd">
+<td align="left">5. Tired/little energy</td>
+<td align="left">0.56 (0.27-1.04)</td>
+<td align="right">0.087</td>
+<td align="right">0.873</td>
+<td align="left">0.69 (0.44-1.09)</td>
+<td align="right">0.116</td>
+<td align="right">1</td>
+</tr>
+<tr class="even">
+<td align="left">6. Feeling bad about self</td>
+<td align="left">0.86 (0.40-1.72)</td>
+<td align="right">0.667</td>
+<td align="right">1.000</td>
+<td align="left">0.91 (0.60-1.38)</td>
+<td align="right">0.659</td>
+<td align="right">1</td>
+</tr>
+<tr class="odd">
+<td align="left">7. Trouble concentrating</td>
+<td align="left">0.68 (0.26-1.52)</td>
+<td align="right">0.371</td>
+<td align="right">1.000</td>
+<td align="left">0.78 (0.46-1.34)</td>
+<td align="right">0.371</td>
+<td align="right">1</td>
+</tr>
+<tr class="even">
+<td align="left">8. Slowed down or restless</td>
+<td align="left">1.31 (0.61-2.96)</td>
+<td align="right">0.486</td>
+<td align="right">1.000</td>
+<td align="left">1.15 (0.81-1.63)</td>
+<td align="right">0.438</td>
+<td align="right">1</td>
+</tr>
+<tr class="odd">
+<td align="left">9. Thoughts of death/self-harm</td>
+<td align="left">1.31 (0.59-3.17)</td>
+<td align="right">0.502</td>
+<td align="right">1.000</td>
+<td align="left">1.15 (0.84-1.58)</td>
+<td align="right">0.388</td>
+<td align="right">1</td>
+</tr>
+<tr class="even">
+<td align="left">10. Depressed most days, past year (yes/no)</td>
+<td align="left">0.44 (0.14-1.33)</td>
+<td align="right">0.151</td>
+<td align="right">1.000</td>
+<td align="left">0.64 (0.35-1.15)</td>
+<td align="right">0.137</td>
+<td align="right">1</td>
+</tr>
+</tbody>
+</table>
+<pre class="r"><code># forest plot comparing OR and RR for each question
+item_results |&gt;
+  ggplot(aes(x = estimate, y = item_label, colour = model)) +
+  geom_vline(xintercept = 1, linetype = &quot;dashed&quot;, colour = &quot;grey50&quot;) +
+  geom_errorbar(
+    aes(xmin = conf.low, xmax = conf.high),
+    width = 0.3,
+    orientation = &quot;y&quot;,
+    position = position_dodge(width = 0.6)
+  ) +
+  geom_point(size = 2.5, position = position_dodge(width = 0.6)) +
+  scale_x_log10() +
+  labs(
+    title = &quot;PHQ Questions and 7-Day PrEP Adherence&quot;,
+    x = &quot;Estimate (log scale)&quot;,
+    y = NULL,
+    colour = NULL
+  ) +
+  theme(plot.title.position = &quot;plot&quot;)</code></pre>
+<p><img src="scores_PrEP_files/figure-html/item_models-1.png" alt="" width="90%" /></p>
+</div>
+<div id="functional-difficulty-phq_11-and-prep-adherence"
+class="section level1">
+<h1>4. Functional Difficulty (phq_11) and PrEP Adherence</h1>
+<p>phq_11 asks how difficult the problems on the form have made it to
+work, take care of things at home or get along with other people (0-4).
+It is not part of the PHQ-9 total. It was analysed as a score (per
+level), as two yes/no cut-offs, and adjusted for the PHQ-9 total score
+to ask whether difficulty is related to adherence beyond symptom
+severity.</p>
+<pre class="r"><code>phq_df =
+  phq_df |&gt;
+  mutate(
+    difficulty_any = as.integer(phq_11 &gt;= 1),
+    difficulty_high = as.integer(phq_11 &gt;= 2)
+  )
+
+# adherence by difficulty level
+phq_df |&gt;
+  count(phq_11, adherence) |&gt;
+  pivot_wider(
+    names_from = adherence,
+    values_from = n,
+    values_fill = 0,
+    names_prefix = &quot;adherent_&quot;
+  ) |&gt;
+  knitr::kable(caption = &quot;PrEP adherence by functional difficulty level&quot;)</code></pre>
+<table>
+<caption>PrEP adherence by functional difficulty level</caption>
+<thead>
+<tr class="header">
+<th align="right">phq_11</th>
+<th align="right">adherent_0</th>
+<th align="right">adherent_1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">0</td>
+<td align="right">9</td>
+<td align="right">5</td>
+</tr>
+<tr class="even">
+<td align="right">1</td>
+<td align="right">13</td>
+<td align="right">8</td>
+</tr>
+<tr class="odd">
+<td align="right">2</td>
+<td align="right">8</td>
+<td align="right">8</td>
+</tr>
+<tr class="even">
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">3</td>
+</tr>
+<tr class="odd">
+<td align="right">4</td>
+<td align="right">1</td>
+<td align="right">0</td>
+</tr>
+</tbody>
+</table>
+<pre class="r"><code># model formulas
+difficulty_models = list(
+  &quot;Per level (0-4)&quot; = adherence ~ phq_11,
+  &quot;Any difficulty (&gt;= 1)&quot; = adherence ~ difficulty_any,
+  &quot;Higher difficulty (&gt;= 2)&quot; = adherence ~ difficulty_high,
+  &quot;Per level, adjusted for PHQ-9 total&quot; = adherence ~ phq_11 + phq_total_5
+)
+
+difficulty_terms = c(&quot;phq_11&quot;, &quot;difficulty_any&quot;, &quot;difficulty_high&quot;)
+
+# logistic regression (OR)
+difficulty_logistic =
+  imap_dfr(difficulty_models, \(fm, name) {
+    glm(fm, data = phq_df, family = binomial(link = &quot;logit&quot;)) |&gt;
+      tidy(conf.int = TRUE, exponentiate = TRUE) |&gt;
+      filter(term %in% difficulty_terms) |&gt;
+      mutate(model = name)
+  })
+
+# modified Poisson regression (RR)
+difficulty_poisson =
+  imap_dfr(difficulty_models, \(fm, name) {
+    glm(fm, data = phq_df, family = poisson(link = &quot;log&quot;)) |&gt;
+      tidy_modified_poisson() |&gt;
+      filter(term %in% difficulty_terms) |&gt;
+      mutate(model = name)
+  })
+
+left_join(
+  difficulty_logistic |&gt;
+    mutate(or_ci = sprintf(&quot;%.2f (%.2f-%.2f)&quot;, estimate, conf.low, conf.high)) |&gt;
+    select(model, or_ci, or_p = p.value),
+  difficulty_poisson |&gt;
+    mutate(rr_ci = sprintf(&quot;%.2f (%.2f-%.2f)&quot;, estimate, conf.low, conf.high)) |&gt;
+    select(model, rr_ci, rr_p = p.value),
+  by = &quot;model&quot;
+) |&gt;
+  knitr::kable(
+    digits = 3,
+    col.names = c(&quot;Model&quot;, &quot;OR (95% CI)&quot;, &quot;P-value&quot;, &quot;RR (95% CI)&quot;, &quot;P-value&quot;),
+    caption = &quot;Functional difficulty and 7-day PrEP adherence&quot;
+  )</code></pre>
+<table>
+<caption>Functional difficulty and 7-day PrEP adherence</caption>
+<colgroup>
+<col width="41%" />
+<col width="19%" />
+<col width="9%" />
+<col width="19%" />
+<col width="9%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Model</th>
+<th align="left">OR (95% CI)</th>
+<th align="right">P-value</th>
+<th align="left">RR (95% CI)</th>
+<th align="right">P-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Per level (0-4)</td>
+<td align="left">1.22 (0.71-2.13)</td>
+<td align="right">0.466</td>
+<td align="left">1.12 (0.83-1.51)</td>
+<td align="right">0.461</td>
+</tr>
+<tr class="even">
+<td align="left">Any difficulty (&gt;= 1)</td>
+<td align="left">1.42 (0.42-5.30)</td>
+<td align="right">0.578</td>
+<td align="left">1.24 (0.57-2.70)</td>
+<td align="right">0.592</td>
+</tr>
+<tr class="odd">
+<td align="left">Higher difficulty (&gt;= 2)</td>
+<td align="left">1.69 (0.57-5.07)</td>
+<td align="right">0.340</td>
+<td align="left">1.35 (0.74-2.45)</td>
+<td align="right">0.332</td>
+</tr>
+<tr class="even">
+<td align="left">Per level, adjusted for PHQ-9 total</td>
+<td align="left">1.60 (0.86-3.15)</td>
+<td align="right">0.146</td>
+<td align="left">1.31 (0.96-1.77)</td>
+<td align="right">0.089</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="phq-9-total-score-models" class="section level1">
+<h1>5. PHQ-9 Total Score Models</h1>
+<p>The total score is scaled per 5 points, which matches the PHQ-9
+severity bands (5, 10, 15, 20).</p>
+<pre class="r"><code># unadjusted model
+total_unadj =
+  glm(adherence ~ phq_total_5, data = phq_df, family = binomial(link = &quot;logit&quot;))
+
+# adjusted for age and education (same adjustment set as EDA Section 1)
+total_adj =
+  glm(adherence ~ phq_total_5 + under21 + educatb, data = phq_df, family = binomial(link = &quot;logit&quot;))
+
+bind_rows(
+  tidy(total_unadj, conf.int = TRUE, exponentiate = TRUE) |&gt; mutate(model = &quot;Unadjusted&quot;),
+  tidy(total_adj, conf.int = TRUE, exponentiate = TRUE) |&gt; mutate(model = &quot;Adjusted (age, education)&quot;)
+) |&gt;
+  filter(term == &quot;phq_total_5&quot;) |&gt;
+  select(model, estimate, conf.low, conf.high, p.value) |&gt;
+  knitr::kable(
+    digits = 3,
+    col.names = c(&quot;Model&quot;, &quot;OR (per 5 points)&quot;, &quot;Lower 95% CI&quot;, &quot;Upper 95% CI&quot;, &quot;P-value&quot;),
+    caption = &quot;Association between PHQ-9 total score and PrEP adherence&quot;
+  )</code></pre>
+<table style="width:100%;">
+<caption>Association between PHQ-9 total score and PrEP
+adherence</caption>
+<colgroup>
+<col width="33%" />
+<col width="23%" />
+<col width="16%" />
+<col width="16%" />
+<col width="10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Model</th>
+<th align="right">OR (per 5 points)</th>
+<th align="right">Lower 95% CI</th>
+<th align="right">Upper 95% CI</th>
+<th align="right">P-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Unadjusted</td>
+<td align="right">0.635</td>
+<td align="right">0.309</td>
+<td align="right">1.222</td>
+<td align="right">0.189</td>
+</tr>
+<tr class="even">
+<td align="left">Adjusted (age, education)</td>
+<td align="right">0.571</td>
+<td align="right">0.267</td>
+<td align="right">1.133</td>
+<td align="right">0.123</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div
+id="variation-across-individual-level-characteristics-effect-modification"
+class="section level1">
+<h1>6. Variation Across Individual-Level Characteristics (Effect
+Modification)</h1>
+<p>For each third variable, we fit (1) a model with the PHQ-9 total
+score and the third variable, and (2) a model that adds their
+interaction. A likelihood ratio test (LRT) compares the two models. We
+also report the stratum-specific odds ratio for the PHQ-9 total score in
+each subgroup.</p>
+<pre class="r"><code># candidate effect modifiers with reasonable cell sizes
+modifiers = c(
+  under21 = &quot;Age &lt; 21&quot;,
+  educatb = &quot;Education&quot;,
+  marital = &quot;Marital status&quot;,
+  salaried = &quot;Salaried employment&quot;,
+  partner_age = &quot;Partner age&quot;,
+  multiple_partners = &quot;Multiple partners&quot;,
+  ipv_past_month = &quot;Intimate partner violence&quot;
+)
+
+em_results =
+  map_dfr(names(modifiers), \(v) {
+    d =
+      phq_df |&gt;
+      filter(!is.na(.data[[v]])) |&gt;
+      mutate(
+        modifier = as.character(.data[[v]]),
+        modifier = recode(modifier, &quot;0&quot; = &quot;No&quot;, &quot;1&quot; = &quot;Yes&quot;)
+      )
+
+    main_model = glm(adherence ~ phq_total_5 + modifier, data = d, family = binomial)
+    int_model = glm(adherence ~ phq_total_5 * modifier, data = d, family = binomial)
+    p_int = anova(main_model, int_model, test = &quot;LRT&quot;)$`Pr(&gt;Chi)`[2]
+
+    d |&gt;
+      group_by(modifier) |&gt;
+      group_modify(\(s, key) {
+        glm(adherence ~ phq_total_5, data = s, family = binomial) |&gt;
+          tidy(conf.int = TRUE, exponentiate = TRUE) |&gt;
+          filter(term == &quot;phq_total_5&quot;) |&gt;
+          mutate(n = nrow(s), n_adherent = sum(s$adherence))
+      }) |&gt;
+      ungroup() |&gt;
+      mutate(variable = modifiers[[v]], p_interaction = p_int)
+  })
+
+em_results |&gt;
+  select(variable, modifier, n, n_adherent, estimate, conf.low, conf.high, p_interaction) |&gt;
+  knitr::kable(
+    digits = 3,
+    col.names = c(&quot;Characteristic&quot;, &quot;Subgroup&quot;, &quot;n&quot;, &quot;Adherent&quot;, &quot;OR (per 5 points)&quot;,
+                  &quot;Lower 95% CI&quot;, &quot;Upper 95% CI&quot;, &quot;Interaction p (LRT)&quot;),
+    caption = &quot;Stratum-specific associations between PHQ-9 total score and PrEP adherence&quot;
+  )</code></pre>
+<table>
+<caption>Stratum-specific associations between PHQ-9 total score and
+PrEP adherence</caption>
+<colgroup>
+<col width="22%" />
+<col width="11%" />
+<col width="2%" />
+<col width="7%" />
+<col width="15%" />
+<col width="11%" />
+<col width="11%" />
+<col width="17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Characteristic</th>
+<th align="left">Subgroup</th>
+<th align="right">n</th>
+<th align="right">Adherent</th>
+<th align="right">OR (per 5 points)</th>
+<th align="right">Lower 95% CI</th>
+<th align="right">Upper 95% CI</th>
+<th align="right">Interaction p (LRT)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Age &lt; 21</td>
+<td align="left">FALSE</td>
+<td align="right">33</td>
+<td align="right">15</td>
+<td align="right">0.295</td>
+<td align="right">0.081</td>
+<td align="right">0.794</td>
+<td align="right">0.043</td>
+</tr>
+<tr class="even">
+<td align="left">Age &lt; 21</td>
+<td align="left">TRUE</td>
+<td align="right">24</td>
+<td align="right">9</td>
+<td align="right">1.390</td>
+<td align="right">0.458</td>
+<td align="right">4.419</td>
+<td align="right">0.043</td>
+</tr>
+<tr class="odd">
+<td align="left">Education</td>
+<td align="left">post_primary</td>
+<td align="right">44</td>
+<td align="right">19</td>
+<td align="right">0.711</td>
+<td align="right">0.329</td>
+<td align="right">1.441</td>
+<td align="right">0.381</td>
+</tr>
+<tr class="even">
+<td align="left">Education</td>
+<td align="left">primary</td>
+<td align="right">13</td>
+<td align="right">5</td>
+<td align="right">0.301</td>
+<td align="right">0.035</td>
+<td align="right">1.677</td>
+<td align="right">0.381</td>
+</tr>
+<tr class="odd">
+<td align="left">Marital status</td>
+<td align="left">married</td>
+<td align="right">15</td>
+<td align="right">7</td>
+<td align="right">0.480</td>
+<td align="right">0.060</td>
+<td align="right">2.970</td>
+<td align="right">0.743</td>
+</tr>
+<tr class="even">
+<td align="left">Marital status</td>
+<td align="left">single</td>
+<td align="right">42</td>
+<td align="right">17</td>
+<td align="right">0.670</td>
+<td align="right">0.307</td>
+<td align="right">1.354</td>
+<td align="right">0.743</td>
+</tr>
+<tr class="odd">
+<td align="left">Salaried employment</td>
+<td align="left">No</td>
+<td align="right">34</td>
+<td align="right">15</td>
+<td align="right">0.482</td>
+<td align="right">0.163</td>
+<td align="right">1.261</td>
+<td align="right">0.435</td>
+</tr>
+<tr class="even">
+<td align="left">Salaried employment</td>
+<td align="left">Yes</td>
+<td align="right">23</td>
+<td align="right">9</td>
+<td align="right">0.828</td>
+<td align="right">0.306</td>
+<td align="right">2.044</td>
+<td align="right">0.435</td>
+</tr>
+<tr class="odd">
+<td align="left">Partner age</td>
+<td align="left">&lt;25 years</td>
+<td align="right">30</td>
+<td align="right">14</td>
+<td align="right">0.538</td>
+<td align="right">0.209</td>
+<td align="right">1.210</td>
+<td align="right">0.727</td>
+</tr>
+<tr class="even">
+<td align="left">Partner age</td>
+<td align="left">≥25 years</td>
+<td align="right">27</td>
+<td align="right">10</td>
+<td align="right">0.703</td>
+<td align="right">0.195</td>
+<td align="right">2.379</td>
+<td align="right">0.727</td>
+</tr>
+<tr class="odd">
+<td align="left">Multiple partners</td>
+<td align="left">No</td>
+<td align="right">44</td>
+<td align="right">20</td>
+<td align="right">0.556</td>
+<td align="right">0.241</td>
+<td align="right">1.156</td>
+<td align="right">0.453</td>
+</tr>
+<tr class="even">
+<td align="left">Multiple partners</td>
+<td align="left">Yes</td>
+<td align="right">13</td>
+<td align="right">4</td>
+<td align="right">1.096</td>
+<td align="right">0.208</td>
+<td align="right">6.007</td>
+<td align="right">0.453</td>
+</tr>
+<tr class="odd">
+<td align="left">Intimate partner violence</td>
+<td align="left">No</td>
+<td align="right">48</td>
+<td align="right">21</td>
+<td align="right">0.547</td>
+<td align="right">0.238</td>
+<td align="right">1.135</td>
+<td align="right">0.366</td>
+</tr>
+<tr class="even">
+<td align="left">Intimate partner violence</td>
+<td align="left">Yes</td>
+<td align="right">9</td>
+<td align="right">3</td>
+<td align="right">1.267</td>
+<td align="right">0.229</td>
+<td align="right">8.107</td>
+<td align="right">0.366</td>
+</tr>
+</tbody>
+</table>
+<pre class="r"><code># forest plot of stratum-specific odds ratios
+em_results |&gt;
+  mutate(
+    label = paste0(variable, &quot;: &quot;, modifier, &quot; (n = &quot;, n, &quot;)&quot;),
+    label = fct_rev(fct_inorder(label))
+  ) |&gt;
+  ggplot(aes(x = estimate, y = label, colour = variable)) +
+  geom_vline(xintercept = 1, linetype = &quot;dashed&quot;, colour = &quot;grey50&quot;) +
+  geom_errorbar(aes(xmin = conf.low, xmax = conf.high), width = 0.2, orientation = &quot;y&quot;) +
+  geom_point(size = 3) +
+  scale_x_log10() +
+  labs(
+    title = &quot;PHQ-9 Total Score and PrEP Adherence by Subgroup&quot;,
+    x = &quot;Odds Ratio per 5-point increase (log scale)&quot;,
+    y = NULL
+  ) +
+  theme(
+    legend.position = &quot;none&quot;,
+    plot.title.position = &quot;plot&quot;
+  )</code></pre>
+<p><img src="scores_PrEP_files/figure-html/effect_modification-1.png" alt="" width="90%" /></p>
+<div id="age-as-an-effect-modifier" class="section level2">
+<h2>6.1 Age as an Effect Modifier</h2>
+<pre class="r"><code># interaction model for age
+age_int_model =
+  glm(adherence ~ phq_total_5 * under21, data = phq_df, family = binomial(link = &quot;logit&quot;))
+
+age_int_model |&gt;
+  tidy(conf.int = TRUE, exponentiate = TRUE) |&gt;
+  knitr::kable(digits = 3, caption = &quot;PHQ-9 total score x age interaction model&quot;)</code></pre>
+<table>
+<caption>PHQ-9 total score x age interaction model</caption>
+<colgroup>
+<col width="30%" />
+<col width="11%" />
+<col width="12%" />
+<col width="12%" />
+<col width="10%" />
+<col width="11%" />
+<col width="12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">term</th>
+<th align="right">estimate</th>
+<th align="right">std.error</th>
+<th align="right">statistic</th>
+<th align="right">p.value</th>
+<th align="right">conf.low</th>
+<th align="right">conf.high</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">(Intercept)</td>
+<td align="right">3.386</td>
+<td align="right">0.725</td>
+<td align="right">1.682</td>
+<td align="right">0.093</td>
+<td align="right">0.894</td>
+<td align="right">16.352</td>
+</tr>
+<tr class="even">
+<td align="left">phq_total_5</td>
+<td align="right">0.295</td>
+<td align="right">0.569</td>
+<td align="right">-2.145</td>
+<td align="right">0.032</td>
+<td align="right">0.081</td>
+<td align="right">0.794</td>
+</tr>
+<tr class="odd">
+<td align="left">under21TRUE</td>
+<td align="right">0.134</td>
+<td align="right">0.970</td>
+<td align="right">-2.070</td>
+<td align="right">0.038</td>
+<td align="right">0.018</td>
+<td align="right">0.829</td>
+</tr>
+<tr class="even">
+<td align="left">phq_total_5:under21TRUE</td>
+<td align="right">4.713</td>
+<td align="right">0.800</td>
+<td align="right">1.937</td>
+<td align="right">0.053</td>
+<td align="right">1.046</td>
+<td align="right">25.309</td>
+</tr>
+</tbody>
+</table>
+<pre class="r"><code># predicted probability of adherence across PHQ-9 total score by age group
+expand_grid(
+  phq_total = 0:20,
+  under21 = c(FALSE, TRUE)
+) |&gt;
+  mutate(phq_total_5 = phq_total / 5) |&gt;
+  mutate(pred = predict(age_int_model, newdata = pick(everything()), type = &quot;response&quot;)) |&gt;
+  mutate(age_group = if_else(under21, &quot;Under 21&quot;, &quot;21 and older&quot;)) |&gt;
+  ggplot(aes(x = phq_total, y = pred, colour = age_group)) +
+  geom_line(linewidth = 1) +
+  scale_y_continuous(labels = scales::label_percent(), limits = c(0, 1)) +
+  labs(
+    title = &quot;Predicted PrEP Adherence by PHQ-9 Total Score and Age&quot;,
+    x = &quot;PHQ-9 total score&quot;,
+    y = &quot;Predicted probability of adherence&quot;,
+    colour = &quot;Age group&quot;
+  )</code></pre>
+<p><img src="scores_PrEP_files/figure-html/age_interaction-1.png" alt="" width="90%" /></p>
+</div>
+</div>
+
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+<script>
+$(document).ready(function () {
+  window.initializeCodeFolding("hide" === "show");
+});
+</script>
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
