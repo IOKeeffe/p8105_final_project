@@ -1,0 +1,6 @@
+"0","# examining missingness across `depressiveb` and `adherenceb` variables"
+"0","kenya_df |>"
+"0","  summarize("
+"0","    missing_depression = sum(is.na(depressiveb)),"
+"0","    missing_adherence = sum(is.na(adherenceb))"
+"0","  )"
