@@ -1,11 +1,10 @@
 ---
-title: "Other Risk Factors"
+title: "HIV Risk Exposures and Seven-Day PrEP Adherence"
 author: "Ian O'Keeffe"
 date: "2026-12-05"
 output: github_document
 ---
 
-# HIV Risk Exposures and Seven-Day PrEP Adherence
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(digits=4,
         fig.width=9,
@@ -26,7 +25,7 @@ prep_adherence <- prep_df |>
   filter(prep_use == 1L, !is.na(adherence_7d))
 ```
 
-## Summary
+# 1. Analytical Sample
 
 We measured whether various HIV risk exposures were associated with 7 day PrEP adherence among participants who reported having used PrEP since their previous visit. Adherence is defined as having used PrEP for at least five out of the past seven days. `r prep_df %>% filter(prep_use == 1) |> count() |> pull(n)` participants reported PrEP use. Of these, `r prep_df |> filter(prep_use == 1) %>% count(adherence_7d) |> filter(adherence_7d == 0) |> pull(n)` fell below the threshold and `r prep_df |> filter(prep_use == 1) %>% count(adherence_7d) |> filter(adherence_7d == 1) |> pull(n)` met the threshold. There was 1 missing adherence response, which was excluded from the analysis.
 
@@ -58,7 +57,10 @@ prep_df |>
   theme_minimal(base_size = 12)
 ```
 
-## Risk factors and Prep adherence
+# 2. Descriptive Analysis
+
+## 2.1 Adherence by HIV Risk Exposure
+
 We pivot the exposure columns longer to easily compare.
 ```{r pivot by exposure}
 exposure_vars <- c(
@@ -92,6 +94,8 @@ adherence_by_exposure <- prep_adherence |>
 
 
 ```
+
+## 2.2 Adherence Proportions and 95% Confidence Intervals
 
 We make a group of plots to examine the relationship between prep use and various exposures.
 
@@ -139,7 +143,10 @@ ggplot(adherence_plot_data, aes(x = prop_adherent, y = group_label)) +
 ```
 The largest difference was by reported transactional sex, although the 95% confidence interval extends to close to 50%. Adherence was lower among those who reported an STI diagnoses compared to those who did not. 
 
-## Fishers test for exposures
+# 3. Fisher’s Exact Tests
+
+## 3.1 Transactional Sex and PrEP Adherence
+
 ```{r}
 
 tx_chart = prep_adherence |>
@@ -154,7 +161,11 @@ tx_chart = prep_adherence |>
 knitr::kable(tx_chart)
 ```
 
-Among participants who reported PrEP use and had a recorded adherence outcome, 0 of 6 who reported transactional sex met the seven day adherence threshold, compared to 24 / 51 (47.1%) who did not report transactional sex. We use Fisher's exact test because several exposure groups were small. We also run the test against the other exposure groups, including a Holm adjustment to account for type 1 error.
+Among participants who reported PrEP use and had a recorded adherence outcome, 0 of 6 who reported transactional sex met the seven day adherence threshold, compared to 24 / 51 (47.1%) who did not report transactional sex.
+
+## 3.2 Tests Across Exposures and Holm Adjustment
+
+We use Fisher's exact test because several exposure groups were small. We also run the test against the other exposure groups, including a Holm adjustment to account for type 1 error.
 
 ```{r}
 fisher_p <- function(exposure, data) {
