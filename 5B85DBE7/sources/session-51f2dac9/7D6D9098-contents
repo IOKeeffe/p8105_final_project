@@ -10,6 +10,8 @@ navbar:
       href: data.html
     - text: "Exploratory Data Analysis"
       href: analysis.html
+    - text: "Other Risk Factors"
+      href: other_risks.html
     - text: "Project Report"
       href: report.html
 output:
