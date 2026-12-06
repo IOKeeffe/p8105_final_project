@@ -3,17 +3,17 @@
     "path": "~/Desktop/P8015 Coding/Final Project/Final Project/eda_section1.Rmd",
     "project_path": "eda_section1.Rmd",
     "type": "r_markdown",
-    "hash": "3888159605",
+    "hash": "0",
     "contents": "",
-    "dirty": false,
+    "dirty": true,
     "created": 1796584732499.0,
     "source_on_save": false,
     "relative_order": 6,
     "properties": {
         "source_window_id": "",
         "Source": "Source",
-        "cursorPosition": "706,0",
-        "scrollLine": "695",
+        "cursorPosition": "203,42",
+        "scrollLine": "198",
         "last_setup_crc32": "9288cc9ccbeee40"
     },
     "folds": "",
@@ -21,7 +21,7 @@
     "encoding": "UTF-8",
     "collab_server": "",
     "source_window": "",
-    "last_content_update": 1796599919611,
+    "last_content_update": 1796601286742,
     "read_only": false,
     "read_only_alternatives": []
 }
