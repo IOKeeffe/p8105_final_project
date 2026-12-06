@@ -84,9 +84,9 @@ phq_df |>
 ```
 ### Summarizing the Analytical Sample
 
-The analytical sample comprised 57 PrEP users with available 7-day adherence information, of whom 24 (42.1%) were adherent and 33 (57.9%) were non-adherent. This is the same sample as EDA Section 1. Two participants from the full dataset were not included: one (50-008) reported no PrEP use but was classified as adherent, and one (50-067) reported PrEP use but had missing adherence information. The published study appears to have counted 50-008 as adherent, which explains why it reports 25 adherent participants rather than 24.
+The analytical sample comprised 57 PrEP users with available 7-day adherence information, of whom 24 (42.1%) were adherent and 33 (57.9%) were non-adherent. Two participants from the full dataset were not included: one (50-008) reported no PrEP use but was classified as adherent, and one (50-067) reported PrEP use but had missing adherence information. The published study appears to have counted 50-008 as adherent, which explains why it reports 25 adherent participants rather than 24.
 
-The PHQ-9 total score, calculated as the sum of items 1-9, reproduced the dataset's moderate-to-severe indicator exactly: all 8 participants scoring 10 or above had `depressiveb = 1`, and the remaining 49 did not. This confirms that the total score and the binary depressive symptom status used in EDA Section 1 come from the same measure, so the continuous score can be used to examine the same question with more information.
+The PHQ-9 total score, calculated as the sum of items 1-9, reproduced the dataset's moderate-to-severe indicator exactly: all 8 participants scoring 10 or above had `depressiveb = 1`, and the remaining 49 did not. This confirms that the total score and the binary depressive symptom status used in Section 1 come from the same measure, so the continuous score can be used to examine the same question with more information.
 
 
 # 2. Descriptive Analysis
@@ -332,7 +332,7 @@ Risk ratios were consistently closer to the null than odds ratios. This is expec
 
 ## 3.1 Adjusted Item-Level Models
 
-Each question was refitted with age (`under21`) and educational attainment (`educatb`), the same adjustment set as EDA Section 1.
+Each question was refitted with age (`under21`) and educational attainment (`educatb`), the same adjustment set as Section 1.
 
 ```{r item_models_adjusted, message = F}
 # adjusted logistic regression: one model per question
@@ -505,7 +505,7 @@ Unlike the symptom items, the estimates for functional difficulty were consisten
 
 # 5. PHQ-9 Total Score Models
 
-The total score is scaled per 5 points, which matches the PHQ-9 severity bands (5, 10, 15, 20). For comparison with EDA Section 1, the same models were also fitted for moderate-to-severe depressive symptom status (`depressiveb`, PHQ-9 >= 10). Each exposure was modelled with logistic regression (OR) and modified Poisson regression (RR), unadjusted and adjusted for age and education.
+The total score is scaled per 5 points, which matches the PHQ-9 severity bands (5, 10, 15, 20). For comparison with Section 1, the same models were also fitted for moderate-to-severe depressive symptom status (`depressiveb`, PHQ-9 >= 10). Each exposure was modelled with logistic regression (OR) and modified Poisson regression (RR), unadjusted and adjusted for age and education.
 
 ```{r total_score_models, message = F}
 # exposures: continuous total score (per 5 points) and moderate-to-severe status (score >= 10)
@@ -585,7 +585,7 @@ fisher.test(dep_adh_table) |>
 
 Higher PHQ-9 total scores were associated with lower PrEP adherence, although this association was not statistically significant. Each 5-point increase in total score was associated with an OR of 0.64 (95% CI: 0.31-1.22, p = 0.189) unadjusted and 0.57 (95% CI: 0.27-1.13, p = 0.123) after adjustment for age and education. The corresponding risk ratios were 0.77 (95% CI: 0.52-1.12) and 0.72 (95% CI: 0.48-1.09), indicating an estimated 23-28% lower probability of adherence per 5-point increase.
 
-The models for moderate-to-severe depressive symptom status reproduced EDA Section 1 (unadjusted OR = 0.41, 95% CI: 0.06-1.98; adjusted OR = 0.35, 95% CI: 0.05-1.79). The corresponding risk ratios were 0.56 (95% CI: 0.16-1.92) unadjusted and 0.52 (95% CI: 0.14-1.86) adjusted: 25.0% (2 of 8) of participants with moderate-to-severe symptoms were adherent, compared with 44.9% (22 of 49) of those without.
+The models for moderate-to-severe depressive symptom status reproduced Section 1 (unadjusted OR = 0.41, 95% CI: 0.06-1.98; adjusted OR = 0.35, 95% CI: 0.05-1.79). The corresponding risk ratios were 0.56 (95% CI: 0.16-1.92) unadjusted and 0.52 (95% CI: 0.14-1.86) adjusted: 25.0% (2 of 8) of participants with moderate-to-severe symptoms were adherent, compared with 44.9% (22 of 49) of those without.
 
 Fisher's exact test gave the same conclusion as the published study (p = 0.446 here versus p = 0.44 in Ouma et al., 2025). Moderate-to-severe symptoms were reported by 18.2% of non-adherent and 8.3% of adherent participants, close to the published 18.5% and 8.0%; the small difference reflects the exclusion of participant 50-008.
 
