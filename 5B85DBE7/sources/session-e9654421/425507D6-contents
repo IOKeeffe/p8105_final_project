@@ -1,0 +1,26 @@
+---
+title: "Data Source and Cleaning"
+output:
+  html_document:
+    theme: yeti
+    toc: true
+    toc_float: true
+---
+
+<br>
+
+## Data Source
+This analysis uses cross-sectional survey data (N=300) published publicly on [Dryad by Ouma & Graham, 2026](https://datadryad.org/dataset/doi:10.5061/dryad.6q573n6b9?utm_source=chatgpt.com). Participants were young women enrolled an randomized controlled trial at a study site in  Western Kenya through the Kenya Medical Research Institute from 2023 to 2024.
+
+<br>
+
+## Data Cleaning
+
+<br>
+
+## Data Dictionary
+
+<br>
+
+## Demographic Variables
+
