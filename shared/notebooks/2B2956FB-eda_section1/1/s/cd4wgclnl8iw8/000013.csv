@@ -1,0 +1,10 @@
+"0","# fitting the adjusted logistic regression model"
+"0","adjusted_model ="
+"0","  glm("
+"0","    adherence ~ depressiveb + under21 + educatb,"
+"0","    data = adjustment_variables,"
+"0","    family = binomial(link = ""logit"")"
+"0","  )"
+"2","Error in eval(mf, parent.frame()) : 
+  object 'adjustment_variables' not found
+"

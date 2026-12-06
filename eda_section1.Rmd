@@ -338,13 +338,13 @@ scale_x_log10(expand = expansion(mult = c(0.15, 0.25))) +
 
 ## 4.2 Summarizing the Visualizations
 
-Among the `r prep_analysis_df |> nrow()` participants, 49 did not have moderate-to-severe depressive symptoms, while 8 did. The descriptive table shows that 22 of the 49 participants without moderate-to-severe symptoms were adherent (44.9%), compared with 2 of the 8 participants with moderate-to-severe symptoms (25.0%).
+Of the `r prep_analysis_df |> nrow()` participants included in the analysis, 8 were classified in the moderate-to-severe symptom group and 49 were not. The descriptive table shows that 22 of the 49 participants without moderate-to-severe symptoms were adherent (44.9%), compared with 2 of the 8 participants with moderate-to-severe symptoms (25.0%).
 
-The 100% stacked bar plot illustrates this difference in adherence distributions, with non-adherence more common among participants with moderate-to-severe depressive symptoms (75.0% versus 55.1%).
+The stacked bar plot illustrates this difference in PreP adherence distributions, with non-adherence more common among participants with moderate-to-severe depressive symptoms (75.0% vs. 55.1%).
 
 The forest plot presents the corresponding unadjusted logistic regression estimate. Participants with moderate-to-severe depressive symptoms had lower estimated odds of PrEP adherence (OR = 0.41, 95% CI: 0.06–1.98). However, this association was not statistically significant (p = 0.302).
 
-Overall, the findings suggest a potentially negative association between moderate-to-severe depressive symptoms and PrEP adherence, although substantial uncertainty remains due to the small number of participants with depressive symptoms.
+Overall, the findings show no meaningful association between moderate-to-severe depressive symptoms and PrEP adherence; substantial uncertainty remains due to the small number of participants with depressive symptoms.
 
 
 # 5. Adjusted Statistical Analysis
@@ -444,7 +444,7 @@ prep_analysis_df |>
 
 ## 5.4 Summarizing Potential Confounders by Depressive Symptom Status
 
-The distribution of potential confounding variables differed across depressive symptom severity groups. Notably, participants with moderate-to-severe depressive symptoms were more likely to report having a partner aged under 25 years (87.5% versus 46.9%) and medium perceived HIV risk (62.5% versus 20.4%) compared with participants without moderate-to-severe depressive symptoms. All participants with moderate-to-severe depressive symptoms were single, compared with 69.4% of those without moderate-to-severe symptoms. Post-primary education was common in both groups (87.5% versus 75.5%), while employment status and reported intimate partner violence (`ipvf`) showed relatively similar distributions.
+The distribution of potential confounding variables differed across depressive symptom severity groups. Notably, participants with moderate-to-severe depressive symptoms were more likely to report having a partner aged under 25 years (87.5% vs. 46.9%) and medium perceived HIV risk (62.5% vs. 20.4%) compared with participants without moderate-to-severe depressive symptoms. All participants with moderate-to-severe depressive symptoms were single, compared with 69.4% of those without moderate-to-severe symptoms. Post-primary education was common in both groups (87.5% vs. 75.5%), while employment status and reported intimate partner violence (IPV; `ipvf`) showed relatively similar distributions.
 
 Several variables also contained sparse categories, particularly marital status (`marital`) and partner age (`ptner_age`), which may create estimation difficulties if included in multivariable logistic regression. These descriptive findings identify potential differences in participant characteristics across depressive symptom groups but do not establish confounding. Further examination of their distributions by PrEP adherence status, alongside consideration of their theoretical and causal relevance, is necessary before selecting variables for adjustment.
 
@@ -492,9 +492,9 @@ prep_analysis_df |>
 
 ## 5.6 Summarizing Potential Confounders by PrEP Adherence Status
 
-The distribution of potential confounding variables was compared between participants classified as adherent and non-adherent. Post-primary education was similarly prevalent among adherent and non-adherent participants (79.2% versus 75.8%), as was salaried employment (37.5% versus 42.4%). Reported intimate partner violence was somewhat more common among non-adherent participants (18.2% versus 12.5%), while reported STI history was also more prevalent in this group (24.2% versus 8.3%). Multiple partnerships were reported by 27.3% of non-adherent participants compared with 16.7% of adherent participants.
+The distribution of potential confounding variables was compared between participants classified as PrEP adherent and non-adherent. Post-primary education was similarly prevalent among adherent and non-adherent participants (79.2% vs. 75.8%), as was salaried employment (37.5% vs. 42.4%). Reported IPV was slightly more common among non-adherent participants (18.2% versus 12.5%), while reported STI history was also more prevalent in this group (24.2% vs. 8.3%). Multiple partnerships were reported by 27.3% of non-adherent participants compared with 16.7% of adherent participants.
 
-Other characteristics, including age, marital status and partner age, showed relatively similar distributions across adherence groups. These descriptive differences provide an initial understanding of participant characteristics potentially related to PrEP adherence. However, they do not establish independent associations or identify confounders. Variable selection for the adjusted model should therefore also consider theoretical relevance, potential causal relationships, temporal ordering and the limited sample size.
+Other characteristics, including age (`under21`), marital status, and partner age (`ptner_age`), showed relatively similar distributions across adherence groups. These descriptive differences provide an initial understanding of participant characteristics potentially related to PrEP adherence. However, they do not establish independent associations or identify confounders. Variable selection for the adjusted model should also consider theoretical relevance, temporal ordering, and the limited sample size.
 
 ## 5.7 Selecting Variables for Adjustment
 
@@ -524,9 +524,9 @@ adjustment_variables |>
 
 ## 5.8 Summarizing Variable Selection for Adjustment
 
-Age (under21) and educational attainment (educatb) were selected as initial candidate adjustment variables based on their potential relevance to depressive symptom status and PrEP adherence. The resulting dataset contained 57 participants with complete information on depressive symptom status, PrEP adherence and both candidate adjustment variables. No additional observations were excluded due to missing data.
+Age and educational attainment (`educatb`) were selected as initial candidate adjustment variables based on their relevance to depressive symptom status and PrEP adherence. The resulting dataset contained 57 participants with complete information on depressive symptom status, PrEP adherence and both candidate adjustment variables. No additional observations were excluded due to missing data.
 
-Given the limited analytical sample and the small number of participants with moderate-to-severe depressive symptoms, a parsimonious adjustment strategy was prioritised. These variables were therefore retained for further assessment in the adjusted logistic regression model, subject to evaluation of model stability and the appropriateness of the proposed adjustment set.
+Given the limited analytic sample and the small number of participants in the moderate-to-severe depressive symptom subgroup, a parsimonious adjustment strategy was prioritized. These variables were therefore retained for further assessment in the adjusted logistic regression model, subject to evaluation of model stability and the appropriateness of the proposed adjustment set.
 
 ## 5.9 Fitting the Adjusted Logistic Regression
 
@@ -626,34 +626,42 @@ Comparison of the unadjusted and adjusted logistic regression models demonstrate
 
 Both models suggested lower odds of PrEP adherence among participants with moderate-to-severe depressive symptoms. Adjustment resulted in a slightly lower odds ratio and narrower confidence interval, although substantial uncertainty remained. Neither estimate was statistically significant, and both confidence intervals included the null value.
 
-Overall, adjustment for age and educational attainment did not substantially alter the direction or interpretation of the observed association. However, the limited analytical sample and small number of participants with moderate-to-severe depressive symptoms restrict the precision and reliability of these estimates.
+Overall, adjustment for age and educational attainment did not substantially alter the direction or interpretation of the observed association. However, the limited analytic sample and small number of participants with moderate-to-severe depressive symptoms restrict the precision and reliability of these estimates.
 
 ## 5.15 Visualizing the Unadjusted and Adjusted Associations
 
 ```{r visualizing_unadjusted_adjusted, message = F}
 # preparing results for the combined forest plot
-combined_results |>
-  mutate(
-    model = factor(
-      model,
-      levels = c("Unadjusted", "Adjusted")
-    ),
-    model_label = case_when(
-      model == "Unadjusted" ~ "Unadjusted model",
-      model == "Adjusted" ~ "Adjusted model"
-    )
-  ) |>
+combined_plot_df <- combined_results
+combined_plot_df$model <- factor(
+  combined_plot_df$model,
+  levels = c("Unadjusted", "Adjusted")
+)
+combined_plot_df$model_label <- ifelse(
+  combined_plot_df$model == "Unadjusted",
+  "Unadjusted model",
+  ifelse(combined_plot_df$model == "Adjusted", "Adjusted Model", NA)
+)
+
+title_combined <- paste(
+  strwrap(
+    "Unadjusted and Adjusted Associations Between Depressive Symptoms and PrEP Adherence",
+    width = 45
+  ),
+  collapse = "\n"
+)
+
+combined_plot_df |>
   ggplot(
     aes(
       x = estimate,
-      y = model_label,
-      colour = model
+      y = model_label
     )
   ) +
   geom_vline(
     xintercept = 1,
     linetype = "dashed",
-    colour = "grey50"
+    colour = "grey40"
   ) +
   geom_errorbar(
     aes(
@@ -661,26 +669,34 @@ combined_results |>
       xmax = conf.high
     ),
     width = 0.15,
-    orientation = "y"
+    orientation = "y",
+    colour = vir_cols[1],
+    linewidth = 0.8
   ) +
-  geom_point(size = 3) +
-  scale_x_log10() +
-  scale_colour_viridis_d() +
+  geom_point(
+    size = 3,
+    colour = vir_cols[1],
+    fill = vir_cols[2],
+    shape = 21,
+    stroke = 1.2
+  ) +
+  scale_x_log10(expand = expansion(mult = c(0.15, 0.25))) +
   labs(
-    title = "Unadjusted and Adjusted Associations Between",
-    subtitle = "Depressive Symptoms and PrEP Adherence",
-    x = "Odds Ratio (log scale)",
-    y = NULL,
-    colour = "Regression Model"
+    title = title_combined,
+    x = "Odds Ratio (Log Scale)",
+    y = NULL
   ) +
+  theme_minimal() +
   theme(
-    legend.position = "none"
+    legend.position = "bottom",
+    plot.title = element_text(hjust = 0.5, lineheight = 1.15),
+    plot.title.position = "plot"
   )
 ```
 
 ## 5.16 Summarizing the Visualizations
 
-The combined forest plot illustrates the estimated associations between moderate-to-severe depressive symptoms and PrEP adherence from the unadjusted and adjusted logistic regression models. Both point estimates were below the null value of 1, indicating lower estimated odds of PrEP adherence among participants with moderate-to-severe depressive symptoms.
+The combined forest plot illustrates the estimated associations between moderate-to-severe depressive symptom status and PrEP adherence from the unadjusted and adjusted logistic regression models. Both point estimates were below the null value of 1, indicating lower estimated odds of PrEP adherence among participants with moderate-to-severe depressive symptoms.
 
 The unadjusted model produced an odds ratio of 0.41 (95% CI: 0.06–1.98), while the adjusted model produced an odds ratio of 0.35 (95% CI: 0.05–1.79). Adjustment for age and educational attainment resulted in a modest shift in the estimated association towards a stronger inverse relationship.
 
@@ -688,32 +704,3 @@ However, both confidence intervals crossed the reference line at an odds ratio o
 
 Overall, the visualization reinforces the findings from the regression analyses: moderate-to-severe depressive symptoms were associated with lower estimated odds of PrEP adherence, but the available data provide insufficient evidence to establish a statistically significant association.
 
-# 6. Limitations
-
-Several limitations should be considered when interpreting these findings.
-
-1. __Small analytical sample:__ The analytical sample comprised `r prep_analysis_df |> nrow()` participants, of whom only 8 had moderate-to-severe depressive symptoms. Furthermore, only 2 participants in this group were classified as adherent. This limited sample size reduces the precision of the estimated associations and restricts the number of covariates that can reasonably be included in an adjusted model. Consequently, the findings should be interpreted cautiously.
-
-2. __Substantial missing adherence information:__ Adherence information was missing for 242 (80.7%) of the original 300 participants. Consequently, the primary analysis was restricted to participants reporting PrEP use with available adherence information. This substantial missingness may have introduced selection bias if participants with and without available adherence information differed systematically in their depressive symptom status or other relevant characteristics.
-
-3. __Imprecision of the estimated association:__ Both the unadjusted and adjusted estimates were imprecise, as reflected by their wide 95% confidence intervals. The unadjusted model produced an odds ratio of 0.41 (95% CI: 0.06–1.98), while the adjusted model produced an odds ratio of 0.35 (95% CI: 0.05–1.79). Both confidence intervals included the null value of 1, indicating considerable uncertainty regarding the magnitude and direction of the underlying association. The limited number of participants with moderate-to-severe depressive symptoms likely contributed to this imprecision.
-
-4. __Potential residual confounding:__ The initial analysis used unadjusted logistic regression and did not account for potential confounding. An adjusted model subsequently incorporated age and educational attainment. Although the estimated odds ratio changed modestly following adjustment, other potentially relevant demographic, socioeconomic and behavioural characteristics were not included. Therefore, residual confounding may remain. Furthermore, the selection of adjustment variables was constrained by the small analytical sample and the need to avoid an overly complex model.
-
-5. __Potential instability of the adjusted model:__ The adjusted logistic regression included age and educational attainment alongside depressive symptom status. However, the small number of participants with moderate-to-severe depressive symptoms relative to the number of model parameters may have resulted in unstable estimates. Conventional logistic regression may be particularly sensitive to sparse data, limiting the reliability and reproducibility of the adjusted estimates. Further assessment using methods designed for small-sample logistic regression would be beneficial.
-
-6. __Limited generalizability:__ The findings may have limited generalizability beyond the participants included in the analytical sample. In particular, the analysis was restricted to participants reporting PrEP use with available adherence information. The substantial missingness and small number of participants with moderate-to-severe depressive symptoms further limit the extent to which these findings can be applied to broader populations of PrEP users.
-
-Additionally, a data-quality discrepancy was identified in which one participant reported no PrEP use but was classified as adherent. This observation was excluded from the primary analysis because the analytical sample was restricted to participants reporting PrEP use. The discrepancy could not be resolved using the available dataset documentation.
-
-A sensitivity analysis incorporating this additional observation was therefore not conducted because the validity of its adherence classification could not be established. Including a participant with an uncertain adherence classification could have produced a methodologically inappropriate alternative analysis. Further investigation using the original study documentation would be necessary to determine whether such an analysis is justified.
-
-# 7. Conclusion
-
-This analysis examined the association between moderate-to-severe depressive symptoms and PrEP adherence among participants reporting PrEP use in a dataset of 300 participants. The primary analytical sample comprised `r prep_analysis_df |> nrow()` participants with available information on depressive symptom status and PrEP adherence.
-
-The unadjusted logistic regression suggested that participants with moderate-to-severe depressive symptoms had lower odds of PrEP adherence compared with those without moderate-to-severe depressive symptoms (OR = 0.41, 95% CI: 0.06–1.98, p = 0.302). Following adjustment for age and educational attainment, the estimated association remained inverse, with an adjusted odds ratio of 0.35 (95% CI: 0.05–1.79, p = 0.244). Although adjustment modestly strengthened the estimated inverse association, neither model provided statistically significant evidence of an association between depressive symptom status and PrEP adherence.
-
-Current research suggests a negative relationship between moderate-to-severe depressive symptoms and PrEP adherence (citation); however, uncertainty remains as with this sample, we found that there was no relationship between moderate-to-severe depressive symptoms and PrEP adherence. The small analytic sample, limited number of participants with moderate-to-severe depressive symptoms, substantial missing adherence information and potential instability of the adjusted model restrict the strength of the conclusions that can be drawn.
-
-Further research involving larger samples, more complete adherence data and appropriately specified adjusted statistical models is needed to better understand the relationship between depressive symptoms and PrEP adherence. Such research may help clarify whether depressive symptoms represent an important factor associated with adherence and inform strategies to support PrEP use among individuals experiencing mental health difficulties.
