@@ -1,0 +1,26 @@
+name: "prep-mental-health-kenya"
+output_dir: "."
+navbar:
+  title: ""
+  left:
+    - text: "Home"
+      href: index.html
+  right:
+    - text: "Data"
+      href: data.html
+    - text: "Model Analysis"
+      menu:
+        - text: "Depressive Status"
+          href: eda_section1.html
+        - text: "Depressive Symptoms"
+          href: scores_PrEP.html
+        - text: "Other Risk"
+          href: other_risks.html
+    - text: "Project Report"
+      href: report.html
+output:
+  html_document:
+    theme: yeti
+    toc: true
+    toc_float: true
+    code_folding: hide
