@@ -15,13 +15,12 @@ Our team brings academic and professional interest in infectious disease epidemi
 <br>
 
 ## Related Work
-Anything that inspired you, such as a paper, a web site, or something we discussed in class. 
-+ Could someone add something here that stood out to them?
+
 
 <br>
 
 ## Initial Questions
-What questions are you trying to answer? How did these questions evolve over the course of the project? What new questions did you consider in the course of your analysis?
+
 
 ## Present Research Questions
 **Among young women aged 18-24 in Western Kenya, how are depressive symptoms (measured by the PHQ-9) associated with PrEP adherence in the past 7 days?**
@@ -43,7 +42,7 @@ What questions are you trying to answer? How did these questions evolve over the
 
 <br>
 
-### Exploratory Data Analysis
+## Exploratory Data Analysis
 Visualizations, summaries, and exploratory statistical analyses. Justify the steps you took, and show any major changes to your ideas.
 
 <br>
