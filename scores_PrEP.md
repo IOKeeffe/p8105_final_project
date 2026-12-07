@@ -237,7 +237,8 @@ item_summary |>
 ```
 
 <img src="scores_PrEP_files/figure-gfm/item_scores_by_adherence-1.png" alt="" width="90%" />
-\### Summarizing Item-Level Scores
+
+### Summarizing Item-Level Scores
 
 For seven of the nine PHQ-9 symptoms (items 1-7), non-adherent
 participants had higher mean scores than adherent participants, and for
@@ -1098,4 +1099,4 @@ from 0 to 12, so the predicted curves at higher scores are
 extrapolations. It is nonetheless a plausible hypothesis for larger
 studies, given that Ouma et al. (2025) note that younger and older girls
 and women in Western Kenya have different HIV risk profiles and PrEP
-ahderence patterns.
+adherence patterns.
