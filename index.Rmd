@@ -1,5 +1,5 @@
 ---
-title: "Depressive Symptoms and PrEP Adherence Among Young Women in Western Kenya"
+title: "Depressive Symptoms and PrEP Adherence"
 output:
   html_document:
     theme: yeti
@@ -26,7 +26,8 @@ Oral pre-exposure prophylaxis (PrEP) adherence among young women aged 18-24 in W
 
 <br>
 
-* link to report
-* link to screencast
-* link to github repo
-* Learn more about the PHQ-9
+## Important Links
+* See our Final Report (insert link)
+* See our screencast (insert link)
+* See our Github Repository (insert link)
+* Learn more about the PHQ-9 (insert link)

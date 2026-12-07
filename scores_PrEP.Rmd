@@ -127,6 +127,8 @@ phq_df |>
   ) +
   theme(legend.position = "none")
 ```
+
+
 ### Summarizing the Total Score Distributions
 
 Non-adherent participants had higher PHQ-9 total scores than adherent participants (mean = 5.85, SD = 4.56 vs. mean 4.38, SD = 3.44; median 6 vs. 4). However, the distributions overlapped, and the difference was not statistically significant (Wilcoxon rank-sum p = 0.22). Scores in the sample ranged from 0 to 16, and most participants in both groups scored below the moderate-to-severe cut-off of 10.
