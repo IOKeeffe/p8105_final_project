@@ -14,9 +14,9 @@ navbar:
           href: eda_section1.html
         - text: "Depressive Symptoms"
           href: scores_PrEP.html
-        - text: "Other Risk"
+        - text: "Additional Risk"
           href: other_risks.html
-    - text: "Project Report"
+    - text: "Final Report"
       href: report.html
 output:
   html_document:
