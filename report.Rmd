@@ -37,10 +37,16 @@ Our team initially set out to investigate the U.S. HIV treatment landscape using
 ## Data Source and Cleaning
 
 ### Source
+We obtained our data from Ouma et al. (2025), *Evaluation of depressive symptoms,
+HIV vulnerability and oral PrEP use and adherence among adolescent girls
+and young women in Western Kenya: a cross-sectional study*.  [Data Dryad] (https://datadryad.org/dataset/doi:10.5061/dryad.6q573n6b9).
+
 
 ### Scraping Method
+The data was available as a CSV download.
 
 ### Cleaning
+We standardized column names with`janitor::clean-names`, and renamed certain column names for readability purposes(e.g. risk was renamed perceived_hiv_risk). String responses were cleaned, and corrected for consistency ("dont know" was turned to "don't know).   Binary yes / no responses were changed to 1 and 0 for analysis purposes. 
 
 <br>
 
