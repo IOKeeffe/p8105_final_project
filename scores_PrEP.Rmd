@@ -189,6 +189,8 @@ item_summary |>
   ) +
   theme(plot.title.position = "plot")
 ```
+
+
 ### Summarizing Item-Level Scores
 
 For seven of the nine PHQ-9 symptoms (items 1-7), non-adherent participants had higher mean scores than adherent participants, and for six of these they also endorsed the symptom (score of 1 or more) more often. The largest differences were in somatic symptoms: tiredness or little energy (item 5) was endorsed by 60.6% of non-adherent versus 37.5% of adherent participants, appetite or weight changes (item 4) by 54.5% versus 33.3%, and sleep problems (item 3) by 51.5% versus 33.3%. Differences in the core mood items were smaller: feeling down, depressed, irritable or hopeless (item 1) was endorsed by 60.6% versus 54.2%, and little interest or pleasure (item 2) by 54.5% versus 50.0%.
@@ -206,7 +208,7 @@ Each PHQ-9 item was entered in its own unadjusted model. Items 1-9 are scored 0-
 
 Holm adjustment accounts for the 10 tests in each approach. The functional difficulty question (phq_11) is not a symptom and is analysed separately in Section 4.
 
-```{r item_distributions, message = F}
+```{r item_distributions, message=FALSE}
 # response distribution of every question in the analytical sample
 phq_df |>
   select(all_of(c(all_items, "phq_11"))) |>
@@ -742,4 +744,4 @@ The interaction model estimated that the association between PHQ-9 total score a
 
 Modified Poisson regression gave the same pattern. Among participants aged 21 and older, each 5-point increase in PHQ-9 total score was associated with a 47% lower probability of adherence (RR = 0.53, 95% CI: 0.32-0.86, p = 0.011). Among participants under 21, there was no clear association (RR = 1.22, 95% CI: 0.64-2.36, p = 0.547). The predicted probability plot illustrates this difference: predicted adherence falls steeply with increasing PHQ-9 score among older participants but stays roughly flat among younger participants.
 
-This finding should be treated as exploratory. It was one of seven interactions tested and did not survive Holm correction; it rests on 33 and 24 participants; and scores among participants under 21 only ranged from 0 to 12, so the predicted curves at higher scores are extrapolations. It is nonetheless a plausible hypothesis for larger studies, given that Ouma et al. (2025) note that younger and older girls and women in Western Kenya have different HIV risk profiles and PrEP ahderence patterns.
+This finding should be treated as exploratory. It was one of seven interactions tested and did not survive Holm correction; it rests on 33 and 24 participants; and scores among participants under 21 only ranged from 0 to 12, so the predicted curves at higher scores are extrapolations. It is nonetheless a plausible hypothesis for larger studies, given that Ouma et al. (2025) note that younger and older girls and women in Western Kenya have different HIV risk profiles and PrEP adherence patterns.
