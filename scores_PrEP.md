@@ -148,7 +148,8 @@ phq_df |>
 ```
 
 <img src="scores_PrEP_files/figure-gfm/total_score_by_adherence-1.png" alt="" width="90%" />
-\### Summarizing the Total Score Distributions
+
+### Summarizing the Total Score Distributions
 
 Non-adherent participants had higher PHQ-9 total scores than adherent
 participants (mean = 5.85, SD = 4.56 vs. mean 4.38, SD = 3.44; median 6
@@ -816,9 +817,9 @@ fisher.test(dep_adh_table) |>
 ```
 
     ## # A tibble: 1 × 6
-    ##   estimate p.value conf.low conf.high method                          alternative
-    ##      <dbl>   <dbl>    <dbl>     <dbl> <chr>                           <chr>      
-    ## 1    0.415   0.446   0.0374      2.63 Fisher's Exact Test for Count … two.sided
+    ##   estimate p.value conf.low conf.high method                             alternative
+    ##      <dbl>   <dbl>    <dbl>     <dbl> <chr>                              <chr>      
+    ## 1    0.415   0.446   0.0374      2.63 Fisher's Exact Test for Count Data two.sided
 
 ### Summarizing the Total Score and Depressive Symptom Status Models
 
