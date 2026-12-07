@@ -31,9 +31,9 @@ scale_fill_discrete = scale_fill_viridis_d
 ```
 
 # Methods
-Following Ouma et al. (2025), modified Poisson regression with robust standard errors was used to estimate risk ratios. Because few participants were adherent (25 in the published study; 24 in our analytical sample), the published study did not model adherence; we report item-level and interaction models as exploratory, alongside logistic regression for comparison with our analysis of how moderate-to-severe depressive symptom status is associated with PrEP adherence in the past 7 days.
+Following Ouma et al. (2025), modified Poisson regression with robust standard errors was used to estimate risk ratios (RR). Because few participants were adherent (25 in the published study; 24 in our analytic sample), the published study did not model adherence. We report item-level and interaction models as exploratory, alongside logistic regression for comparison with our analysis of how moderate-to-severe depressive symptoms are associated with PrEP adherence in the past 7 days.
 
-# 1. Analytical Sample
+# 1. Analytic Sample
 
 ```{r analytical_sample, message = F}
 # loading and cleaning the data (renames columns; yes/no variables recoded to 1/0)
@@ -82,11 +82,11 @@ dim(phq_df)
 phq_df |>
   count(phq_total >= 10, depressiveb)
 ```
-### Summarizing the Analytical Sample
+### Summarizing the Analytic Sample
 
-The analytical sample comprised 57 PrEP users with available 7-day adherence information, of whom 24 (42.1%) were adherent and 33 (57.9%) were non-adherent. Two participants from the full dataset were not included: one (50-008) reported no PrEP use but was classified as adherent, and one (50-067) reported PrEP use but had missing adherence information. The published study appears to have counted 50-008 as adherent, which explains why it reports 25 adherent participants rather than 24.
+The analytic sample comprised of 57 PrEP users with available 7-day adherence information, of whom 24 (42.1%) were adherent and 33 (57.9%) were not adherent. Two participants from the full dataset were not included: one (50-008) reported no PrEP use but was classified as adherent, and one (50-067) reported PrEP use but had missing adherence information. The published study appears to have counted 50-008 as adherent, which explains why it reports 25 adherent participants rather than 24.
 
-The PHQ-9 total score, calculated as the sum of items 1-9, reproduced the dataset's moderate-to-severe indicator exactly: all 8 participants scoring 10 or above had `depressiveb = 1`, and the remaining 49 did not. This confirms that the total score and the binary depressive symptom status used in Section 1 come from the same measure, so the continuous score can be used to examine the same question with more information.
+The PHQ-9 total score, calculated as the sum of items 1-9, reproduced the dataset's moderate-to-severe indicator: all 8 participants scoring 10 or above had `depressiveb = 1`, and the remaining 49 did not. This confirms that the total score and the binary depressive symptom status used in Section 1 come from the same measure, so the continuous score can be used to examine the same question with more information.
 
 
 # 2. Descriptive Analysis
@@ -129,9 +129,9 @@ phq_df |>
 ```
 ### Summarizing the Total Score Distributions
 
-Non-adherent participants had higher PHQ-9 total scores than adherent participants (mean 5.85, SD 4.56 versus mean 4.38, SD 3.44; median 6 versus 4). However, the distributions overlapped substantially, and the difference was not statistically significant (Wilcoxon rank-sum p = 0.22). Scores in the sample ranged from 0 to 16, and most participants in both groups scored below the moderate-to-severe cut-off of 10.
+Non-adherent participants had higher PHQ-9 total scores than adherent participants (mean = 5.85, SD = 4.56 vs. mean 4.38, SD = 3.44; median 6 vs. 4). However, the distributions overlapped, and the difference was not statistically significant (Wilcoxon rank-sum p = 0.22). Scores in the sample ranged from 0 to 16, and most participants in both groups scored below the moderate-to-severe cut-off of 10.
 
-Adherence declined steadily across PHQ-9 severity bands: 48.1% (13 of 27) among participants with minimal symptoms, 40.9% (9 of 22) with mild symptoms, 33.3% (2 of 6) with moderate symptoms, and 0% (0 of 2) with moderately severe symptoms. This gradient is consistent with an inverse dose-response relationship between depressive symptoms and adherence, although the higher severity bands contain very few participants.
+PrEP adherence declined steadily across PHQ-9 severity bands: 48.1% (13 of 27) among participants with minimal symptoms, 40.9% (9 of 22) with mild symptoms, 33.3% (2 of 6) with moderate symptoms, and 0% (0 of 2) with moderately severe symptoms. This gradient is consistent with an inverse dose-response relationship between depressive symptoms and adherence, although the higher severity bands contain very few participants.
 
 
 ## 2.2 Item-Level Scores by Adherence Status
@@ -191,16 +191,16 @@ item_summary |>
 
 For seven of the nine PHQ-9 symptoms (items 1-7), non-adherent participants had higher mean scores than adherent participants, and for six of these they also endorsed the symptom (score of 1 or more) more often. The largest differences were in somatic symptoms: tiredness or little energy (item 5) was endorsed by 60.6% of non-adherent versus 37.5% of adherent participants, appetite or weight changes (item 4) by 54.5% versus 33.3%, and sleep problems (item 3) by 51.5% versus 33.3%. Differences in the core mood items were smaller: feeling down, depressed, irritable or hopeless (item 1) was endorsed by 60.6% versus 54.2%, and little interest or pleasure (item 2) by 54.5% versus 50.0%.
 
-Two items showed the opposite pattern. Psychomotor changes (item 8) were endorsed more often by adherent participants (25.0% versus 15.2%), and thoughts of death or self-harm (item 9) had a slightly higher mean score among adherent participants (0.33 versus 0.21), although endorsement was similar (16.7% versus 18.2%). Both items had low endorsement overall, so these differences rest on a small number of participants.
+Two items showed the opposite pattern. Psychomotor changes (item 8) were endorsed more often by adherent participants (25.0% vs. 15.2%), and thoughts of death or self-harm (item 9) had a slightly higher mean score among adherent participants (33.0% vs. 21.0%), although endorsement was similar (16.7% vss 18.2%). Both items had low endorsement overall, so these differences rest on a small number of participants.
 
-These descriptive patterns suggest that any association between depressive symptoms and adherence may be driven more by somatic symptoms (energy, appetite and sleep) than by mood symptoms.
+These descriptive patterns suggest that any association between depressive symptoms and adherence may be driven more by somatic symptoms (energy, appetite, and sleep) than by mood symptoms.
 
-# 3. Individual PHQ Questions vs PrEP Adherence (phq_1 to phq_10)
+# 3. Individual PHQ Items vs. PrEP Adherence (`phq_1` to `phq_10`)
 
-Each question was entered in its own unadjusted model. Items 1-9 are scored 0-3, so estimates are per one-point increase. Item 10 (depressed most days in the past year) is yes/no, so its estimate compares "yes" with "no". Two approaches were used:
+Each PHQ-9 item was entered in its own unadjusted model. Items 1-9 are scored 0-3, so estimates are per one-point increase. Item 10 (depressed most days in the past year) is yes/no, so its estimate compares "yes" with "no". Two approaches were used:
 
 - **Logistic regression** gives the odds ratio (OR) of adherence.
-- **Modified Poisson regression** (Poisson GLM with robust sandwich standard errors; Zou, 2004) gives the risk ratio (RR). Adherence is common here (24 of 57, 42%), so the OR overstates the RR, and the RR is easier to interpret.
+- **Modified Poisson regression** (Poisson GLM with robust sandwich standard errors; Zou, 2004) gives the RR. Adherence is common here (24 of 57, 42%), so the OR overstates the RR, and the RR is easier to interpret.
 
 Holm adjustment accounts for the 10 tests in each approach. The functional difficulty question (phq_11) is not a symptom and is analysed separately in Section 4.
 
@@ -324,11 +324,11 @@ item_results |>
 
 ### Summarizing the Unadjusted Item-Level Models
 
-No individual PHQ question was statistically significantly associated with 7-day PrEP adherence in unadjusted logistic or modified Poisson regression, before or after Holm correction. Consistent with the descriptive results, the strongest associations were inverse and involved somatic symptoms. Each one-point increase in tiredness or little energy (item 5) was associated with lower odds of adherence (OR = 0.56, 95% CI: 0.27-1.04, p = 0.087) and an estimated 31% lower probability of adherence (RR = 0.69, 95% CI: 0.44-1.09). Appetite or weight changes (item 4; OR = 0.61, 95% CI: 0.31-1.12, p = 0.130) and sleep problems (item 3; OR = 0.67, 95% CI: 0.35-1.18, p = 0.191) showed similar inverse associations. Participants who reported feeling depressed most days in the past year (item 10) had lower odds of adherence than those who did not (OR = 0.44, 95% CI: 0.14-1.33, p = 0.151; RR = 0.64, 95% CI: 0.35-1.15).
+No individual PHQ question was statistically significantly associated with 7-day oral PrEP adherence in unadjusted logistic or modified Poisson regression, before or after Holm correction. Consistent with the descriptive results, the strongest associations were inverse and involved somatic symptoms. Each one-point increase in tiredness or little energy (item 5) was associated with lower odds of adherence (OR = 0.56, 95% CI: 0.27-1.04, p = 0.087) and an estimated 31% lower probability of adherence (RR = 0.69, 95% CI: 0.44-1.09). Appetite or weight changes (item 4; OR = 0.61, 95% CI: 0.31-1.12, p = 0.130) and sleep problems (item 3; OR = 0.67, 95% CI: 0.35-1.18, p = 0.191) showed similar inverse associations. Participants who reported feeling depressed most days in the past year (item 10) had lower odds of adherence than those who did not (OR = 0.44, 95% CI: 0.14-1.33, p = 0.151; RR = 0.64, 95% CI: 0.35-1.15).
 
-Eight of the ten questions had estimates below 1. Psychomotor changes (item 8) and thoughts of death or self-harm (item 9) had estimates above 1 (OR = 1.31 for each), but with wide confidence intervals. All Holm-adjusted p-values were 0.87 or higher.
+Eight of the ten PHQ-9 items had estimates below 1. Psychomotor changes (item 8) and thoughts of death or self-harm (item 9) had estimates above 1 (OR = 1.31 for each), but with wide confidence intervals. All Holm-adjusted p-values were 0.87 or higher.
 
-Risk ratios were consistently closer to the null than odds ratios. This is expected because adherence was common (42%), so odds ratios exaggerate the relative difference in probability. Both methods agreed on the direction of every estimate.
+RRs were consistently closer to the null than ORs. This is expected because adherence was common (42%), so ORs exaggerate the relative difference in probability. Both methods agreed on the direction of every estimate.
 
 ## 3.1 Adjusted Item-Level Models
 
@@ -423,14 +423,14 @@ bind_rows(
 
 ### Summarizing the Adjusted Item-Level Models
 
-Adjustment for age and education changed the item-level estimates only slightly, indicating little confounding by these variables. Tiredness or little energy (item 5) remained the strongest association (adjusted OR = 0.50, 95% CI: 0.22-0.97, p = 0.063; adjusted RR = 0.66, 95% CI: 0.41-1.05, p = 0.080). The profile-likelihood confidence interval for the adjusted odds ratio narrowly excluded 1, while the Wald p-value narrowly exceeded 0.05; this borderline result should be interpreted as weak evidence rather than a clear association. The association for feeling down, depressed, irritable or hopeless (item 1) strengthened after adjustment (OR = 0.73 unadjusted versus 0.60 adjusted, p = 0.159), as did appetite or weight changes (item 4; adjusted OR = 0.56, 95% CI: 0.27-1.05, p = 0.091).
+Adjustment for age and education changed the item-level estimates slightly, indicating little confounding by these variables. Tiredness or little energy (item 5) remained the strongest association (adjusted OR = 0.50, 95% CI: 0.22-0.97, p = 0.063; adjusted RR = 0.66, 95% CI: 0.41-1.05, p = 0.080). The profile-likelihood confidence interval for the adjusted OR excluded 1, while the Wald p-value narrowly exceeded 0.05; this borderline result should be interpreted as weak evidence rather than a clear association. The association for feeling down, depressed, irritable or hopeless (item 1) strengthened after adjustment (OR = 0.73 unadjusted versus 0.60 adjusted, p = 0.159), as did appetite or weight changes (item 4; adjusted OR = 0.56, 95% CI: 0.27-1.05, p = 0.091).
 
 No adjusted estimate remained close to significance after Holm correction (smallest Holm p = 0.63). The forest plot shows that unadjusted and adjusted risk ratios overlapped almost completely for every question. Overall, adjustment did not change the interpretation: somatic symptoms showed the most consistent inverse association with adherence, but the evidence was not statistically conclusive.
 
 
 # 4. Functional Difficulty (phq_11) and PrEP Adherence
 
-phq_11 asks how difficult the problems on the form have made it to work, take care of things at home or get along with other people (0-4). It is not part of the PHQ-9 total. It was analysed as a score (per level), as two yes/no cut-offs, and adjusted for the PHQ-9 total score to ask whether difficulty is related to adherence beyond symptom severity.
+`phq_11` asks how difficult the problems on the form have made it to work, take care of things at home or get along with other people (0-4). It is not part of the PHQ-9 total. It was analysed as a score (per level), as two yes/no cut-offs, and adjusted for the PHQ-9 total score to ask whether difficulty is related to adherence beyond symptom severity.
 
 ```{r functional_difficulty, message = F}
 phq_df =
@@ -505,7 +505,7 @@ Unlike the symptom items, the estimates for functional difficulty were consisten
 
 # 5. PHQ-9 Total Score Models
 
-The total score is scaled per 5 points, which matches the PHQ-9 severity bands (5, 10, 15, 20). For comparison with Section 1, the same models were also fitted for moderate-to-severe depressive symptom status (`depressiveb`, PHQ-9 >= 10). Each exposure was modelled with logistic regression (OR) and modified Poisson regression (RR), unadjusted and adjusted for age and education.
+The total score is scaled per 5 points, which matches the PHQ-9 severity bands (5, 10, 15, 20). For comparison with Section 1, the same models were also fitted for moderate-to-severe depressive symptom status (`depressiveb`, PHQ-9 >= 10). Each exposure was modeled with logistic regression (OR) and modified Poisson regression (RR), unadjusted and adjusted for age and education.
 
 ```{r total_score_models, message = F}
 # exposures: continuous total score (per 5 points) and moderate-to-severe status (score >= 10)
@@ -589,7 +589,7 @@ The models for moderate-to-severe depressive symptom status reproduced Section 1
 
 Fisher's exact test gave the same conclusion as the published study (p = 0.446 here versus p = 0.44 in Ouma et al., 2025). Moderate-to-severe symptoms were reported by 18.2% of non-adherent and 8.3% of adherent participants, close to the published 18.5% and 8.0%; the small difference reflects the exclusion of participant 50-008.
 
-The forest plot shows that every estimate fell below 1, but every confidence interval crossed 1. Using the continuous total score produced much narrower confidence intervals than the binary status (RR 95% CI width 0.52-1.12 versus 0.16-1.92), because it uses information from all 57 participants rather than contrasting only the 8 participants above the cut-off with everyone else. The continuous score therefore provides a more precise, but still inconclusive, estimate of the same inverse association.
+The forest plot shows that every estimate fell below 1, but every confidence interval crossed 1. Using the continuous total score produced much narrower confidence intervals than the binary status (RR 95% CI width 0.52-1.12 vs. 0.16-1.92), because it uses information from all 57 participants rather than contrasting only the 8 participants above the cut-off with everyone else. The continuous score therefore provides a more precise, but still inconclusive, estimate of the same inverse association.
 
 # 6. Variation Across Individual-Level Characteristics (Effect Modification)
 
@@ -665,7 +665,7 @@ em_results |>
   scale_x_log10() +
   labs(
     title = "PHQ-9 Total Score and PrEP Adherence by Subgroup",
-    x = "Odds Ratio per 5-point increase (log scale)",
+    x = "Odds Ratio per 5-point Increase (log scale)",
     y = NULL
   ) +
   theme(
@@ -678,7 +678,7 @@ em_results |>
 
 Age was the only characteristic for which the association between PHQ-9 total score and adherence differed significantly (interaction LRT p = 0.043). Among participants aged 21 and older (n = 33), each 5-point increase in PHQ-9 total score was associated with substantially lower odds of adherence (OR = 0.30, 95% CI: 0.08-0.79). Among participants under 21 (n = 24), there was no clear association (OR = 1.39, 95% CI: 0.46-4.42). However, after Holm correction for the seven characteristics tested, this interaction was no longer statistically significant (Holm p = 0.304).
 
-There was no evidence that the association differed by education (p = 0.381), marital status (p = 0.743), salaried employment (p = 0.435), partner age (p = 0.727), multiple partners (p = 0.453) or intimate partner violence (p = 0.366). In most subgroups, the stratum-specific odds ratio was below 1, consistent with the overall inverse association. The exceptions were participants reporting multiple partners (OR = 1.10, n = 13) and intimate partner violence (OR = 1.27, n = 9), both very small subgroups with wide confidence intervals.
+There was no evidence that the association differed by education (p = 0.381), marital status (p = 0.743), salaried employment (p = 0.435), partner age (p = 0.727), multiple partners (p = 0.453) or IPV (p = 0.366). In most subgroups, the stratum-specific odds ratio was below 1, consistent with the overall inverse association. The exceptions were participants reporting multiple partners (OR = 1.10, n = 13) and IPV (OR = 1.27, n = 9), both very small subgroups with wide confidence intervals.
 
 ## 6.1 Age as an Effect Modifier
 
@@ -740,5 +740,4 @@ The interaction model estimated that the association between PHQ-9 total score a
 
 Modified Poisson regression gave the same pattern. Among participants aged 21 and older, each 5-point increase in PHQ-9 total score was associated with a 47% lower probability of adherence (RR = 0.53, 95% CI: 0.32-0.86, p = 0.011). Among participants under 21, there was no clear association (RR = 1.22, 95% CI: 0.64-2.36, p = 0.547). The predicted probability plot illustrates this difference: predicted adherence falls steeply with increasing PHQ-9 score among older participants but stays roughly flat among younger participants.
 
-This finding should be treated as exploratory. It was one of seven interactions tested and did not survive Holm correction; it rests on 33 and 24 participants; and scores among participants under 21 only ranged from 0 to 12, so the predicted curves at higher scores are extrapolations. It is nonetheless a plausible hypothesis for larger studies, given that Ouma et al. (2025) note that younger and older AGYW have different HIV risk profiles and PrEP use patterns.
-
+This finding should be treated as exploratory. It was one of seven interactions tested and did not survive Holm correction; it rests on 33 and 24 participants; and scores among participants under 21 only ranged from 0 to 12, so the predicted curves at higher scores are extrapolations. It is nonetheless a plausible hypothesis for larger studies, given that Ouma et al. (2025) note that younger and older girls and women in Western Kenya have different HIV risk profiles and PrEP ahderence patterns.

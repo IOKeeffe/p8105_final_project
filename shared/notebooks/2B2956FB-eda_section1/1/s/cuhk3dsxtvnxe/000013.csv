@@ -17,7 +17,7 @@
 "0","scale_x_log10(expand = expansion(mult = c(0.15, 0.25))) +"
 "0","  labs("
 "0","    title = ""Association Between Depressive Symptom Status and PrEP Adherence"","
-"0","    x = ""Odds Ratio (Log Scale)"","
+"0","    x = ""Odds Ratio (log scale)"","
 "0","    y = NULL"
 "0","  ) +"
 "0","  theme_minimal() +"

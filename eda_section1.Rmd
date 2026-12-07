@@ -298,9 +298,9 @@ adherence_plot_df |>
   ) +
   labs(
     title = "PrEP Adherence by Depressive Symptom Status",
-    x = "Depressive Symptom Status",
+    x = "Depressive symptom status",
     y = "Participants (%)",
-    fill = "Adherence Status"
+    fill = "Adherence status"
   ) +
 theme(
   legend.position = "bottom",
@@ -326,7 +326,7 @@ unadjusted_model |>
 scale_x_log10(expand = expansion(mult = c(0.15, 0.25))) +
   labs(
     title = "Association Between Depressive Symptom Status and PrEP Adherence",
-    x = "Odds Ratio (Log Scale)",
+    x = "Odds Ratio (log scale)",
     y = NULL
   ) +
   theme_minimal() +
