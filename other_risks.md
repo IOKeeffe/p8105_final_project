@@ -3,45 +3,54 @@ HIV Risk Exposures and Seven-Day PrEP Adherence
 Ian O’Keeffe
 2026-12-05
 
-# 1. Analytical Sample
+# 1. Analytic Sample
 
 We measured whether various HIV risk exposures were associated with 7
-day PrEP adherence among participants who reported having used PrEP
-since their previous visit. Adherence is defined as having used PrEP for
-at least five out of the past seven days. 58 participants reported PrEP
-use. Of these, 33 fell below the threshold and 24 met the threshold.
-There was 1 missing adherence response, which was excluded from the
-analysis.
+day PrEP adherence among young women in Western Kenya who reported
+having used PrEP. Adherence is defined as having used PrEP for at least
+five out of the past seven days. 58 participants reported PrEP use. Of
+these, 33 fell below the threshold and 24 met the threshold. There was
+one missing adherence response, which was excluded from the analysis.
 
 ``` r
+# evaluate threshold information and create histogram
 prep_df |>
   filter(prep_use == 1L) |>
   mutate(
     adherence_status = case_when(
       adherence_7d == 1L ~ "Met threshold",
       adherence_7d == 0L ~ "Below threshold",
-      is.na(adherence_7d) ~ "Missing response"
+      is.na(adherence_7d) ~ "Missing"
     ),
     adherence_status = factor(
       adherence_status,
-      levels = c("Met threshold", "Below threshold", "Missing response")
+      levels = c("Met threshold", "Below threshold", "Missing")
     )
   ) |>
   count(adherence_status) |>
-  ggplot(aes(x = adherence_status, y = n)) +
-  geom_col(fill = "steelblue", width = 0.6) +
-  geom_text(aes(label = n), vjust = -0.5) +
-  scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
+  ggplot(aes(x = adherence_status, y = n, fill = adherence_status)) +
+  geom_col(width = 0.7) +
+  geom_text(aes(label = n), vjust = -0.5, size = 4) +
+  scale_y_continuous(
+    limits = c(0, 40),
+    expand = expansion(mult = c(0, 0.02))
+  ) +
+  scale_fill_viridis_d(option = "D", begin = 0, end = 1, guide = "none") +
   labs(
-    title = "Seven-day adherence among reported PrEP users",
+    title = "Seven-day PrEP Adherence Among Reported Users",
     x = NULL,
     y = "Participants",
-    caption = "Adherence threshold was PrEP use on at least 5 of the past 7 days."
+    caption = "PrEP Adherence"
   ) +
-  theme_minimal(base_size = 12)
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title = element_text(hjust = 0.5, face = "bold"),
+    panel.grid.major.x = element_blank(),
+    panel.grid.minor = element_blank()
+  )
 ```
 
-![](other_risks_files/figure-gfm/create%20summary%20histogram-1.png)<!-- -->
+<img src="other_risks_files/figure-gfm/create summary histogram-1.png" alt="" width="90%" />
 
 # 2. Descriptive Analysis
 
@@ -108,9 +117,13 @@ adherence_plot_data <- adherence_by_exposure |>
 ggplot(adherence_plot_data, aes(x = prop_adherent, y = group_label)) +
   geom_segment(
     aes(x = conf.low, xend = conf.high, yend = group_label),
-    color = "grey"
+    color = "grey55",
+    linewidth = 0.8
   ) +
-  geom_point(size = 2.5, color = "blue") +
+  geom_point(
+    aes(color = prop_adherent),
+    size = 3
+  ) +
   facet_wrap(
     vars(exposure_label),
     scales = "free_y",
@@ -118,17 +131,31 @@ ggplot(adherence_plot_data, aes(x = prop_adherent, y = group_label)) +
   ) +
   scale_x_continuous(
     labels = scales::label_percent(),
+    limits = c(0, 1),
     breaks = seq(0, 1, by = 0.25)
   ) +
-  labs(
-    x = "Met seven-day PrEP adherence threshold",
-    y = NULL,
-    caption = "Lines show exact 95% binomial confidence intervals."
+  scale_color_viridis_c(
+    option = "D",
+    begin = 0,
+    end = 0.9,
+    guide = "none"
   ) +
-  theme_minimal()
+  labs(
+    title = "Seven-day PrEP Adherence by Participant Characteristics",
+    x = "Met adherence threshold",
+    y = NULL,
+    caption = "Lines show 95% binomial confidence intervals."
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title = element_text(hjust = 0.5, face = "bold"),
+    strip.text = element_text(face = "bold"),
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor = element_blank()
+  )
 ```
 
-![](other_risks_files/figure-gfm/create%20adherence%20plots-1.png)<!-- -->
+<img src="other_risks_files/figure-gfm/create adherence plots-1.png" alt="" width="90%" />
 The largest difference was by reported transactional sex, although the
 95% confidence interval extends to close to 50%. Adherence was lower
 among those who reported an STI diagnoses compared to those who did not.
@@ -157,7 +184,7 @@ knitr::kable(tx_chart)
 
 Among participants who reported PrEP use and had a recorded adherence
 outcome, 0 of 6 who reported transactional sex met the seven day
-adherence threshold, compared to 24 / 51 (47.1%) who did not report
+adherence threshold, compared to 24 of 51 (47.1%) who did not report
 transactional sex.
 
 ## 3.2 Tests Across Exposures and Holm Adjustment
