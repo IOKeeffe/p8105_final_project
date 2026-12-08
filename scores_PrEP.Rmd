@@ -195,7 +195,7 @@ item_summary |>
 
 For seven of the nine PHQ-9 symptoms (items 1-7), non-adherent participants had higher mean scores than adherent participants, and for six of these they also endorsed the symptom (score of 1 or more) more often. The largest differences were in somatic symptoms: tiredness or little energy (item 5) was endorsed by 60.6% of non-adherent versus 37.5% of adherent participants, appetite or weight changes (item 4) by 54.5% versus 33.3%, and sleep problems (item 3) by 51.5% versus 33.3%. Differences in the core mood items were smaller: feeling down, depressed, irritable or hopeless (item 1) was endorsed by 60.6% versus 54.2%, and little interest or pleasure (item 2) by 54.5% versus 50.0%.
 
-Two items showed the opposite pattern. Psychomotor changes (item 8) were endorsed more often by adherent participants (25.0% vs. 15.2%), and thoughts of death or self-harm (item 9) had a slightly higher mean score among adherent participants (33.0% vs. 21.0%), although endorsement was similar (16.7% vss 18.2%). Both items had low endorsement overall, so these differences rest on a small number of participants.
+Two items showed the opposite pattern. Psychomotor changes (item 8) were endorsed more often by adherent participants (25.0% vs. 15.2%), and thoughts of death or self-harm (item 9) had a slightly higher mean score among adherent participants (0.33 vs. 0.21), although endorsement was similar (16.7% vs. 18.2%). Both items had low endorsement overall, so these differences rest on a small number of participants.
 
 These descriptive patterns suggest that any association between depressive symptoms and adherence may be driven more by somatic symptoms (energy, appetite, and sleep) than by mood symptoms.
 

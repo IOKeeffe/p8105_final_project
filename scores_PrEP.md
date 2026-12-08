@@ -254,8 +254,8 @@ depressed, irritable or hopeless (item 1) was endorsed by 60.6% versus
 Two items showed the opposite pattern. Psychomotor changes (item 8) were
 endorsed more often by adherent participants (25.0% vs. 15.2%), and
 thoughts of death or self-harm (item 9) had a slightly higher mean score
-among adherent participants (33.0% vs. 21.0%), although endorsement was
-similar (16.7% vss 18.2%). Both items had low endorsement overall, so
+among adherent participants (0.33 vs. 0.21), although endorsement was
+similar (16.7% vs. 18.2%). Both items had low endorsement overall, so
 these differences rest on a small number of participants.
 
 These descriptive patterns suggest that any association between
