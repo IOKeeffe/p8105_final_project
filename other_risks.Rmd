@@ -29,8 +29,7 @@ prep_adherence <- prep_df |>
 
 We measured whether various HIV risk exposures were associated with 7 day PrEP adherence among young women in Western Kenya who reported having used PrEP. Adherence is defined as having used PrEP for at least five out of the past seven days. `r prep_df %>% filter(prep_use == 1) |> count() |> pull(n)` participants reported PrEP use. Of these, `r prep_df |> filter(prep_use == 1) %>% count(adherence_7d) |> filter(adherence_7d == 0) |> pull(n)` fell below the threshold and `r prep_df |> filter(prep_use == 1) %>% count(adherence_7d) |> filter(adherence_7d == 1) |> pull(n)` met the threshold. There was one missing adherence response, which was excluded from the analysis.
 
-```{r create summary histogram}
-# evaluate threshold information and create histogram
+```{r create summary histogram, fig.height = 5}
 prep_df |>
   filter(prep_use == 1L) |>
   mutate(

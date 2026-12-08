@@ -4,7 +4,32 @@ clean_data = function(df, rename_cols = TRUE) {
     across(where(is.character), str_squish),
     across(where(is.character), str_to_lower),
     risk = recode(risk, "dont know" = "don't know")
-  ) 
+  )
+  
+  binary_factors = c(
+    "salaried",
+    "student",
+    "prep_usef",
+    "adherenceb",
+    "trans_sexf",
+    "ipvf",
+    "pepf",
+    "condomlessf",
+    "mult_partners"
+  )
+  
+  df = df |> 
+    mutate(
+      across(
+        all_of(binary_factors),
+        ~ case_when(
+          .x == "yes" ~ 1L,
+          .x == "no"  ~ 0L,
+          TRUE        ~ NA_integer_
+        )
+      )
+    )
+  
   if(rename_cols) {
     df = df |>
       rename(
@@ -21,27 +46,4 @@ clean_data = function(df, rename_cols = TRUE) {
         transactional_sex = trans_sexf
       ) 
   }
-  binary_factors = c(
-    "salaried",
-    "student",
-    "prep_use",
-    "adherence_7d",
-    "transactional_sex",
-    "ipv_past_month",
-    "pep_past_month",
-    "condomless_last_sex",
-    "multiple_partners"
-  )
-  
-  df = df |> 
-  mutate(
-    across(
-      all_of(binary_factors),
-      ~ case_when(
-        .x == "yes" ~ 1L,
-        .x == "no"  ~ 0L,
-        TRUE        ~ NA_integer_
-      )
-    )
-  )
 }
