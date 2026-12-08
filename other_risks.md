@@ -13,7 +13,6 @@ these, 33 fell below the threshold and 24 met the threshold. There was
 one missing adherence response, which was excluded from the analysis.
 
 ``` r
-# evaluate threshold information and create histogram
 prep_df |>
   filter(prep_use == 1L) |>
   mutate(
@@ -50,7 +49,7 @@ prep_df |>
   )
 ```
 
-<img src="other_risks_files/figure-gfm/create summary histogram-1.png" alt="" width="90%" />
+![](other_risks_files/figure-gfm/create%20summary%20histogram-1.png)<!-- -->
 
 # 2. Descriptive Analysis
 
@@ -155,7 +154,7 @@ ggplot(adherence_plot_data, aes(x = prop_adherent, y = group_label)) +
   )
 ```
 
-<img src="other_risks_files/figure-gfm/create adherence plots-1.png" alt="" width="90%" />
+![](other_risks_files/figure-gfm/create%20adherence%20plots-1.png)<!-- -->
 The largest difference was by reported transactional sex, although the
 95% confidence interval extends to close to 50%. Adherence was lower
 among those who reported an STI diagnoses compared to those who did not.

@@ -126,9 +126,9 @@ wilcox.test(phq_total ~ adherence, data = phq_df, exact = FALSE) |>
 ```
 
     ## # A tibble: 1 × 4
-    ##   statistic p.value method                                            alternative
-    ##       <dbl>   <dbl> <chr>                                             <chr>      
-    ## 1      472.   0.222 Wilcoxon rank sum test with continuity correction two.sided
+    ##   statistic p.value method                                           alternative
+    ##       <dbl>   <dbl> <chr>                                            <chr>      
+    ## 1      472.   0.222 Wilcoxon rank sum test with continuity correcti… two.sided
 
 ``` r
 # boxplot of PHQ-9 total score by adherence
@@ -818,9 +818,9 @@ fisher.test(dep_adh_table) |>
 ```
 
     ## # A tibble: 1 × 6
-    ##   estimate p.value conf.low conf.high method                             alternative
-    ##      <dbl>   <dbl>    <dbl>     <dbl> <chr>                              <chr>      
-    ## 1    0.415   0.446   0.0374      2.63 Fisher's Exact Test for Count Data two.sided
+    ##   estimate p.value conf.low conf.high method                         alternative
+    ##      <dbl>   <dbl>    <dbl>     <dbl> <chr>                          <chr>      
+    ## 1    0.415   0.446   0.0374      2.63 Fisher's Exact Test for Count… two.sided
 
 ### Summarizing the Total Score and Depressive Symptom Status Models
 

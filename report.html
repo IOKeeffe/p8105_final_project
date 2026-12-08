@@ -401,7 +401,7 @@ individual-level datasets instead after consultation. Transitioning to
 our current dataset allowed us to examine individual-level trends more
 directly while placing greater emphasis on mental health, which aligns
 closely with our team’s core interests. Because of that shift, our
-central research question evolved.</p>
+research questions evolved.</p>
 <p><br></p>
 </div>
 <div id="present-research-questions" class="section level2">
@@ -423,12 +423,25 @@ days?</li>
 <h2>Data Source and Cleaning</h2>
 <div id="source" class="section level3">
 <h3>Source</h3>
+<p>We obtained our data from Ouma et al. (2025), <em>Evaluation of
+depressive symptoms, HIV vulnerability and oral PrEP use and adherence
+among adolescent girls and young women in Western Kenya: a
+cross-sectional study</em>. [Data Dryad] (<a
+href="https://datadryad.org/dataset/doi:10.5061/dryad.6q573n6b9"
+class="uri">https://datadryad.org/dataset/doi:10.5061/dryad.6q573n6b9</a>).</p>
 </div>
 <div id="scraping-method" class="section level3">
 <h3>Scraping Method</h3>
+<p>The data was available as a CSV download.</p>
 </div>
 <div id="cleaning" class="section level3">
 <h3>Cleaning</h3>
+<p>We standardized column names with<code>janitor::clean-names</code>,
+and renamed certain column names for readability purposes(e.g. risk was
+renamed perceived_hiv_risk). String responses were cleaned, and
+corrected for consistency (“dont know” was turned to “don’t know).
+Binary yes / no responses were changed to 1 and 0 for analysis
+purposes.</p>
 <p><br></p>
 </div>
 </div>
@@ -462,7 +475,8 @@ as adherent. This limited sample size reduces the precision of the
 estimated associations, and restricts the number of covariates that can
 reasonably be included in an adjusted model.</li>
 </ol>
-<p>1a. <strong>Note to consider:</strong> Additionally, a data-quality
+<ol style="list-style-type: lower-alpha">
+<li><strong>Note to consider:</strong> Additionally, a data-quality
 discrepancy was identified in which one participant reported no PrEP
 use, but was classified as adherent. This observation was excluded from
 the primary analysis because the analytic sample was restricted to
@@ -472,7 +486,8 @@ its adherence classification could not be established. Including a
 participant with an uncertain adherence classification could have
 produced a methodologically inappropriate alternative analysis. Further
 investigation using the original study documentation would be necessary
-to determine whether such an analysis is justified.</p>
+to determine whether such an analysis is justified.</li>
+</ol>
 <ol start="2" style="list-style-type: decimal">
 <li><p><strong>Missing adherence information:</strong> Adherence
 information was missing for 242 (80.7%) of the original 300
