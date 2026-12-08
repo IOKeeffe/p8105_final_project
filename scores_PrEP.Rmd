@@ -742,3 +742,26 @@ Modified Poisson regression gave the same pattern. Among participants aged 21 an
 
 This finding should be treated as exploratory. It was one of seven interactions tested and did not survive Holm correction; it rests on 33 and 24 participants; and scores among participants under 21 only ranged from 0 to 12, so the predicted curves at higher scores are extrapolations. It is nonetheless a plausible hypothesis for larger studies, given that Ouma et al. (2025) note that younger and older AGYW have different HIV risk profiles and PrEP use patterns.
 
+# 7. Limitations
+
+1. __Small analytical sample:__ The analysis included 57 PrEP users, of whom 24 were adherent and 8 had moderate-to-severe depressive symptoms. This limits statistical power, produces wide confidence intervals, and restricts the number of covariates and interactions that can be reliably estimated. The published study did not model adherence for this reason.
+
+2. __Multiple comparisons:__ Ten item-level questions, several functional difficulty models and seven interactions were tested. Holm correction was applied within each set of tests, but the large number of analyses increases the chance that any single borderline result, such as the adjusted association for tiredness or the age interaction, reflects chance.
+
+3. __Measurement differences across time frames:__ Depressive symptoms referred to the past 2 weeks, past-year depression to the past 12 months, and adherence to the past 7 days. Adherence was self-reported and may be affected by recall and social desirability bias.
+
+4. __Selection and data-quality issues:__ Adherence was only measured among PrEP users, so the findings do not apply to non-users. Two participants with inconsistent PrEP use and adherence records were excluded.
+
+5. __Residual confounding:__ Adjusted models only accounted for age and education. Other factors, such as HIV risk perception, partner HIV status or transactional sex, may confound the association but could not be added without making the models unstable.
+
+6. __Cross-sectional design:__ Depressive symptoms and adherence were measured at the same visit, so the direction of the association cannot be established.
+
+# 8. Conclusion
+
+This analysis extended the examination of how moderate-to-severe depressive symptom status is associated with PrEP adherence in the past 7 days by looking at individual PHQ-9 symptoms, the continuous total score, functional difficulty and variation across participant characteristics.
+
+Across every way of measuring depressive symptoms, the estimates pointed in the same direction: more depressive symptoms were associated with lower PrEP adherence. Adherence fell from 48.1% among participants with minimal symptoms to 0% among the two with moderately severe symptoms. Each 5-point increase in PHQ-9 score was associated with an estimated 23-28% lower probability of adherence, and the strongest item-level associations involved somatic symptoms, particularly tiredness or little energy (adjusted RR = 0.66, 95% CI: 0.41-1.05). None of these associations was statistically significant, and adjustment for age and education did not materially change them.
+
+The association appeared to be concentrated among participants aged 21 and older (RR = 0.53 per 5 points, 95% CI: 0.32-0.86), but this interaction did not survive correction for multiple testing. Functional difficulty showed no clear association with adherence.
+
+These findings are consistent with Ouma et al. (2025) and with the EDA Section 1 results: there is a consistent but statistically inconclusive inverse relationship between depressive symptoms and PrEP adherence. Larger studies with objective adherence measures are needed to determine whether specific symptoms, such as fatigue, or specific groups, such as older AGYW, should be prioritised for mental health support within PrEP programmes.
