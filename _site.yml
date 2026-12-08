@@ -6,13 +6,17 @@ navbar:
     - text: "Home"
       href: index.html
   right:
-    - text: "Data Source"
+    - text: "Data"
       href: data.html
-    - text: "Exploratory Data Analysis"
-      href: analysis.html
-    - text: "Other Risk Factors"
-      href: other_risks.html
-    - text: "Project Report"
+    - text: "Model Analysis"
+      menu:
+        - text: "Depressive Status"
+          href: eda_section1.html
+        - text: "Depressive Symptoms"
+          href: scores_PrEP.html
+        - text: "Additional Risk"
+          href: other_risks.html
+    - text: "Final Report"
       href: report.html
 output:
   html_document:

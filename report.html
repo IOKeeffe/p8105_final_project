@@ -11,7 +11,7 @@
 
 
 
-<title>Project Report</title>
+<title>Final Report</title>
 
 <script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
 <script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
@@ -328,13 +328,28 @@ div.tocify {
       </ul>
       <ul class="nav navbar-nav navbar-right">
         <li>
-  <a href="data.html">Data Source</a>
+  <a href="data.html">Data</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Model Analysis
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="eda_section1.html">Depressive Status</a>
+    </li>
+    <li>
+      <a href="scores_PrEP.html">Depressive Symptoms</a>
+    </li>
+    <li>
+      <a href="other_risks.html">Additional Risk</a>
+    </li>
+  </ul>
 </li>
 <li>
-  <a href="analysis.html">Exploratory Data Analysis</a>
-</li>
-<li>
-  <a href="report.html">Project Report</a>
+  <a href="report.html">Final Report</a>
 </li>
       </ul>
     </div><!--/.nav-collapse -->
@@ -353,7 +368,7 @@ div.tocify {
 
 
 
-<h1 class="title toc-ignore">Project Report</h1>
+<h1 class="title toc-ignore">Final Report</h1>
 
 </div>
 
@@ -374,18 +389,39 @@ interventions.</p>
 </div>
 <div id="related-work" class="section level2">
 <h2>Related Work</h2>
-<p>Anything that inspired you, such as a paper, a web site, or something
-we discussed in class. + Could someone add something here that stood out
-to them?</p>
+<p>A similar study, Effect of Depression on Adherence to Oral PrEP Among
+Men and Women in East Africa (Velloza et al.) [<a
+href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6295199/"
+class="uri">https://pmc.ncbi.nlm.nih.gov/articles/PMC6295199/</a>],
+found a similar inverse relationship between probable depression and
+PrEP adherence, with stronger statistical evidence of an association. A
+Scoping Review Investigating Relationships between Depression, Anxiety,
+and the PrEP Care Continuum in the United States (Miller et al.) [<a
+href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8583073/"
+class="uri">https://pmc.ncbi.nlm.nih.gov/articles/PMC8583073/</a>]
+examined the relationship between depression and PrEP adherence, among
+other variables, among men who have sex with men in the United States.
+Six studies found no association between PrEP adherence and depression,
+while six others found an association, including three qualitative
+studies. These mixed findings suggest that the relationship between
+depression and PrEP adherence remains inconclusive.</p>
 <p><br></p>
 </div>
 <div id="initial-questions" class="section level2">
 <h2>Initial Questions</h2>
-<p>What questions are you trying to answer? How did these questions
-evolve over the course of the project? What new questions did you
-consider in the course of your analysis?</p>
-<div id="present-research-questions" class="section level3">
-<h3>Present Research Questions</h3>
+<p>Our team initially set out to investigate the U.S. HIV treatment
+landscape using regional social determinants of health (SDoH) and
+clinical outcome data. We recognized that working with that initial
+approach could pose practical challenges and wanted to prioritize
+individual-level datasets instead after consultation. Transitioning to
+our current dataset allowed us to examine individual-level trends more
+directly while placing greater emphasis on mental health, which aligns
+closely with our team’s core interests. Because of that shift, our
+research questions evolved.</p>
+<p><br></p>
+</div>
+<div id="present-research-questions" class="section level2">
+<h2>Present Research Questions</h2>
 <p><strong>Among young women aged 18-24 in Western Kenya, how are
 depressive symptoms (measured by the PHQ-9) associated with PrEP
 adherence in the past 7 days?</strong></p>
@@ -399,26 +435,38 @@ days?</li>
 </ul>
 <p><br></p>
 </div>
-</div>
 <div id="data-source-and-cleaning" class="section level2">
 <h2>Data Source and Cleaning</h2>
-<div id="source" class="section level4">
-<h4>Source</h4>
+<div id="source" class="section level3">
+<h3>Source</h3>
+<p>We obtained our data from Ouma et al. (2025), <em>Evaluation of
+depressive symptoms, HIV vulnerability and oral PrEP use and adherence
+among adolescent girls and young women in Western Kenya: a
+cross-sectional study</em>. [Data Dryad] (<a
+href="https://datadryad.org/dataset/doi:10.5061/dryad.6q573n6b9"
+class="uri">https://datadryad.org/dataset/doi:10.5061/dryad.6q573n6b9</a>).</p>
 </div>
-<div id="scraping-method" class="section level4">
-<h4>Scraping Method</h4>
+<div id="scraping-method" class="section level3">
+<h3>Scraping Method</h3>
+<p>The data was available as a CSV download.</p>
 </div>
-<div id="cleaning" class="section level4">
-<h4>Cleaning</h4>
+<div id="cleaning" class="section level3">
+<h3>Cleaning</h3>
+<p>We standardized column names with<code>janitor::clean-names</code>,
+and renamed certain column names for readability purposes(e.g. risk was
+renamed perceived_hiv_risk). String responses were cleaned, and
+corrected for consistency (“dont know” was turned to “don’t know).
+Binary yes / no responses were changed to 1 and 0 for analysis
+purposes.</p>
 <p><br></p>
 </div>
-<div id="exploratory-data-analysis" class="section level3">
-<h3>Exploratory Data Analysis</h3>
+</div>
+<div id="exploratory-data-analysis" class="section level2">
+<h2>Exploratory Data Analysis</h2>
 <p>Visualizations, summaries, and exploratory statistical analyses.
 Justify the steps you took, and show any major changes to your
 ideas.</p>
 <p><br></p>
-</div>
 </div>
 <div id="additional-analysis" class="section level2">
 <h2>Additional Analysis</h2>
@@ -433,11 +481,79 @@ the data can you make?</p>
 <p><br></p>
 <div id="limitations" class="section level3">
 <h3>Limitations</h3>
+<p>Several limitations should be considered when interpreting these
+findings.</p>
+<ol style="list-style-type: decimal">
+<li><strong>Small analytic sample:</strong> The analytic sample
+comprised 57 participants, 8 of whom were in the depressive symptom
+subgroup. Furthermore, only 2 participants in this group were classified
+as adherent. This limited sample size reduces the precision of the
+estimated associations, and restricts the number of covariates that can
+reasonably be included in an adjusted model.</li>
+</ol>
+<ol style="list-style-type: lower-alpha">
+<li><strong>Note to consider:</strong> Additionally, a data-quality
+discrepancy was identified in which one participant reported no PrEP
+use, but was classified as adherent. This observation was excluded from
+the primary analysis because the analytic sample was restricted to
+participants reporting PrEP use. A sensitivity analysis incorporating
+this additional observation was not conducted because the validity of
+its adherence classification could not be established. Including a
+participant with an uncertain adherence classification could have
+produced a methodologically inappropriate alternative analysis. Further
+investigation using the original study documentation would be necessary
+to determine whether such an analysis is justified.</li>
+</ol>
+<ol start="2" style="list-style-type: decimal">
+<li><p><strong>Missing adherence information:</strong> Adherence
+information was missing for 242 (80.7%) of the original 300
+participants. Consequently, the primary analysis was restricted to
+participants reporting PrEP use with available adherence information.
+This substantial missingness may have introduced selection bias if
+participants with and without available adherence information differed
+systematically in their depressive symptom status or other relevant
+characteristics.</p></li>
+<li><p><strong>Imprecision of the estimated association:</strong> Both
+the unadjusted and adjusted estimates were imprecise, as reflected by
+their confidence intervals. The limited number of participants with
+moderate-to-severe depressive symptoms likely contributed to this
+imprecision.</p></li>
+<li><p><strong>Residual confounding:</strong> The initial analysis used
+unadjusted logistic regression and did not account for potential
+confounding. An adjusted model subsequently incorporated age and
+educational attainment. Although the estimated odds ratio changed
+modestly following adjustment, other potentially relevant demographic,
+socioeconomic, and behavioral characteristics were not included.
+Therefore, residual confounding may remain.</p></li>
+<li><p><strong>Limited generalizability:</strong> The findings may have
+limited generalizability beyond the participants included in the
+analytic sample. In particular, the analysis was restricted to
+participants reporting PrEP use with available adherence
+information.</p></li>
+</ol>
 <p><br></p>
 </div>
 </div>
 <div id="conclusion" class="section level2">
 <h2>Conclusion</h2>
+<p>This analysis explores the relationship between moderate-to-severe
+depressive symptom status and PrEP adherence among young women in
+Western Kenya who reported using oral PrEP in the past 7 days. The
+primary analytic sample comprised 57 participants with available
+information on depressive symptom status and PrEP adherence.</p>
+<p>Prior studies related to depressive symptoms and PrEP adherence
+report mixed findings. Our analysis showed no clear association and
+should be considered in light of some limitations. The small analytic
+sample, missing adherence information, and potential instability of the
+adjusted model restrict the strength of the conclusions that can be
+drawn.</p>
+<p>Further research is needed to better understand the relationship
+between depressive symptoms and PrEP adherence. In the future,
+longitudinal studies could evaluate how adherence shifts over time
+during periods of heightened psychological distress, as well as how
+resilience helps people sustain use. Examining underlying mechanisms can
+guide tailored interventions, such as social/peer support and mental
+health referrals, to help people stay on PrEP.</p>
 </div>
 
 

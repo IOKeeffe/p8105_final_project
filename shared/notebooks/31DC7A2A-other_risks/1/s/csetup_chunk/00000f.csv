@@ -1,0 +1,8 @@
+"0","knitr::opts_chunk$set(digits=4,"
+"0","        fig.width=9,"
+"0","        fig.height=9)"
+"0",""
+"0","library(tidyverse)"
+"0",""
+"0","source(""./source/load_kenya_df.R"")"
+"0","source(""./source/clean_data.R"")"

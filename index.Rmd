@@ -1,5 +1,5 @@
 ---
-title: "Depressive Symptoms and PrEP Adherence Among Young Women in Western Kenya"
+title: "Depressive Symptoms & PrEP Adherence"
 output:
   html_document:
     theme: yeti
@@ -13,8 +13,8 @@ output:
 data = read.csv("./data/Repository_dataset_limited.csv")
 ```
 
-## Relationship between Mental Health Status and PrEP Adherence
-Oral pre-exposure prophylaxis (PrEP) adherence among young women aged 18-24 in Western Kenya is shaped by mental health conditions and social determinants of health (SDoH). Young women in sub-Saharan Africa face disproportionate HIV acquisition risk as well as elevated mental health burdens, driven in part by structural and interpersonal stressors such as economic insecurity, intimate partner violence (IPV), and social stigma. Additionally, depressive symptoms and psychosocial stressors have been linked to lower PrEP adherence and inconsistent condom use. Given this background, the current analysis examines how depressive symptoms and individual-level characteristics influence oral PrEP adherence.
+## Relationship Between Mental Health and PrEP
+Oral pre-exposure prophylaxis (PrEP) adherence among young women aged 18-24 in Western Kenya is shaped by mental health conditions and social determinants of health (SDoH). Young women in sub-Saharan Africa face disproportionate HIV acquisition risk and elevated mental health burdens, driven in part by structural and interpersonal stressors such as economic insecurity and social stigma. Current literature has reported mixed results on depressive symptoms and decreased PrEP use and adherence. Given this background, the current analysis examines how depressive symptoms and individual-level characteristics influence PrEP adherence.
 
 <br>
 
@@ -22,10 +22,12 @@ Oral pre-exposure prophylaxis (PrEP) adherence among young women aged 18-24 in W
 * Madeline Sharp (mts2203)
 * Ali Early (ase2146)
 * Amitra Hoq (anh2179) 
-* Ian Okeeffe (imo2121)
+* Ian O'Keeffe (imo2121)
 
 <br>
 
-* link to report
-* link to screencast
-* link to github repo
+## Important Links
+* See our Final Report (insert link)
+* See our screencast (insert link)
+* See our Github Repository (insert link)
+* Learn more about the PHQ-9 (insert link)

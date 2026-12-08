@@ -328,13 +328,28 @@ div.tocify {
       </ul>
       <ul class="nav navbar-nav navbar-right">
         <li>
-  <a href="data.html">Data Source</a>
+  <a href="data.html">Data</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Model Analysis
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="eda_section1.html">Depressive Status</a>
+    </li>
+    <li>
+      <a href="scores_PrEP.html">Depressive Symptoms</a>
+    </li>
+    <li>
+      <a href="other_risks.html">Additional Risk</a>
+    </li>
+  </ul>
 </li>
 <li>
-  <a href="analysis.html">Exploratory Data Analysis</a>
-</li>
-<li>
-  <a href="report.html">Project Report</a>
+  <a href="report.html">Final Report</a>
 </li>
       </ul>
     </div><!--/.nav-collapse -->
@@ -359,8 +374,8 @@ div.tocify {
 
 
 <p><br></p>
-<div id="data-source" class="section level2">
-<h2>Data Source</h2>
+<div id="source" class="section level2">
+<h2>Source</h2>
 <p>This analysis uses cross-sectional survey data (N=300) published
 publicly on <a
 href="https://datadryad.org/dataset/doi:10.5061/dryad.6q573n6b9?utm_source=chatgpt.com">Dryad
@@ -369,16 +384,83 @@ an randomized controlled trial at a study site in Western Kenya through
 the Kenya Medical Research Institute from 2023 to 2024.</p>
 <p><br></p>
 </div>
-<div id="data-cleaning" class="section level2">
-<h2>Data Cleaning</h2>
+<div id="cleaning" class="section level2">
+<h2>Cleaning</h2>
 <p><br></p>
 </div>
-<div id="data-dictionary" class="section level2">
-<h2>Data Dictionary</h2>
+<div id="dictionary" class="section level2">
+<h2>Dictionary</h2>
+<ul>
+<li><code>adherenceb</code>: Use of Oral HIV PrEP for at least 5 days in
+the preceding 7 days? (no, yes, NA)</li>
+<li><code>condomlessf</code>: Condom use in last sex? (used, not
+used)</li>
+<li><code>depressiveb</code>: Moderate to severe depression? (no,
+yes)</li>
+<li><code>educatb</code>: Highest education level? (primary only,
+post-primary)</li>
+<li><code>ever_preg</code>: Ever been pregnant? (no, yes)</li>
+<li><code>ipvf</code>: Intimate partner violence in past month? (no,
+yes)</li>
+<li><code>marital</code>: Marital status? (single, divorced or widowed
+versus married or cohabitating)</li>
+<li><code>mult_partners</code>: Number of sexual partners? (one or no
+partner; more than one partner)</li>
+<li><code>parityf</code>: How many times have you been pregnant? (more
+than once, never, once)</li>
+<li><code>partner_positivef</code>: HIV positive partner? (no, yes, not
+sure)</li>
+<li><code>pepf</code>: Used PEP in past month? (no, yes)</li>
+<li><code>phq_1</code>: Feeling down, depressed, irritable, or hopeless?
+(0, 1, 2, 3)</li>
+<li><code>phq_2</code>: Little interest or pleasure in doing things? (0,
+1, 2, 3)</li>
+<li><code>phq_3</code>: Trouble falling asleep, staying asleep, or
+sleeping too much? (0, 1, 2, 3)</li>
+<li><code>phq_4</code>: Poor appetite, weight loss, or overeating? (0,
+1, 2, 3)</li>
+<li><code>phq_5</code>: Feeling tired, or having little energy? (0, 1,
+2, 3)</li>
+<li><code>phq_6</code>: Feeling bad about yourself - or feeling that you
+are a failure, or that you have let yourself or your family down? (0, 1,
+2, 3)</li>
+<li><code>phq_7</code>: Trouble concentrating on things like school
+work, reading, or watching TV? (0, 1, 2, 3)</li>
+<li><code>phq_8</code>: Moving or speaking so slowly that other people
+could have noticed? Or the opposite - being so fidgety or restless that
+you were moving around a lot more than usual? (0, 1, 2, 3)</li>
+<li><code>phq_9</code>: Thoughts that you would be better off dead, or
+of hurting yourself in some way? (0, 1, 2, 3)</li>
+<li><code>phq_10</code>: In the past year have you felt depressed or sad
+most days, even if you felt okay sometimes? (0, 1)</li>
+<li><code>phq_11</code>: If you are experiencing any of the problems on
+this form, how difficult have these problems made it for you to do your
+work, take care of things at home or get along with other people? (0, 1,
+2, 3, 4)</li>
+<li><code>prep_usef</code>: PrEP use since last clinic visit, either on
+site or off site? (no, yes)</li>
+<li><code>pt_id</code>: Participant ID in this study (numeric code)</li>
+<li><code>ptner_age</code>: Partner age? (&lt;25 years; &gt;= 25
+years)</li>
+<li><code>risk</code>: HIV risk perception (don’t know, low, medium,
+high)</li>
+<li><code>salaried</code>: Has own income? (no, yes)</li>
+<li><code>stif</code>: Diagnosis or treatment of any STI in the past
+month? (no, yes, not sure)</li>
+<li><code>student</code>: Enrolled in school? (no, yes)</li>
+<li><code>trans_sexf</code>: receiving money or gifts in exchange for
+sex.</li>
+<li><code>under21</code>: Age of participant? (less than 21 years, 21
+years and above)</li>
+</ul>
 <p><br></p>
 </div>
-<div id="demographic-variables" class="section level2">
-<h2>Demographic Variables</h2>
+<div id="human-subjects-statement" class="section level2">
+<h2>Human Subjects Statement</h2>
+<p>All participants provided informed consent for their de-identified
+data to be published: all identifiers were removed, ensuring
+de-identified data suitable for public sharing while protecting
+confidentiality.</p>
 </div>
 
 
