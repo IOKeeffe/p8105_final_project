@@ -510,9 +510,9 @@ phq_df |&gt;
 wilcox.test(phq_total ~ adherence, data = phq_df, exact = FALSE) |&gt;
   tidy()</code></pre>
 <pre><code>## # A tibble: 1 × 4
-##   statistic p.value method                             alternative
-##       &lt;dbl&gt;   &lt;dbl&gt; &lt;chr&gt;                              &lt;chr&gt;      
-## 1      472.   0.222 Wilcoxon rank sum test with conti… two.sided</code></pre>
+##   statistic p.value method                                            alternative
+##       &lt;dbl&gt;   &lt;dbl&gt; &lt;chr&gt;                                             &lt;chr&gt;      
+## 1      472.   0.222 Wilcoxon rank sum test with continuity correction two.sided</code></pre>
 <pre class="r"><code># boxplot of PHQ-9 total score by adherence
 phq_df |&gt;
   mutate(adherence_status = if_else(adherence == 1, &quot;Adherent&quot;, &quot;Non-adherent&quot;)) |&gt;
@@ -1665,9 +1665,9 @@ dep_adh_table</code></pre>
 <pre class="r"><code>fisher.test(dep_adh_table) |&gt;
   tidy()</code></pre>
 <pre><code>## # A tibble: 1 × 6
-##   estimate p.value conf.low conf.high method           alternative
-##      &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;      
-## 1    0.415   0.446   0.0374      2.63 Fisher&#39;s Exact … two.sided</code></pre>
+##   estimate p.value conf.low conf.high method                           alternative
+##      &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt; &lt;chr&gt;                            &lt;chr&gt;      
+## 1    0.415   0.446   0.0374      2.63 Fisher&#39;s Exact Test for Count D… two.sided</code></pre>
 <div
 id="summarizing-the-total-score-and-depressive-symptom-status-models"
 class="section level3">
