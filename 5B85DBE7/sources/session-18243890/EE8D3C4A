@@ -3,7 +3,7 @@
     "path": "~/Desktop/P8015 Coding/Final Project/Final Project/scores_PrEP.Rmd",
     "project_path": "scores_PrEP.Rmd",
     "type": "r_markdown",
-    "hash": "0",
+    "hash": "3017005603",
     "contents": "",
     "dirty": false,
     "created": 1796606934826.0,
@@ -12,16 +12,16 @@
     "properties": {
         "source_window_id": "",
         "Source": "Source",
-        "cursorPosition": "746,489",
-        "scrollLine": "740",
+        "cursorPosition": "6,19",
+        "scrollLine": "0",
         "last_setup_crc32": ""
     },
     "folds": "",
-    "lastKnownWriteTime": 1796607412,
+    "lastKnownWriteTime": 1796787987,
     "encoding": "UTF-8",
     "collab_server": "",
     "source_window": "",
-    "last_content_update": 1796607412830,
+    "last_content_update": 1796787987553,
     "read_only": false,
     "read_only_alternatives": []
 }
