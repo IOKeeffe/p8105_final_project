@@ -40,11 +40,18 @@ Our team initially set out to investigate the U.S. HIV treatment landscape using
 
 <br>
 
+<center>
+![](prep.png){width=25%}
+</center>
+
+<br>
 
 ## Data Source and Cleaning
 
 ### Source
 We obtained our data from Ouma et al. (2025), *Evaluation of depressive symptoms, HIV vulnerability and oral PrEP use and adherence among adolescent girls and young women in Western Kenya: a cross-sectional study*. [Data Dryad](https://datadryad.org/dataset/doi:10.5061/dryad.6q573n6b9).
+
+This analysis uses cross-sectional survey data (N=300) published publicly on Dryad by Ouma & Graham, 2026. Participants were young women enrolled an randomized controlled trial at a study site in Western Kenya through the Kenya Medical Research Institute from 2023 to 2024.
 
 
 ### Scraping Method

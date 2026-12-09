@@ -7,6 +7,8 @@ output:
     toc_float: true
 ---
 
+<br>
+<br>
 
 ```{r setup, include=FALSE}
 data = read.csv("./data/Repository_dataset_limited.csv")
@@ -19,7 +21,7 @@ Oral pre-exposure prophylaxis (PrEP) adherence among young women aged 18-24 in W
 <br>
 
 <center>
-![](prep.png){width=30%}
+![](hands.jpeg){width=40%}
 </center>
 
 <br>
@@ -37,6 +39,8 @@ Oral pre-exposure prophylaxis (PrEP) adherence among young women aged 18-24 in W
 * See our [Screencast](insert link)
 * See our [Github Repo](https://github.com/IOKeeffe/p8105_final_project.git)
 * Learn more about the [Patient Health Questionnaire-9](https://pmc.ncbi.nlm.nih.gov/articles/PMC1495268/), also known as the PHQ-9
-  * The [PHQ-9](https://www.apa.org/depression-guideline/patient-health-questionnaire.pdf) measures symptoms and severity associated with depression based on nine items. This is one of many scales used to measure symptoms of depression. 
-    * [Depression Resources](https://www.nimh.nih.gov/health/topics/depression)
-    * [PrEP Resources](https://www.nyc.gov/site/doh/health/health-topics/pre-exposure-prophylaxis-prep.page)
+  * The [PHQ-9](https://www.apa.org/depression-guideline/patient-health-questionnaire.pdf) measures symptoms and severity associated with depression based on nine items. 
+    * This is one of many scales used to measure symptoms of depression. 
+  * Accessible Resources!
+    * [Depression-Related Resources](https://www.nimh.nih.gov/health/topics/depression)
+    * [PrEP-Related Resources](https://www.nyc.gov/site/doh/health/health-topics/pre-exposure-prophylaxis-prep.page)
