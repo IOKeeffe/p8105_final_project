@@ -1,8 +1,10 @@
 ---
 title: "PHQ-9 Item Scores and PrEP Adherence"
-author: "Amitra Hoq"
-date: "2026-12-06"
-output: github_document
+output:
+  html_document:
+    theme: yeti
+    toc: true
+    toc_float: true
 ---
 
 

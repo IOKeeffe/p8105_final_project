@@ -1,6 +1,10 @@
 ---
 title: "DS Final Project EDA Section 1"
-output: github_document
+output:
+  html_document:
+    theme: yeti
+    toc: true
+    toc_float: true
 ---
 
 ```{r setup, include = F}
