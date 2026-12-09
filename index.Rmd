@@ -27,7 +27,8 @@ Oral pre-exposure prophylaxis (PrEP) adherence among young women aged 18-24 in W
 <br>
 
 ## Important Links
-* See our Final Report (insert link)
-* See our screencast (insert link)
-* See our Github Repository (insert link)
-* Learn more about the PHQ-9 (insert link)
+* See our [Final Report](report.html)
+* See our [Screencast](insert link)
+* See our [Github Repo](https://github.com/IOKeeffe/p8105_final_project.git)
+* Learn more about the [Patient Health Questionare-9, also known as the PHQ-9](https://pmc.ncbi.nlm.nih.gov/articles/PMC1495268/)
+  * [PHQ-9 Instrument](https://www.apa.org/depression-guideline/patient-health-questionnaire.pdf)
