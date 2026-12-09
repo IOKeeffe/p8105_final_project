@@ -20,9 +20,11 @@ Oral pre-exposure prophylaxis (PrEP) adherence among young women aged 18-24 in W
 <br>
 
 <center>
-![Global Cataylst, 2026. *What Mental Health Awareness Looks Like For Girls in Kenya*.](hands.jpeg){width=55%}
+![Global Cataylst, 2026. *What Mental Health Awareness Looks Like For Girls in Kenya*.](hands.jpeg){width=50%}
 </center>
 
+<br>
+<br>
 <br>
 
 ## Team Members
@@ -40,6 +42,6 @@ Oral pre-exposure prophylaxis (PrEP) adherence among young women aged 18-24 in W
 * Learn more about the [Patient Health Questionnaire-9](https://pmc.ncbi.nlm.nih.gov/articles/PMC1495268/), also known as the PHQ-9
   * The [PHQ-9](https://www.apa.org/depression-guideline/patient-health-questionnaire.pdf) measures symptoms and severity associated with depression based on nine items. 
     * This is one of many scales used to measure symptoms of depression. 
-  * Accessible Resources!
-    * [Depression-Related Resources](https://www.nimh.nih.gov/health/topics/depression)
-    * [PrEP-Related Resources](https://www.nyc.gov/site/doh/health/health-topics/pre-exposure-prophylaxis-prep.page)
+* Accessible Resources!
+  * [Depression-Related Resources](https://www.nimh.nih.gov/health/topics/depression)
+  * [PrEP-Related Resources](https://www.nyc.gov/site/doh/health/health-topics/pre-exposure-prophylaxis-prep.page)
