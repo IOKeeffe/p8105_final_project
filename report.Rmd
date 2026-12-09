@@ -21,7 +21,7 @@ Our team brings academic and professional interest in infectious disease epidemi
 * These mixed findings suggest that the relationship between depression and PrEP adherence remains inconclusive.
 
 <center>
-![Map of Kenya](kenya.jpg){width=30%}
+![Map of Kenya](kenya.jpg){width=40%}
 </center>
 
 <br>
@@ -41,9 +41,10 @@ Our team initially set out to investigate the U.S. HIV treatment landscape using
 <br>
 
 <center>
-![](prep.png){width=25%}
+![](prep.png){width=30%}
 </center>
 
+<br>
 <br>
 
 ## Data Source and Cleaning
@@ -71,7 +72,7 @@ We standardized column names with`janitor::clean-names`, and renamed certain col
 <br>
 
 <center>
-![](mental health.png){width=40%}
+![](mental health.png){width=50%}
 </center>
 
 
