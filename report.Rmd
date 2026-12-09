@@ -55,17 +55,18 @@ We standardized column names with`janitor::clean-names`, and renamed certain col
 <br>
 
 ## Exploratory Data Analysis
-Visualizations, summaries, and exploratory statistical analyses. Justify the steps you took, and show any major changes to your ideas.
 
 <br>
 
 ## Additional Analysis
-If you undertake formal statistical analyses, describe these in detail
 
 <br>
 
+<center>
+![](mental health.png){width=80%}
+</center>
+
 ## Discussion
-What were your findings? Are they what you expect? What insights into the data can you make?
 
 <br>
 

@@ -7,9 +7,6 @@ output:
     toc_float: true
 ---
 
-<br>
-![](mental health.png){width=80%}
-</center>
 
 ```{r setup, include=FALSE}
 data = read.csv("./data/Repository_dataset_limited.csv")
@@ -17,6 +14,10 @@ data = read.csv("./data/Repository_dataset_limited.csv")
 <br>
 ## Relationship Between Mental Health and PrEP
 Oral pre-exposure prophylaxis (PrEP) adherence among young women aged 18-24 in Western Kenya is shaped by mental health conditions and social determinants of health (SDoH). Young women in sub-Saharan Africa face disproportionate HIV acquisition risk and elevated mental health burdens, driven in part by structural and interpersonal stressors such as economic insecurity and social stigma. Current literature has reported mixed results on depressive symptoms and decreased PrEP use and adherence. Given this background, the current analysis examines how depressive symptoms and individual-level characteristics influence PrEP adherence.
+
+<center>
+![](prep.png){width=40%}
+</center>
 
 <br>
 
@@ -35,3 +36,4 @@ Oral pre-exposure prophylaxis (PrEP) adherence among young women aged 18-24 in W
 * Learn more about the [Patient Health Questionare-9, also known as the PHQ-9](https://pmc.ncbi.nlm.nih.gov/articles/PMC1495268/)
   * [PHQ-9 Instrument](https://www.apa.org/depression-guideline/patient-health-questionnaire.pdf) which is used to measure depression based on nine items assessing a range of habits, activities, and patterns. This is one of many scales used to measure symptoms of depression. 
     * [Depression Resources](https://www.nimh.nih.gov/health/topics/depression)
+    * [PrEP Resources](https://www.cdc.gov/hiv/prevention/prep.html)
