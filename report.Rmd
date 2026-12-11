@@ -22,28 +22,28 @@ Our team brings academic and professional interest in infectious disease epidemi
 
 <br>
 
-# Initial Questions
+# Initial Research Questions
 Our team initially set out to investigate the U.S. HIV treatment landscape using regional social determinants of health (SDoH) and clinical outcome data. We recognized that working with that initial approach could pose practical challenges and wanted to prioritize individual-level datasets instead after consultation. Transitioning to our current dataset allowed us to examine individual-level trends more directly while placing greater emphasis on mental health, which aligns closely with our team's core interests. Because of that shift, our research questions evolved.
 
 <br>
 
 # Present Research Questions
-**Among young women aged 18-24 in Western Kenya, how are depressive symptoms (measured by the PHQ-9) associated with PrEP adherence in the past 7 days?**
+**Among young girls and young women aged 18-24 in Western Kenya, how are depressive symptoms (measured by the PHQ-9) associated PrEP adherence (defined as "use of oral PrEP for at least 5 days in the preceding 7 days")?**
 
-* How are moderate-to-severe depressive symptom status associated with PrEP adherence in the past 7 days?
-* How do PHQ-9 item scores impact PrEP adherence in the past 7 days? 
-* How do other HIV risk exposures impact PrEP adherence in the past 7 days?
+* How are moderate-to-severe depressive symptom status (defined as PHQ-9 scores ≥10) with PrEP adherence?
+* How do PHQ-9 item scores impact PrEP adherence? 
+* How do other various HIV risk exposures impact PrEP adherence?
 
 <br>
 
 <center>
-![](prep.png){width=30%}
+![](prep.png){width=33%}
 </center>
 
 <br>
 <br>
 
-# Data Source and Cleaning
+# Data
 
 ## Source
 We obtained our data from Ouma et al. (2025), *Evaluation of depressive symptoms, HIV vulnerability and oral PrEP use and adherence among adolescent girls and young women in Western Kenya: a cross-sectional study*. [Data Dryad](https://datadryad.org/dataset/doi:10.5061/dryad.6q573n6b9).
@@ -54,7 +54,7 @@ This analysis uses cross-sectional survey data (N=300) published publicly on Dry
 The data was available as a CSV download.
 
 ## Cleaning
-We standardized column names with`janitor::clean-names`, and renamed certain column names for readability purposes(e.g. risk was renamed perceived_hiv_risk). String responses were cleaned, and corrected for consistency ("dont know" was turned to "don't know). Binary (yes / no) responses were changed to 1 and 0 for analysis purposes. 
+We standardized column names with`janitor::clean-names`, and renamed certain column names for readability purposes(e.g. `risk` was renamed `perceived_hiv_risk`). String responses were cleaned, and corrected for consistency ("dont know" was turned to "don't know"). Binary (yes/no) responses were changed to 1 and 0 for analysis purposes. 
 
 <br>
 
@@ -147,7 +147,7 @@ kenya_df |>
   ungroup()
 ```
 
-#### 2.2 Summarizing the Depression and PrEP Adherence Distributions
+#### 2.2 Depression and PrEP Adherence Distributions
 
 Among the 300 participants in this cross-sectional study, 14.3% (n = 43) met the threshold for moderate-to-severe depressive symptom status (`depressiveb`; PHQ-9 ≥ 10 vs. < 10), while 85.7% (n = 257) did not. Fifty eight of these participants reported that PrEP adherence information was available to them. Of those, 43.1% (n = 25) were classified as adherent to PrEP (`adherenceb`) and 56.9% (n = 33) as non-adherent.
 
@@ -177,7 +177,7 @@ kenya_df |>
   count(prep_usef, adherenceb)
 ```
 
-#### 2.4 Summarizing Missingness and PrEP Use
+#### 2.4 Missingness and PrEP Use
 
 There were no missing observations for `depressiveb`, whereas `adherenceb` had 242 missing observations (`r kenya_df |> filter(is.na(adherenceb)) |> nrow() |> (\(x) x / nrow(kenya_df) * 100)() |> round(1)`%). Regarding PrEP use, 19.3% (n = 58) of participants reported using PrEP, while 80.7% (n = 242) reported not using PrEP.
 
@@ -213,7 +213,7 @@ prep_analysis_df |>
   count(depressiveb, adherence)
 ```
 
-#### 3.2 Summarizing the Analytic Sample
+#### 3.2 Analytic Sample
 
 The analytic sample comprised `r prep_analysis_df |> nrow()` participants who reported PrEP use and had complete information on moderate-to-severe depressive symptom status and PrEP adherence. Of these, `r prep_analysis_df |> filter(depressiveb == 0) |> nrow()` did not have moderate-to-severe depressive symptoms, while `r prep_analysis_df |> filter(depressiveb == 1) |> nrow()` did. Overall, `r prep_analysis_df |> filter(adherence == 1) |> nrow()` participants were classified as adherent and `r prep_analysis_df |> filter(adherence == 0) |> nrow()` as non-adherent.
 
@@ -234,7 +234,7 @@ unadjusted_model =
 summary(unadjusted_model)
 ```
 
-#### 3.4 Summarizing the Unadjusted Logistic Regression
+#### 3.4 Unadjusted Logistic Regression
 
 The unadjusted logistic regression examined the association between moderate-to-severe depressive symptoms and PrEP adherence among participants reporting PrEP use. The estimated regression coefficient for depressive symptom status was negative (β = −0.894), indicating lower estimated log-odds of adherence among participants of this status compared to those not of that status.
 
@@ -252,7 +252,7 @@ unadjusted_model |>
   filter(term == "depressiveb")
 ```
 
-#### 3.6 Summarizing the Regression Results
+#### 3.6 Regression Results
 
 In an unadjusted logistic regression model, participants with moderate-to-severe depressive symptoms had lower odds of PrEP adherence than those without moderate-to-severe depressive symptoms (OR = 0.41, 95% CI: 0.06–1.98). However, this association was not statistically significant (p = 0.302), notably due to the wide confidence interval. This resulted in considerable uncertainty in the estimated association, potentially reflecting the small analytic sample and limited number of participants of this status. Therefore, there is insufficient evidence to conclude that modterate-to-severe depressive symptom status is associated with PrEP adherence in this sample.
 
@@ -395,7 +395,7 @@ scale_x_log10(expand = expansion(mult = c(0.15, 0.25))) +
 )
 ```
 
-#### 4.2 Summarizing the Visualizations
+#### 4.2 Discussion of the Visualizations
 
 Of the `r prep_analysis_df |> nrow()` participants included in the analysis, 8 were classified in the moderate-to-severe symptom group and 49 were not. The descriptive table shows that 22 of the 49 participants without moderate-to-severe symptoms were adherent (44.9%), compared with 2 of the 8 participants with moderate-to-severe symptoms (25.0%).
 
@@ -453,7 +453,7 @@ candidate_confounders_df |>
   ungroup()
 ```
 
-#### 5.2 Summarizing Potential Confounding Variables
+#### 5.2 Potential Confounding Variables
 
 The distributions of potential confounding variables were examined among the 57 participants in the analytic sample. Several variables had reasonably represented categories, including age (`under21`), educational attainment (`educatb`), marital status (`marital`), employment status (`salaried`) and partner age (`ptner_age`). Other variables had relatively sparse categories, particularly previous PrEP use (`prepf`), transactional sex (`trans_sexf`) and partner HIV-positive status (`partner_positivef`). For example, one participant reported previous PrEP use, while five reported having an HIV-positive partner.
 
@@ -501,7 +501,7 @@ prep_analysis_df |>
   ungroup()
 ```
 
-#### 5.4 Summarizing Potential Confounders by Depressive Symptom Status
+#### 5.4 Potential Confounders by Depressive Symptom Status
 
 The distribution of potential confounding variables differed across depressive symptom severity groups. Notably, participants with moderate-to-severe depressive symptoms were more likely to report having a partner aged under 25 years (87.5% vs. 46.9%) and medium perceived HIV risk (62.5% vs. 20.4%) compared with participants without moderate-to-severe depressive symptoms. All participants with moderate-to-severe depressive symptoms were single, compared with 69.4% of those without moderate-to-severe symptoms. Post-primary education was common in both groups (87.5% vs. 75.5%), while employment status and reported intimate partner violence (IPV; `ipvf`) showed relatively similar distributions.
 
@@ -549,7 +549,7 @@ prep_analysis_df |>
   ungroup()
 ```
 
-#### 5.6 Summarizing Potential Confounders by PrEP Adherence Status
+#### 5.6 Potential Confounders by PrEP Adherence Status
 
 The distribution of potential confounding variables was compared between participants classified as PrEP adherent and non-adherent. Post-primary education was similarly prevalent among adherent and non-adherent participants (79.2% vs. 75.8%), as was salaried employment (37.5% vs. 42.4%). Reported IPV was slightly more common among non-adherent participants (18.2% versus 12.5%), while reported STI history was also more prevalent in this group (24.2% vs. 8.3%). Multiple partnerships were reported by 27.3% of non-adherent participants compared with 16.7% of adherent participants.
 
@@ -581,7 +581,7 @@ adjustment_variables |>
   )
 ```
 
-#### 5.8 Summarizing Variable Selection for Adjustment
+#### 5.8 Variable Selection for Adjustment
 
 Age and educational attainment (`educatb`) were selected as initial candidate adjustment variables based on their relevance to depressive symptom status and PrEP adherence. The resulting dataset contained 57 participants with complete information on depressive symptom status, PrEP adherence and both candidate adjustment variables. No additional observations were excluded due to missing data.
 
@@ -602,7 +602,7 @@ adjusted_model =
 summary(adjusted_model)
 ```
 
-#### 5.10 Summarizing the Adjusted Logistic Regression
+#### 5.10 Adjusted Logistic Regression
 
 An adjusted logistic regression model was fitted to examine the association between moderate-to-severe depressive symptoms and PrEP adherence while accounting for age and educational attainment. The coefficient for depressive symptom status was negative (-1.036), suggesting lower log odds of PrEP adherence among participants with moderate-to-severe depressive symptoms after adjustment. However, this association was not statistically significant (p = 0.244).
 
@@ -619,7 +619,7 @@ adjusted_model |>
   )
 ```
 
-#### 5.12 Summarizing the Adjusted Odds Ratios and 95% Confidence Intervals
+#### 5.12 The Adjusted Odds Ratios and 95% Confidence Intervals
 
 After adjustment for age and educational attainment, participants with moderate-to-severe depressive symptoms had lower estimated odds of PrEP adherence compared with participants without moderate-to-severe depressive symptoms (adjusted OR = 0.35, 95% CI: 0.05–1.79). However, this association was not statistically significant (p = 0.244).
 
@@ -679,7 +679,7 @@ combined_results |>
   )
 ```
 
-#### 5.14 Summarizing the Comparison of Unadjusted and Adjusted Associations
+#### 5.14 Comparison of Unadjusted and Adjusted Associations
 
 Comparison of the unadjusted and adjusted logistic regression models demonstrated a modest change in the estimated association between depressive symptom status and PrEP adherence following adjustment for age and educational attainment. The unadjusted odds ratio was 0.41 (95% CI: 0.06–1.98, p = 0.302), compared with an adjusted odds ratio of 0.35 (95% CI: 0.05–1.79, p = 0.244).
 
@@ -753,7 +753,7 @@ combined_plot_df |>
   )
 ```
 
-#### 5.16 Summarizing the Visualizations
+#### 5.16 Discussion of the Visualizations
 
 The combined forest plot illustrates the estimated associations between moderate-to-severe depressive symptom status and PrEP adherence from the unadjusted and adjusted logistic regression models. Both point estimates were below the null value of 1, indicating lower estimated odds of PrEP adherence among participants with moderate-to-severe depressive symptoms.
 
@@ -887,7 +887,7 @@ phq_df |>
 ```
 
 
-#### 2.2 Summarizing the Total Score Distributions
+#### 2.2 Total Score Distributions
 
 Non-adherent participants had higher PHQ-9 total scores than adherent participants (mean = 5.85, SD = 4.56 vs. mean 4.38, SD = 3.44; median 6 vs. 4). However, the distributions overlapped, and the difference was not statistically significant (Wilcoxon rank-sum p = 0.22). Scores in the sample ranged from 0 to 16, and most participants in both groups scored below the moderate-to-severe cut-off of 10.
 
@@ -949,7 +949,7 @@ item_summary |>
 ```
 
 
-#### 2.4 Summarizing Item-Level Scores
+#### 2.4 Item-Level Scores
 
 For seven of the nine PHQ-9 symptoms (items 1-7), non-adherent participants had higher mean scores than adherent participants, and for six of these they also endorsed the symptom (score of 1 or more) more often. The largest differences were in somatic symptoms: tiredness or little energy (item 5) was endorsed by 60.6% of non-adherent versus 37.5% of adherent participants, appetite or weight changes (item 4) by 54.5% versus 33.3%, and sleep problems (item 3) by 51.5% versus 33.3%. Differences in the core mood items were smaller: feeling down, depressed, irritable or hopeless (item 1) was endorsed by 60.6% versus 54.2%, and little interest or pleasure (item 2) by 54.5% versus 50.0%.
 
@@ -1084,7 +1084,7 @@ item_results |>
 ```
 
 
-#### 3.1 Summarizing the Unadjusted Item-Level Models
+#### 3.1 Unadjusted Item-Level Models
 
 No individual PHQ question was statistically significantly associated with 7-day oral PrEP adherence in unadjusted logistic or modified Poisson regression, before or after Holm correction. Consistent with the descriptive results, the strongest associations were inverse and involved somatic symptoms. Each one-point increase in tiredness or little energy (item 5) was associated with lower odds of adherence (OR = 0.56, 95% CI: 0.27-1.04, p = 0.087) and an estimated 31% lower probability of adherence (RR = 0.69, 95% CI: 0.44-1.09). Appetite or weight changes (item 4; OR = 0.61, 95% CI: 0.31-1.12, p = 0.130) and sleep problems (item 3; OR = 0.67, 95% CI: 0.35-1.18, p = 0.191) showed similar inverse associations. Participants who reported feeling depressed most days in the past year (item 10) had lower odds of adherence than those who did not (OR = 0.44, 95% CI: 0.14-1.33, p = 0.151; RR = 0.64, 95% CI: 0.35-1.15).
 
@@ -1183,7 +1183,7 @@ bind_rows(
   theme(plot.title.position = "plot")
 ```
 
-#### 3.3 Summarizing the Adjusted Item-Level Models
+#### 3.3 Adjusted Item-Level Models
 
 Adjustment for age and education changed the item-level estimates slightly, indicating little confounding by these variables. Tiredness or little energy (item 5) remained the strongest association (adjusted OR = 0.50, 95% CI: 0.22-0.97, p = 0.063; adjusted RR = 0.66, 95% CI: 0.41-1.05, p = 0.080). The profile-likelihood confidence interval for the adjusted OR excluded 1, while the Wald p-value narrowly exceeded 0.05; this borderline result should be interpreted as weak evidence rather than a clear association. The association for feeling down, depressed, irritable or hopeless (item 1) strengthened after adjustment (OR = 0.73 unadjusted versus 0.60 adjusted, p = 0.159), as did appetite or weight changes (item 4; adjusted OR = 0.56, 95% CI: 0.27-1.05, p = 0.091).
 
@@ -1257,7 +1257,7 @@ left_join(
   )
 ```
 
-#### 4.1 Summarizing Functional Difficulty and PrEP Adherence
+#### 4.1 Functional Difficulty and PrEP Adherence
 
 Functional difficulty was not associated with PrEP adherence. Each one-level increase in difficulty was associated with an OR of 1.22 (95% CI: 0.71-2.13, p = 0.466) and an RR of 1.12 (95% CI: 0.83-1.51). Results were similar when difficulty was dichotomised at any difficulty (OR = 1.42, 95% CI: 0.42-5.30) or at higher difficulty (OR = 1.69, 95% CI: 0.57-5.07), and after adjustment for age and education (OR = 1.18, 95% CI: 0.68-2.08).
 
@@ -1343,7 +1343,7 @@ fisher.test(dep_adh_table) |>
   tidy()
 ```
 
-#### 5.1 Summarizing the Total Score and Depressive Symptom Status Models
+#### 5.1 Total Score and Depressive Symptom Status Models
 
 Higher PHQ-9 total scores were associated with lower PrEP adherence, although this association was not statistically significant. Each 5-point increase in total score was associated with an OR of 0.64 (95% CI: 0.31-1.22, p = 0.189) unadjusted and 0.57 (95% CI: 0.27-1.13, p = 0.123) after adjustment for age and education. The corresponding risk ratios were 0.77 (95% CI: 0.52-1.12) and 0.72 (95% CI: 0.48-1.09), indicating an estimated 23-28% lower probability of adherence per 5-point increase.
 
@@ -1436,7 +1436,7 @@ em_results |>
   )
 ```
 
-#### 6.1 Summarizing Effect Modification
+#### 6.1 Effect Modification
 
 Age was the only characteristic for which the association between PHQ-9 total score and adherence differed significantly (interaction LRT p = 0.043). Among participants aged 21 and older (n = 33), each 5-point increase in PHQ-9 total score was associated with substantially lower odds of adherence (OR = 0.30, 95% CI: 0.08-0.79). Among participants under 21 (n = 24), there was no clear association (OR = 1.39, 95% CI: 0.46-4.42). However, after Holm correction for the seven characteristics tested, this interaction was no longer statistically significant (Holm p = 0.304).
 
@@ -1496,7 +1496,7 @@ expand_grid(
   )
 ```
 
-#### 6.3 Summarizing Age as an Effect Modifier
+#### 6.3 Age as an Effect Modifier
 
 The interaction model estimated that the association between PHQ-9 total score and adherence was weaker among participants under 21 than among those aged 21 and older (interaction OR = 4.71, 95% CI: 1.05-25.31, Wald p = 0.053). Additional adjustment for education did not change this estimate (interaction OR = 4.64, 95% CI: 1.03-24.78, p = 0.055), so the age difference was not explained by differences in education.
 
@@ -1729,7 +1729,6 @@ The unadjusted Fisher's test gives us an unadjusted p-value of `r tx_p`, for tra
 <center>
 ![](mental health.png){width=60%}
 </center>
-
 
 <br>
 <br>

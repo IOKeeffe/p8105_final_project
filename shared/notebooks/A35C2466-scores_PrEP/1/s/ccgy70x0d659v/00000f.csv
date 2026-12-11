@@ -1,0 +1,7 @@
+"0","# interaction model for age"
+"0","age_int_model ="
+"0","  glm(adherence ~ phq_total_5 * under21, data = phq_df, family = binomial(link = ""logit""))"
+"0",""
+"0","age_int_model |>"
+"0","  tidy(conf.int = TRUE, exponentiate = TRUE) |>"
+"0","  knitr::kable(digits = 3, caption = ""PHQ-9 total score x age interaction model"")"

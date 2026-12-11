@@ -1,7 +1,0 @@
-"0","# calculating odds ratios and 95% confidence intervals"
-"0","unadjusted_model |>"
-"0","  tidy("
-"0","    conf.int = TRUE,"
-"0","    exponentiate = TRUE"
-"0","  ) |>"
-"0","  filter(term == ""depressiveb"")"

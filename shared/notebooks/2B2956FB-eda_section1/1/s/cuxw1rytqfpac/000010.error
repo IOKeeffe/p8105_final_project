@@ -1,1 +1,0 @@
-{"frames":[{"func":"tidy(adjusted_model, conf.int = TRUE, exponentiate = TRUE)","file":"","line_number":0,"end_line_number":0,"character_number":0,"end_character_number":0}],"message":"Error: object 'adjusted_model' not found\n"}

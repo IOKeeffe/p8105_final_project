@@ -1,8 +1,0 @@
-"0","# calculating adjusted odds ratios and 95% confidence intervals"
-"0","adjusted_model |>"
-"0","  tidy("
-"0","    conf.int = TRUE,"
-"0","    exponentiate = TRUE"
-"0","  )"
-"2","Error: object 'adjusted_model' not found
-"
