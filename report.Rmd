@@ -59,7 +59,7 @@ We standardized column names with`janitor::clean-names`, and renamed certain col
 
 <br>
 
-# Exploratory Data Analysis, Additional Analysis
+# Exploratory Data Analysis, Additional Analysis, and Associated Discussion
 
 ## Depression Symptom Status and PrEP Adherence
 
