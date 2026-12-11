@@ -3,7 +3,7 @@
     "path": "~/Desktop/P8015 Coding/Final Project/Final Project/index.Rmd",
     "project_path": "index.Rmd",
     "type": "r_markdown",
-    "hash": "0",
+    "hash": "2831180320",
     "contents": "",
     "dirty": false,
     "created": 1797021988928.0,
@@ -12,15 +12,15 @@
     "properties": {
         "source_window_id": "",
         "Source": "Source",
-        "cursorPosition": "17,595",
-        "scrollLine": "0"
+        "cursorPosition": "26,4",
+        "scrollLine": "23"
     },
     "folds": "",
-    "lastKnownWriteTime": 1797018206,
+    "lastKnownWriteTime": 1797024310,
     "encoding": "UTF-8",
     "collab_server": "",
     "source_window": "",
-    "last_content_update": 1797018206,
+    "last_content_update": 1797024310105,
     "read_only": false,
     "read_only_alternatives": []
 }
