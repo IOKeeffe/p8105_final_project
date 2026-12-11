@@ -1,0 +1,7 @@
+"0",""
+"0","# examining PrEP use status"
+"0","kenya_df |>"
+"0","  count(prep_usef) |>"
+"0","  mutate("
+"0","    percentage = n / sum(n) * 100"
+"0","  )"
