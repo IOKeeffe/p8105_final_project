@@ -1,6 +1,0 @@
-"0",""
-"0","prep_df = load_kenya_df() |> "
-"0","  clean_data(rename_cols = TRUE)"
-"0",""
-"0","prep_adherence <- prep_df |>"
-"0","  filter(prep_use == 1L, !is.na(adherence_7d))"
