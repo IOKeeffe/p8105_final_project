@@ -15,8 +15,7 @@ This analysis uses cross-sectional survey data (N=300) published publicly on [Dr
 <br>
 
 ## Cleaning
-
-
+We standardized column names with`janitor::clean-names`, and renamed certain column names for readability purposes(e.g. risk was renamed perceived_hiv_risk). String responses were cleaned, and corrected for consistency ("dont know" was turned to "don't know). Binary (yes / no) responses were changed to 1 and 0 for analysis purposes. 
 
 <br>
 
