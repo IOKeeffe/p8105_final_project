@@ -766,7 +766,7 @@ Overall, the visualization reinforces the findings from the regression analyses:
 
 ## PHQ-9 Item Scores and PrEP Adherence
 
-```{r setup, include = F}
+```{r include = F}
 library(tidyverse)
 library(broom)
 
@@ -1506,7 +1506,7 @@ This finding should be treated as exploratory. It was one of seven interactions 
 
 ## HIV Risk Exposures and Seven-Day PrEP Adherence
 
-```{r setup, include=FALSE}
+```{r include=FALSE}
 knitr::opts_chunk$set(digits=4,
         fig.width=9,
         fig.height=9)
