@@ -1,0 +1,47 @@
+---
+title: "Depressive Symptoms & PrEP Adherence"
+output:
+  html_document:
+    theme: yeti
+    toc: true
+    toc_float: true
+---
+
+<br>
+
+```{r setup, include=FALSE}
+data = read.csv("./data/Repository_dataset_limited.csv")
+```
+
+## Relationship Between Mental Health and PrEP
+
+Oral pre-exposure prophylaxis (PrEP) adherence among young women aged 18-24 in Western Kenya is shaped by mental health conditions and social determinants of health (SDoH). Young women in sub-Saharan Africa face disproportionate HIV acquisition risk and elevated mental health burdens, driven in part by structural and interpersonal stressors such as economic insecurity and social stigma. Current literature has reported mixed results on depressive symptoms and decreased PrEP use and adherence. Given this background, the current analysis examines how depressive symptoms and individual-level characteristics influence PrEP adherence.
+
+<br>
+
+<center>
+![Global Cataylst, 2026. *What Mental Health Awareness Looks Like For Girls in Kenya*.](hands.jpeg){width=60%}
+</center>
+
+<br>
+<br>
+<br>
+
+## Team Members
+* Madeline Sharp (mts2203)
+* Ali Early (ase2146)
+* Amitra Hoq (anh2179) 
+* Ian O'Keeffe (imo2121)
+
+<br>
+
+## Important Links
+* See our [Final Report](report.html)
+* See our [Screencast](https://youtu.be/ltfYuVUY4uM?si=yNL-QT8uyWTNRjgP)
+* See our [Github Repo](https://github.com/IOKeeffe/p8105_final_project.git)
+* Learn more about the [Patient Health Questionnaire-9](https://pmc.ncbi.nlm.nih.gov/articles/PMC1495268/), also known as the PHQ-9.
+  * The [PHQ-9](https://www.apa.org/depression-guideline/patient-health-questionnaire.pdf) measures symptoms and severity associated with depression based on nine items. 
+    * This is one of many scales used to measure symptoms of depression globally. 
+* Accessible Resources!
+  * [Depression-Related Resources](https://www.nimh.nih.gov/health/topics/depression)
+  * [PrEP-Related Resources](https://www.nyc.gov/site/doh/health/health-topics/pre-exposure-prophylaxis-prep.page)

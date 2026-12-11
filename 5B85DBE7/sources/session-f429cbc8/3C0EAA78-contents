@@ -15,8 +15,8 @@ Our team brings academic and professional interest in infectious disease epidemi
 <br>
 
 # Related Work
-* One study, *Effect of Depression on Adherence to Oral PrEP Among Men and Women in East Africa* conducted by [Velloza et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC6295199/), found a similar inverse relationship between probable depression and PrEP adherence, with stronger statistical evidence of an association. 
-* One review condcuted by [Miller et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC8583073/) examined the relationship between depression and PrEP adherence, among other variables, among men who have sex with men in the U.S. 
+* One study, *Effect of Depression on Adherence to Oral PrEP Among Men and Women in East Africa* conducted by [Velloza et al., 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6295199/), found a similar inverse relationship between probable depression and PrEP adherence, with stronger statistical evidence of an association. 
+* One review condcuted by [Miller et al., 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8583073/) examined the relationship between depression and PrEP adherence, among other variables, among men who have sex with men in the U.S. 
   * Six studies found no association between PrEP adherence and depression, while six others found an association, including three qualitative studies. 
 * These mixed findings suggest that the relationship between depression and PrEP adherence remains inconclusive.
 
@@ -30,7 +30,7 @@ Our team initially set out to investigate the U.S. HIV treatment landscape using
 # Present Research Questions
 **Among young girls and young women aged 18-24 in Western Kenya, how are depressive symptoms (measured by the PHQ-9) associated PrEP adherence (defined as "use of oral PrEP for at least 5 days in the preceding 7 days")?**
 
-* How are moderate-to-severe depressive symptom status (defined as PHQ-9 scores ≥10) with PrEP adherence?
+* How are moderate-to-severe depressive symptom status (defined as PHQ-9 total score ≥ 10) with PrEP adherence?
 * How do PHQ-9 item scores impact PrEP adherence? 
 * How do other various HIV risk exposures impact PrEP adherence?
 
@@ -58,7 +58,7 @@ We standardized column names with`janitor::clean-names`, and renamed certain col
 
 <br>
 
-# Exploratory Data Analysis, Additional Analysis, and Associated Discussion
+# Exploratory Data Analysis, Additional Analysis, and Associated Results
 
 ## Depression Symptom Status and PrEP Adherence
 
@@ -1732,6 +1732,10 @@ The unadjusted Fisher's test gives us an unadjusted p-value of `r tx_p`, for tra
 
 <br>
 <br>
+
+# Discussion
+Our team initially hypothesized that higher PHQ-9 scores would be associated with lower oral PrEP adherence. While the direction of our point estimates somewhat aligned with this expectation, there is not a clear-cut relationship based on this dataset. These findings reflect the broader mixed evidence documented in prior studies. For instance, Velloza et al. (2018) observed a significant inverse relationship between probable depression and oral PrEP adherence among men and women in East Africa, whereas the systematic review by Miller et al. (2021) found mixed results across studies, with half reporting an association between depression and PrEP adherence and half finding none. Our results reinforce that depressive symptoms alone may not fully explain PrEP adherence without accounting for sample precision and overlapping structural, relational, and behavioral barriers.
+Beyond our primary hypothesis, examining the Ouma & Graham (2026) dataset reveals important insights into where prevention gaps occur for young women in Western Kenya. Most notably, over four-fifths of the 300 surveyed participants were not using PrEP at all, indicating that initial PrEP uptake and ongoing retention represent a much larger barrier than daily adherence among active users alone. Additionally, descriptive trends show that interpersonal and economic vulnerabilities, such as transactional sex, tend to cluster alongside both depressive symptoms and non-adherence. These insights suggest that effective HIV prevention strategies for young women in this setting cannot focus on mental health or taking PrEP in isolation, but must address both upstream PrEP access and the broader social and economic stressors shaping daily adherence.
 
 ### Limitations
 
