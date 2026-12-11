@@ -9,12 +9,12 @@ output:
 
 <br>
 
-## Motivation 
+# Motivation 
 Our team brings academic and professional interest in infectious disease epidemiology, mental health, and global health, supported by prior coursework and/or research experience across these topic areas. We are particularly interested in the relationship between depressive symptom status and PrEP adherence. Given this focus, our final project examines the factors influencing PrEP adherence among young women in Western Kenya. Our goal is to deepen our understanding of how depressive symptoms interact with potential barriers to inform future global interventions.
 
 <br>
 
-## Related Work
+# Related Work
 * One study, *Effect of Depression on Adherence to Oral PrEP Among Men and Women in East Africa* conducted by [Velloza et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC6295199/), found a similar inverse relationship between probable depression and PrEP adherence, with stronger statistical evidence of an association. 
 * One review condcuted by [Miller et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC8583073/) examined the relationship between depression and PrEP adherence, among other variables, among men who have sex with men in the U.S. 
   * Six studies found no association between PrEP adherence and depression, while six others found an association, including three qualitative studies. 
@@ -22,12 +22,12 @@ Our team brings academic and professional interest in infectious disease epidemi
 
 <br>
 
-## Initial Questions
+# Initial Questions
 Our team initially set out to investigate the U.S. HIV treatment landscape using regional social determinants of health (SDoH) and clinical outcome data. We recognized that working with that initial approach could pose practical challenges and wanted to prioritize individual-level datasets instead after consultation. Transitioning to our current dataset allowed us to examine individual-level trends more directly while placing greater emphasis on mental health, which aligns closely with our team's core interests. Because of that shift, our research questions evolved.
 
 <br>
 
-## Present Research Questions
+# Present Research Questions
 **Among young women aged 18-24 in Western Kenya, how are depressive symptoms (measured by the PHQ-9) associated with PrEP adherence in the past 7 days?**
 
 * How are moderate-to-severe depressive symptom status associated with PrEP adherence in the past 7 days?
@@ -43,29 +43,1689 @@ Our team initially set out to investigate the U.S. HIV treatment landscape using
 <br>
 <br>
 
-## Data Source and Cleaning
+# Data Source and Cleaning
 
-### Source
+## Source
 We obtained our data from Ouma et al. (2025), *Evaluation of depressive symptoms, HIV vulnerability and oral PrEP use and adherence among adolescent girls and young women in Western Kenya: a cross-sectional study*. [Data Dryad](https://datadryad.org/dataset/doi:10.5061/dryad.6q573n6b9).
 
 This analysis uses cross-sectional survey data (N=300) published publicly on Dryad by Ouma & Graham, 2026. Participants were young women enrolled an randomized controlled trial at a study site in Western Kenya through the Kenya Medical Research Institute from 2023 to 2024.
 
 
-### Scraping Method
+## Scraping Method
 The data was available as a CSV download.
 
-### Cleaning
+## Cleaning
 We standardized column names with`janitor::clean-names`, and renamed certain column names for readability purposes(e.g. risk was renamed perceived_hiv_risk). String responses were cleaned, and corrected for consistency ("dont know" was turned to "don't know). Binary (yes / no) responses were changed to 1 and 0 for analysis purposes. 
 
 <br>
 
-## Exploratory Data Analysis
+# Exploratory Data Analysis, Additional Analysis
 
-<br>
+## Depression Symptom Status and PrEP Adherence
 
-## Additional Analysis
+```{r setup, include = F}
+# loading tidyverse library
+library(tidyverse)
 
-<br>
+# loading broom library
+library(broom)
+
+source("./source/load_kenya_df.R")
+
+# setting chunk options
+knitr::opts_chunk$set(
+  fig.width = 6,
+  fig.asp = .6,
+  out.width = "90%"
+)
+
+# setting minimal theme and legend position
+theme_set(theme_minimal() + theme(legend.position = "bottom"))
+
+# setting continuous scales to viridis
+options(
+  ggplot2.continuous.colour = "viridis",
+  ggplot2.continuous.fill = "viridis"
+)
+
+# setting discrete color scale to viridis
+scale_colour_discrete = scale_colour_viridis_d
+
+# setting discrete fill scale to viridis
+scale_fill_discrete = scale_fill_viridis_d
+```
+
+### 1. Data Preparation and Inspection
+
+#### 1.1 Loading and Inspecting the CSV Data
+
+```{r loading_inspecting_data, message = F}
+# loading the CSV data
+kenya_df = load_kenya_df()
+
+# examining the dataset's dimensions
+dim(kenya_df)
+
+# examining dataset
+glimpse(kenya_df)
+```
+
+#### 1.2 Summarizing the Dataset
+
+The dataset comprised `r kenya_df |> nrow()` participants and `r  kenya_df |> ncol()` variables. Variables included `r kenya_df |> names()`. The primary exposure variable, `depressiveb`, was stored as `r kenya_df |> pull(depressiveb) |> class()`, and the outcome variable, `adherenceb`, was stored as `r kenya_df |> pull(adherenceb) |> class()`. These variables will be examined further to assess their distributions, completeness, and suitability for subsequent statistical analyses.
+
+### 2. Descriptive Analysis
+
+#### 2.1 Examining Depression and PrEP Adherence Distributions
+
+```{r examining_distributions, message = F}
+# examining moderate-to-severe depression and PrEP adherence statuses
+kenya_df |>
+  select(depressiveb, adherenceb) |>
+  mutate(
+    across(everything(), as.character)
+  ) |>
+  pivot_longer(
+    cols = everything(),
+    names_to = "variable",
+    values_to = "category"
+  ) |>
+  filter(!is.na(category)) |>
+  count(variable, category) |>
+  group_by(variable) |>
+  mutate(
+    percentage = n / sum(n) * 100
+  ) |>
+  ungroup()
+
+# examining depression status by PrEP adherence status
+kenya_df |>
+  count(depressiveb, adherenceb) |>
+  group_by(depressiveb) |>
+  mutate(
+    percentage = n / sum(n) * 100
+  ) |>
+  ungroup()
+```
+
+#### 2.2 Summarizing the Depression and PrEP Adherence Distributions
+
+Among the 300 participants in this cross-sectional study, 14.3% (n = 43) met the threshold for moderate-to-severe depressive symptom status (`depressiveb`; PHQ-9 ≥ 10 vs. < 10), while 85.7% (n = 257) did not. Fifty eight of these participants reported that PrEP adherence information was available to them. Of those, 43.1% (n = 25) were classified as adherent to PrEP (`adherenceb`) and 56.9% (n = 33) as non-adherent.
+
+When stratified by moderate-to-severe depressive symptom status, `r kenya_df |> filter(depressiveb == 0, !is.na(adherenceb)) |> pull(adherenceb) |> (\(x) mean(x == "Yes") * 100)() |> round(1)`% of participants without moderate-to-severe depressive symptoms were PrEP adherent, compared with `r kenya_df |> filter(depressiveb == 1, !is.na(adherenceb)) |> pull(adherenceb) |> (\(x) mean(x == "Yes") * 100)() |> round(1)`% of those with moderate-to-severe depressive symptoms.
+
+Although previous literature links depressive symptoms to decreased HIV treatment adherence (citations), our analysis found no clear relationship between moderate-to-severe depressive symptom status and past-7-day oral PrEP adherence. Only `r kenya_df |> filter(depressiveb == 1, !is.na(adherenceb)) |> nrow()` participants with moderate-to-severe depressive symptoms had available adherence information about PrEP, limiting the precision of this comparison.
+
+#### 2.3 Examining Missingness and PrEP Use
+
+```{r examining_missingness_and_prep_use, message = F}
+# examining missingness across `depressiveb` and `adherenceb` variables
+kenya_df |>
+  summarize(
+    missing_depression = sum(is.na(depressiveb)),
+    missing_adherence = sum(is.na(adherenceb))
+  )
+
+# examining PrEP use status
+kenya_df |>
+  count(prep_usef) |>
+  mutate(
+    percentage = n / sum(n) * 100
+  )
+
+# examining PrEP use by adherence status
+kenya_df |>
+  count(prep_usef, adherenceb)
+```
+
+#### 2.4 Summarizing Missingness and PrEP Use
+
+There were no missing observations for `depressiveb`, whereas `adherenceb` had 242 missing observations (`r kenya_df |> filter(is.na(adherenceb)) |> nrow() |> (\(x) x / nrow(kenya_df) * 100)() |> round(1)`%). Regarding PrEP use, 19.3% (n = 58) of participants reported using PrEP, while 80.7% (n = 242) reported not using PrEP.
+
+The cross-tabulation of PrEP use and adherence revealed that `r kenya_df |> filter(prep_usef == "YES", !is.na(adherenceb)) |> nrow()` participants reporting PrEP use had available adherence information, of whom `r kenya_df |> filter(prep_usef == "YES", !is.na(adherenceb)) |> pull(adherenceb) |> (\(x) mean(x == "Yes") * 100)() |> round(1)`% (n = 24) were adherent and `r kenya_df |> filter(prep_usef == "YES", !is.na(adherenceb)) |> pull(adherenceb) |> (\(x) mean(x == "No") * 100)() |> round(1)`% (n = 33) were non-adherent. Among participants reporting no PrEP use, 241 had missing adherence information, while one was classified as adherent.
+
+These findings suggest that PrEP adherence information was primarily available among participants reporting PrEP use. Two observations were inconsistent with this notion: one participant reported no PrEP use but was classified as adherent, while another reported PrEP use but had missing adherence information. These observations will be considered when defining the analytic sample for the regression model.
+
+### 3. Analytic Sample and Statistical Modeling
+
+#### 3.1 Preparing the Analytic Sample
+
+```{r defining_analytical_variable, message = F}
+# defining the analytical sample
+prep_analysis_df =
+  kenya_df |>
+  filter(
+    prep_usef == "YES",
+    !is.na(adherenceb),
+    !is.na(depressiveb)
+  ) |>
+  mutate(
+    adherence = case_when(
+      adherenceb == "Yes" ~ 1,
+      adherenceb == "No" ~ 0
+    )
+  )
+
+# examining analytical sample dimensions
+dim(prep_analysis_df)
+
+# examining depression and adherence distributions
+prep_analysis_df |>
+  count(depressiveb, adherence)
+```
+
+#### 3.2 Summarizing the Analytic Sample
+
+The analytic sample comprised `r prep_analysis_df |> nrow()` participants who reported PrEP use and had complete information on moderate-to-severe depressive symptom status and PrEP adherence. Of these, `r prep_analysis_df |> filter(depressiveb == 0) |> nrow()` did not have moderate-to-severe depressive symptoms, while `r prep_analysis_df |> filter(depressiveb == 1) |> nrow()` did. Overall, `r prep_analysis_df |> filter(adherence == 1) |> nrow()` participants were classified as adherent and `r prep_analysis_df |> filter(adherence == 0) |> nrow()` as non-adherent.
+
+When stratified by moderate-to-severe depressive symptom status, `r prep_analysis_df |> filter(depressiveb == 0) |> pull(adherence) |> (\(x) mean(x == 1) * 100)() |> round(1)`% of participants without moderate-to-severe depressive symptoms were adherent, compared with `r prep_analysis_df |> filter(depressiveb == 1) |> pull(adherence) |> (\(x) mean(x == 1) * 100)() |> round(1)`% of participants with moderate-to-severe depressive symptoms. Although the adherence percentage appears lower among those with moderator-to-severe depressive symptoms, only 8 participants were were included in this status and no meaningful relationship between depressive symptoms status and PrEP adherence.
+
+#### 3.3 Fitting the Unadjusted Logistic Regression
+
+```{r fitting_log_reg_unadj, message = F}
+# fitting the unadjusted logistic regression model
+unadjusted_model =
+  glm(
+    adherence ~ depressiveb,
+    data = prep_analysis_df,
+    family = binomial(link = "logit")
+  )
+
+# examining model results
+summary(unadjusted_model)
+```
+
+#### 3.4 Summarizing the Unadjusted Logistic Regression
+
+The unadjusted logistic regression examined the association between moderate-to-severe depressive symptoms and PrEP adherence among participants reporting PrEP use. The estimated regression coefficient for depressive symptom status was negative (β = −0.894), indicating lower estimated log-odds of adherence among participants of this status compared to those not of that status.
+
+The association was not statistically significant (p = 0.302), providing insufficient evidence of an association between moderate-to-severe depressive symptoms symptom status and PrEP adherence. The large standard error (SE = 0.866) also indicates considerable uncertainty around the estimate. In this instance, we fail to reject the null hypothesis since the p-value is greater than 0.05.
+
+#### 3.5 Estimating the Odds Ratio and 95% Confidence Interval
+
+```{r estimating_odds_ratio, message = F}
+# calculating odds ratios and 95% confidence intervals
+unadjusted_model |>
+  tidy(
+    conf.int = TRUE,
+    exponentiate = TRUE
+  ) |>
+  filter(term == "depressiveb")
+```
+
+#### 3.6 Summarizing the Regression Results
+
+In an unadjusted logistic regression model, participants with moderate-to-severe depressive symptoms had lower odds of PrEP adherence than those without moderate-to-severe depressive symptoms (OR = 0.41, 95% CI: 0.06–1.98). However, this association was not statistically significant (p = 0.302), notably due to the wide confidence interval. This resulted in considerable uncertainty in the estimated association, potentially reflecting the small analytic sample and limited number of participants of this status. Therefore, there is insufficient evidence to conclude that modterate-to-severe depressive symptom status is associated with PrEP adherence in this sample.
+
+### 4. Visualization and Descriptive Comparison
+
+#### 4.1 PrEP Adherence by Depression Status
+
+```{r visualizing_statuses, message=FALSE}
+# summarizing adherence by depression status
+adherence_summary =
+  prep_analysis_df |>
+  group_by(depressiveb) |>
+  summarize(
+    total = n(),
+    adherent = sum(adherence == 1),
+    non_adherent = sum(adherence == 0),
+    adherence_percentage = mean(adherence == 1) * 100,
+    .groups = "drop"
+  ) |>
+  mutate(
+    depression_status = case_when(
+      depressiveb == 0 ~ "No moderate-to-severe symptoms",
+      depressiveb == 1 ~ "Moderate-to-severe symptoms"
+    )
+  ) |>
+  select(
+    depression_status,
+    total,
+    adherent,
+    non_adherent,
+    adherence_percentage
+  )
+
+# displaying a table
+adherence_summary |>
+  knitr::kable(
+    col.names = c(
+      "Depression Status",
+      "Total Participants",
+      "Adherent",
+      "Non-adherent",
+      "Adherence (%)"
+    ),
+    caption = "PrEP adherence by depressive symptom status",
+    digits = 1,
+    align = "lrrrr"
+  )
+
+# preparing adherence proportions by depression status
+vir_cols <- viridisLite::viridis(2, option = "D")
+
+adherence_plot_df =
+  prep_analysis_df |>
+  mutate(
+    depression_status = case_when(
+      depressiveb == 0 ~ "No Moderate-to-Severe Symptoms",
+      depressiveb == 1 ~ "Moderate-to-Severe Symptoms"
+    ),
+    adherence_status = factor(
+      case_when(
+        adherence == 1 ~ "Adherent",
+        adherence == 0 ~ "Non-adherent"
+      ),
+      levels = c("Adherent", "Non-adherent")
+    )
+  ) |>
+  count(depression_status, adherence_status) |>
+  group_by(depression_status) |>
+  mutate(
+    percentage = n / sum(n) * 100
+  ) |>
+  ungroup()
+
+# creating a 100% stacked bar plot
+adherence_plot_df |>
+  ggplot(
+    aes(
+      x = depression_status,
+      y = percentage,
+      fill = adherence_status
+    )
+  ) +
+  geom_col(width = 0.6) +
+  geom_text(
+    aes(
+      label = paste0(round(percentage, 1), "%"),
+      colour = adherence_status
+    ),
+    position = position_stack(vjust = 0.5),
+    size = 4,
+    fontface = "bold"
+  ) +
+  scale_y_continuous(
+    labels = scales::label_percent(scale = 1),
+    limits = c(0, 100),
+    expand = expansion(mult = c(0, 0.02))
+  ) +
+  scale_fill_viridis_d(option = "D", begin = 0, end = 1) +
+  scale_colour_manual(
+    values = c("Adherent" = "white", "Non-adherent" = "black"),
+    guide = "none"
+  ) +
+  labs(
+    title = "PrEP Adherence by Depressive Symptom Status",
+    x = "Depressive symptom status",
+    y = "Participants (%)",
+    fill = "Adherence status"
+  ) +
+theme(
+  legend.position = "bottom",
+  plot.title = element_text(hjust = 0.5, lineheight = 1.5),
+  plot.title.position = "plot"
+)
+
+# creating forest plot of unadjusted odds ratio
+unadjusted_model |>
+  tidy(conf.int = TRUE, exponentiate = TRUE) |>
+  filter(term == "depressiveb") |>
+  mutate(term = "Moderate-to-Severe Depressive Symptom Status") |>
+  ggplot(aes(x = estimate, y = term)) +
+  geom_vline(xintercept = 1, linetype = "dashed", colour = "grey40") +
+  geom_errorbar(
+    aes(xmin = conf.low, xmax = conf.high),
+    width = 0.15,
+    orientation = "y",
+    colour = vir_cols[1],
+    linewidth = 0.8
+  ) +
+  geom_point(size = 3, colour = vir_cols[1], fill = vir_cols[2], shape = 21, stroke = 1.2) +
+scale_x_log10(expand = expansion(mult = c(0.15, 0.25))) +
+  labs(
+    title = "Association Between Depressive Symptom Status and PrEP Adherence",
+    x = "Odds Ratio (log scale)",
+    y = NULL
+  ) +
+  theme_minimal() +
+  theme(legend.position = "bottom",
+  plot.title = element_text(hjust = 1, lineheight = 1.15),
+  plot.title.position = "plot"
+)
+```
+
+#### 4.2 Summarizing the Visualizations
+
+Of the `r prep_analysis_df |> nrow()` participants included in the analysis, 8 were classified in the moderate-to-severe symptom group and 49 were not. The descriptive table shows that 22 of the 49 participants without moderate-to-severe symptoms were adherent (44.9%), compared with 2 of the 8 participants with moderate-to-severe symptoms (25.0%).
+
+The stacked bar plot illustrates this difference in PreP adherence distributions, with non-adherence more common among participants with moderate-to-severe depressive symptoms (75.0% vs. 55.1%).
+
+The forest plot presents the corresponding unadjusted logistic regression estimate. Participants with moderate-to-severe depressive symptoms had lower estimated odds of PrEP adherence (OR = 0.41, 95% CI: 0.06–1.98). However, this association was not statistically significant (p = 0.302).
+
+Overall, the findings show no meaningful association between moderate-to-severe depressive symptoms and PrEP adherence; substantial uncertainty remains due to the small number of participants with depressive symptoms.
+
+
+### 5. Adjusted Statistical Analysis
+
+#### 5.1 Examining Potential Confounding Variables
+
+```{r examining_potential_confounders, message = F}
+# selecting potential confounding variables
+candidate_confounders_df =
+  prep_analysis_df |>
+  select(
+    under21,
+    educatb,
+    marital,
+    salaried,
+    student,
+    parityf,
+    risk,
+    mult_partners,
+    ptner_age,
+    partner_positivef,
+    condomlessf,
+    pepf,
+    stif,
+    ipvf,
+    trans_sexf
+  )
+
+# examining distributions and missingness
+candidate_confounders_df |>
+  mutate(
+    across(everything(), as.character)
+  ) |>
+  pivot_longer(
+    cols = everything(),
+    names_to = "variable",
+    values_to = "category"
+  ) |>
+  mutate(
+    category = replace_na(category, "Missing")
+  ) |>
+  count(variable, category) |>
+  group_by(variable) |>
+  mutate(
+    percentage = n / sum(n) * 100
+  ) |>
+  ungroup()
+```
+
+#### 5.2 Summarizing Potential Confounding Variables
+
+The distributions of potential confounding variables were examined among the 57 participants in the analytic sample. Several variables had reasonably represented categories, including age (`under21`), educational attainment (`educatb`), marital status (`marital`), employment status (`salaried`) and partner age (`ptner_age`). Other variables had relatively sparse categories, particularly previous PrEP use (`prepf`), transactional sex (`trans_sexf`) and partner HIV-positive status (`partner_positivef`). For example, one participant reported previous PrEP use, while five reported having an HIV-positive partner.
+
+These findings highlight differences in the distribution and representation of potential confounding variables within the analytic sample. Variables with sparse categories may be unsuitable for inclusion in conventional multivariable logistic regression because of the risk of unstable estimates. Consequently, further consideration of the variables' theoretical relevance, distributions and potential relationships with depressive symptom status and PrEP adherence is necessary before selecting an appropriate adjustment set.
+
+#### 5.3 Examining Potential Confounders by Depression Status
+
+```{r examining_confounders_by_depression, message = F}
+# examining candidate confounders by depression status
+prep_analysis_df |>
+  select(
+    depressiveb,
+    under21,
+    educatb,
+    marital,
+    salaried,
+    student,
+    parityf,
+    risk,
+    mult_partners,
+    ptner_age,
+    partner_positivef,
+    condomlessf,
+    pepf,
+    stif,
+    ipvf,
+    trans_sexf
+  ) |>
+  mutate(
+    across(
+      -depressiveb,
+      as.character
+    )
+  ) |>
+  pivot_longer(
+    cols = -depressiveb,
+    names_to = "variable",
+    values_to = "category"
+  ) |>
+  count(variable, category, depressiveb) |>
+  group_by(variable, depressiveb) |>
+  mutate(
+    percentage = n / sum(n) * 100
+  ) |>
+  ungroup()
+```
+
+#### 5.4 Summarizing Potential Confounders by Depressive Symptom Status
+
+The distribution of potential confounding variables differed across depressive symptom severity groups. Notably, participants with moderate-to-severe depressive symptoms were more likely to report having a partner aged under 25 years (87.5% vs. 46.9%) and medium perceived HIV risk (62.5% vs. 20.4%) compared with participants without moderate-to-severe depressive symptoms. All participants with moderate-to-severe depressive symptoms were single, compared with 69.4% of those without moderate-to-severe symptoms. Post-primary education was common in both groups (87.5% vs. 75.5%), while employment status and reported intimate partner violence (IPV; `ipvf`) showed relatively similar distributions.
+
+Several variables also contained sparse categories, particularly marital status (`marital`) and partner age (`ptner_age`), which may create estimation difficulties if included in multivariable logistic regression. These descriptive findings identify potential differences in participant characteristics across depressive symptom groups but do not establish confounding. Further examination of their distributions by PrEP adherence status, alongside consideration of their theoretical and causal relevance, is necessary before selecting variables for adjustment.
+
+#### 5.5 Examining Potential Confounders by PrEP Adherence Status
+
+```{r examining_confounders_by_adherence, message = F}
+# examining candidate confounders by adherence status
+prep_analysis_df |>
+  select(
+    adherence,
+    under21,
+    educatb,
+    marital,
+    salaried,
+    student,
+    parityf,
+    risk,
+    mult_partners,
+    ptner_age,
+    partner_positivef,
+    condomlessf,
+    pepf,
+    stif,
+    ipvf,
+    trans_sexf
+  ) |>
+  mutate(
+    across(
+      -adherence,
+      as.character
+    )
+  ) |>
+  pivot_longer(
+    cols = -adherence,
+    names_to = "variable",
+    values_to = "category"
+  ) |>
+  count(variable, category, adherence) |>
+  group_by(variable, adherence) |>
+  mutate(
+    percentage = n / sum(n) * 100
+  ) |>
+  ungroup()
+```
+
+#### 5.6 Summarizing Potential Confounders by PrEP Adherence Status
+
+The distribution of potential confounding variables was compared between participants classified as PrEP adherent and non-adherent. Post-primary education was similarly prevalent among adherent and non-adherent participants (79.2% vs. 75.8%), as was salaried employment (37.5% vs. 42.4%). Reported IPV was slightly more common among non-adherent participants (18.2% versus 12.5%), while reported STI history was also more prevalent in this group (24.2% vs. 8.3%). Multiple partnerships were reported by 27.3% of non-adherent participants compared with 16.7% of adherent participants.
+
+Other characteristics, including age (`under21`), marital status, and partner age (`ptner_age`), showed relatively similar distributions across adherence groups. These descriptive differences provide an initial understanding of participant characteristics potentially related to PrEP adherence. However, they do not establish independent associations or identify confounders. Variable selection for the adjusted model should also consider theoretical relevance, temporal ordering, and the limited sample size.
+
+#### 5.7 Selecting Variables for Adjustment
+
+```{r selecting_adjustment_variables, message = F}
+# identifying variables selected for initial adjustment
+adjustment_variables =
+  prep_analysis_df |>
+  select(
+    depressiveb,
+    adherence,
+    under21,
+    educatb
+  )
+
+# examining the selected variables
+glimpse(adjustment_variables)
+
+# examining completeness
+adjustment_variables |>
+  summarize(
+    across(
+      everything(),
+      ~ sum(is.na(.x))
+    )
+  )
+```
+
+#### 5.8 Summarizing Variable Selection for Adjustment
+
+Age and educational attainment (`educatb`) were selected as initial candidate adjustment variables based on their relevance to depressive symptom status and PrEP adherence. The resulting dataset contained 57 participants with complete information on depressive symptom status, PrEP adherence and both candidate adjustment variables. No additional observations were excluded due to missing data.
+
+Given the limited analytic sample and the small number of participants in the moderate-to-severe depressive symptom subgroup, a parsimonious adjustment strategy was prioritized. These variables were therefore retained for further assessment in the adjusted logistic regression model, subject to evaluation of model stability and the appropriateness of the proposed adjustment set.
+
+#### 5.9 Fitting the Adjusted Logistic Regression
+
+```{r fitting_log_reg_adj, message = F}
+# fitting the adjusted logistic regression model
+adjusted_model =
+  glm(
+    adherence ~ depressiveb + under21 + educatb,
+    data = adjustment_variables,
+    family = binomial(link = "logit")
+  )
+
+# examining adjusted model results
+summary(adjusted_model)
+```
+
+#### 5.10 Summarizing the Adjusted Logistic Regression
+
+An adjusted logistic regression model was fitted to examine the association between moderate-to-severe depressive symptoms and PrEP adherence while accounting for age and educational attainment. The coefficient for depressive symptom status was negative (-1.036), suggesting lower log odds of PrEP adherence among participants with moderate-to-severe depressive symptoms after adjustment. However, this association was not statistically significant (p = 0.244).
+
+Neither age (p = 0.427) nor educational attainment (p = 0.636) was statistically significantly associated with PrEP adherence in the adjusted model. These findings should be interpreted cautiously given the small analytical sample and limited number of participants with moderate-to-severe depressive symptoms. Adjusted odds ratios and their corresponding 95% confidence intervals are examined in the subsequent analysis to quantify the magnitude and precision of these associations.
+
+#### 5.11 Estimating Adjusted Odds Ratios and 95% Confidence Intervals
+
+```{r estimating_adjusted_odds_ratio, message = F}
+# calculating adjusted odds ratios and 95% confidence intervals
+adjusted_model |>
+  tidy(
+    conf.int = TRUE,
+    exponentiate = TRUE
+  )
+```
+
+#### 5.12 Summarizing the Adjusted Odds Ratios and 95% Confidence Intervals
+
+After adjustment for age and educational attainment, participants with moderate-to-severe depressive symptoms had lower estimated odds of PrEP adherence compared with participants without moderate-to-severe depressive symptoms (adjusted OR = 0.35, 95% CI: 0.05–1.79). However, this association was not statistically significant (p = 0.244).
+
+The adjusted odds ratio was slightly lower than the unadjusted estimate (OR = 0.41, 95% CI: 0.06–1.98), suggesting that adjustment modestly strengthened the estimated inverse association. Nevertheless, both confidence intervals included the null value of 1, indicating considerable uncertainty in the estimates.
+
+Age (adjusted OR = 0.64, 95% CI: 0.21–1.91, p = 0.427) and primary education (adjusted OR = 0.73, 95% CI: 0.19–2.63, p = 0.636) were also not statistically significantly associated with PrEP adherence. Overall, adjustment did not materially change the interpretation of the primary association, which remained negative but statistically inconclusive.
+
+#### 5.13 Comparing Unadjusted and Adjusted Associations
+
+```{r comparing_unadjusted_adjusted, message = F}
+# extracting unadjusted odds ratios
+unadjusted_results =
+  unadjusted_model |>
+  tidy(
+    conf.int = TRUE,
+    exponentiate = TRUE
+  ) |>
+  filter(term == "depressiveb") |>
+  mutate(model = "Unadjusted")
+
+# extracting adjusted odds ratios
+adjusted_results =
+  adjusted_model |>
+  tidy(
+    conf.int = TRUE,
+    exponentiate = TRUE
+  ) |>
+  filter(term == "depressiveb") |>
+  mutate(model = "Adjusted")
+
+# combining regression results
+combined_results =
+  bind_rows(
+    unadjusted_results,
+    adjusted_results
+  ) |>
+  select(
+    model,
+    estimate,
+    conf.low,
+    conf.high,
+    p.value
+  )
+
+# displaying comparison table
+combined_results |>
+  knitr::kable(
+    col.names = c(
+      "Model",
+      "Odds Ratio",
+      "Lower 95% CI",
+      "Upper 95% CI",
+      "P-value"
+    ),
+    digits = 3,
+    caption = "Comparison of unadjusted and adjusted associations"
+  )
+```
+
+#### 5.14 Summarizing the Comparison of Unadjusted and Adjusted Associations
+
+Comparison of the unadjusted and adjusted logistic regression models demonstrated a modest change in the estimated association between depressive symptom status and PrEP adherence following adjustment for age and educational attainment. The unadjusted odds ratio was 0.41 (95% CI: 0.06–1.98, p = 0.302), compared with an adjusted odds ratio of 0.35 (95% CI: 0.05–1.79, p = 0.244).
+
+Both models suggested lower odds of PrEP adherence among participants with moderate-to-severe depressive symptoms. Adjustment resulted in a slightly lower odds ratio and narrower confidence interval, although substantial uncertainty remained. Neither estimate was statistically significant, and both confidence intervals included the null value.
+
+Overall, adjustment for age and educational attainment did not substantially alter the direction or interpretation of the observed association. However, the limited analytic sample and small number of participants with moderate-to-severe depressive symptoms restrict the precision and reliability of these estimates.
+
+#### 5.15 Visualizing the Unadjusted and Adjusted Associations
+
+```{r visualizing_unadjusted_adjusted, message = F}
+# preparing results for the combined forest plot
+combined_plot_df <- combined_results
+combined_plot_df$model <- factor(
+  combined_plot_df$model,
+  levels = c("Unadjusted", "Adjusted")
+)
+combined_plot_df$model_label <- ifelse(
+  combined_plot_df$model == "Unadjusted",
+  "Unadjusted model",
+  ifelse(combined_plot_df$model == "Adjusted", "Adjusted Model", NA)
+)
+
+title_combined <- paste(
+  strwrap(
+    "Unadjusted and Adjusted Associations Between Depressive Symptoms and PrEP Adherence",
+    width = 45
+  ),
+  collapse = "\n"
+)
+
+combined_plot_df |>
+  ggplot(
+    aes(
+      x = estimate,
+      y = model_label
+    )
+  ) +
+  geom_vline(
+    xintercept = 1,
+    linetype = "dashed",
+    colour = "grey40"
+  ) +
+  geom_errorbar(
+    aes(
+      xmin = conf.low,
+      xmax = conf.high
+    ),
+    width = 0.15,
+    orientation = "y",
+    colour = vir_cols[1],
+    linewidth = 0.8
+  ) +
+  geom_point(
+    size = 3,
+    colour = vir_cols[1],
+    fill = vir_cols[2],
+    shape = 21,
+    stroke = 1.2
+  ) +
+  scale_x_log10(expand = expansion(mult = c(0.15, 0.25))) +
+  labs(
+    title = title_combined,
+    x = "Odds Ratio (Log Scale)",
+    y = NULL
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position = "bottom",
+    plot.title = element_text(hjust = 0.5, lineheight = 1.15),
+    plot.title.position = "plot"
+  )
+```
+
+#### 5.16 Summarizing the Visualizations
+
+The combined forest plot illustrates the estimated associations between moderate-to-severe depressive symptom status and PrEP adherence from the unadjusted and adjusted logistic regression models. Both point estimates were below the null value of 1, indicating lower estimated odds of PrEP adherence among participants with moderate-to-severe depressive symptoms.
+
+The unadjusted model produced an odds ratio of 0.41 (95% CI: 0.06–1.98), while the adjusted model produced an odds ratio of 0.35 (95% CI: 0.05–1.79). Adjustment for age and educational attainment resulted in a modest shift in the estimated association towards a stronger inverse relationship.
+
+However, both confidence intervals crossed the reference line at an odds ratio of 1, consistent with the absence of statistically significant evidence of an association in either model. The wide confidence intervals also demonstrate considerable uncertainty surrounding both estimates.
+
+Overall, the visualization reinforces the findings from the regression analyses: moderate-to-severe depressive symptoms were associated with lower estimated odds of PrEP adherence, but the available data provide insufficient evidence to establish a statistically significant association.
+
+
+## PHQ-9 Item Scores and PrEP Adherence
+
+```{r setup, include = F}
+library(tidyverse)
+library(broom)
+
+source("./source/load_kenya_df.R")
+source("./source/clean_data.R")
+
+knitr::opts_chunk$set(
+  fig.width = 6,
+  fig.asp = .6,
+  out.width = "90%"
+)
+
+theme_set(theme_minimal() + theme(legend.position = "bottom"))
+
+options(
+  ggplot2.continuous.colour = "viridis",
+  ggplot2.continuous.fill = "viridis"
+)
+
+scale_colour_discrete = scale_colour_viridis_d
+scale_fill_discrete = scale_fill_viridis_d
+```
+
+### 1. Analytic Sample
+
+```{r analytical_sample, message = F}
+# loading and cleaning the data (renames columns; yes/no variables recoded to 1/0)
+kenya_df =
+  load_kenya_df() |>
+  clean_data(rename_cols = TRUE)
+
+# PHQ-9 items (phq_1 to phq_9, each scored 0-3) used for the total score
+phq_items = paste0("phq_", 1:9)
+
+# individual questions modelled in Section 3: nine symptoms + past-year depression
+all_items = paste0("phq_", 1:10)
+
+# readable labels for PHQ questions (from the study codebook)
+phq_labels = c(
+  phq_1 = "1. Down, depressed, irritable, hopeless",
+  phq_2 = "2. Little interest or pleasure",
+  phq_3 = "3. Sleep problems",
+  phq_4 = "4. Appetite/weight changes",
+  phq_5 = "5. Tired/little energy",
+  phq_6 = "6. Feeling bad about self",
+  phq_7 = "7. Trouble concentrating",
+  phq_8 = "8. Slowed down or restless",
+  phq_9 = "9. Thoughts of death/self-harm",
+  phq_10 = "10. Depressed most days, past year (yes/no)",
+  phq_11 = "11. Functional difficulty (0-4)"
+)
+
+# defining the analytical sample: PrEP users with 7-day adherence data
+phq_df =
+  kenya_df |>
+  filter(
+    prep_use == 1,
+    !is.na(adherence_7d)
+  ) |>
+  mutate(
+    adherence = adherence_7d,
+    phq_total = rowSums(across(all_of(phq_items))),
+    phq_total_5 = phq_total / 5
+  )
+
+# examining analytical sample dimensions
+dim(phq_df)
+
+# checking that total score >= 10 matches `depressiveb`
+phq_df |>
+  count(phq_total >= 10, depressiveb)
+```
+
+#### 1.1 Summarizing the Analytic Sample
+
+The analytic sample comprised of 57 PrEP users with available 7-day adherence information, of whom 24 (42.1%) were adherent and 33 (57.9%) were not adherent. Two participants from the full dataset were not included: one (50-008) reported no PrEP use but was classified as adherent, and one (50-067) reported PrEP use but had missing adherence information. The published study appears to have counted 50-008 as adherent, which explains why it reports 25 adherent participants rather than 24.
+
+The PHQ-9 total score, calculated as the sum of items 1-9, reproduced the dataset's moderate-to-severe indicator: all 8 participants scoring 10 or above had `depressiveb = 1`, and the remaining 49 did not. This confirms that the total score and the binary depressive symptom status used in Section 1 come from the same measure, so the continuous score can be used to examine the same question with more information.
+
+
+### 2. Descriptive Analysis
+
+#### 2.1 PHQ-9 Total Score by Adherence Status
+
+```{r total_score_by_adherence, message = F}
+# summarizing PHQ-9 total score by adherence status
+phq_df |>
+  mutate(adherence_status = if_else(adherence == 1, "Adherent", "Non-adherent")) |>
+  group_by(adherence_status) |>
+  summarize(
+    n = n(),
+    mean_phq = mean(phq_total),
+    sd_phq = sd(phq_total),
+    median_phq = median(phq_total),
+    q1 = quantile(phq_total, 0.25),
+    q3 = quantile(phq_total, 0.75)
+  ) |>
+  knitr::kable(digits = 2, caption = "PHQ-9 total score by 7-day PrEP adherence")
+
+# Wilcoxon rank-sum test comparing total score distributions
+wilcox.test(phq_total ~ adherence, data = phq_df, exact = FALSE) |>
+  tidy()
+
+# boxplot of PHQ-9 total score by adherence
+phq_df |>
+  mutate(adherence_status = if_else(adherence == 1, "Adherent", "Non-adherent")) |>
+  ggplot(aes(x = adherence_status, y = phq_total, fill = adherence_status)) +
+  geom_boxplot(width = 0.5, alpha = 0.6, outlier.shape = NA) +
+  geom_jitter(width = 0.1, height = 0.15, alpha = 0.6) +
+  geom_hline(yintercept = 10, linetype = "dashed", colour = "grey50") +
+  labs(
+    title = "PHQ-9 Total Score by 7-Day PrEP Adherence",
+    subtitle = "Dashed line = moderate-to-severe cut-off (10)",
+    x = NULL,
+    y = "PHQ-9 total score (0-27)"
+  ) +
+  theme(legend.position = "none")
+```
+
+
+#### 2.2 Summarizing the Total Score Distributions
+
+Non-adherent participants had higher PHQ-9 total scores than adherent participants (mean = 5.85, SD = 4.56 vs. mean 4.38, SD = 3.44; median 6 vs. 4). However, the distributions overlapped, and the difference was not statistically significant (Wilcoxon rank-sum p = 0.22). Scores in the sample ranged from 0 to 16, and most participants in both groups scored below the moderate-to-severe cut-off of 10.
+
+PrEP adherence declined steadily across PHQ-9 severity bands: 48.1% (13 of 27) among participants with minimal symptoms, 40.9% (9 of 22) with mild symptoms, 33.3% (2 of 6) with moderate symptoms, and 0% (0 of 2) with moderately severe symptoms. This gradient is consistent with an inverse dose-response relationship between depressive symptoms and adherence, although the higher severity bands contain very few participants.
+
+
+#### 2.3 Item-Level Scores by Adherence Status
+
+```{r item_scores_by_adherence, message = F}
+# long format: one row per participant per item
+phq_long =
+  phq_df |>
+  select(pt_id, adherence, all_of(phq_items)) |>
+  pivot_longer(
+    cols = all_of(phq_items),
+    names_to = "item",
+    values_to = "score"
+  ) |>
+  mutate(
+    item_label = factor(phq_labels[item], levels = rev(phq_labels)),
+    adherence_status = if_else(adherence == 1, "Adherent", "Non-adherent")
+  )
+
+# mean score and % endorsing (score >= 1) by item and adherence
+item_summary =
+  phq_long |>
+  group_by(item_label, adherence_status) |>
+  summarize(
+    mean_score = mean(score),
+    pct_endorsed = mean(score >= 1) * 100,
+    .groups = "drop"
+  )
+
+item_summary |>
+  pivot_wider(
+    names_from = adherence_status,
+    values_from = c(mean_score, pct_endorsed)
+  ) |>
+  arrange(desc(item_label)) |>
+  knitr::kable(
+    digits = 2,
+    col.names = c("PHQ-9 item", "Mean (adherent)", "Mean (non-adherent)",
+                  "% endorsed (adherent)", "% endorsed (non-adherent)"),
+    caption = "PHQ-9 item scores by 7-day PrEP adherence"
+  )
+
+# dot plot of mean item scores
+item_summary |>
+  ggplot(aes(x = mean_score, y = item_label, colour = adherence_status)) +
+  geom_line(aes(group = item_label), colour = "grey70") +
+  geom_point(size = 3) +
+  labs(
+    title = "Mean PHQ-9 Item Score by PrEP Adherence",
+    x = "Mean item score (0-3)",
+    y = NULL,
+    colour = NULL
+  ) +
+  theme(plot.title.position = "plot")
+```
+
+
+#### 2.4 Summarizing Item-Level Scores
+
+For seven of the nine PHQ-9 symptoms (items 1-7), non-adherent participants had higher mean scores than adherent participants, and for six of these they also endorsed the symptom (score of 1 or more) more often. The largest differences were in somatic symptoms: tiredness or little energy (item 5) was endorsed by 60.6% of non-adherent versus 37.5% of adherent participants, appetite or weight changes (item 4) by 54.5% versus 33.3%, and sleep problems (item 3) by 51.5% versus 33.3%. Differences in the core mood items were smaller: feeling down, depressed, irritable or hopeless (item 1) was endorsed by 60.6% versus 54.2%, and little interest or pleasure (item 2) by 54.5% versus 50.0%.
+
+Two items showed the opposite pattern. Psychomotor changes (item 8) were endorsed more often by adherent participants (25.0% vs. 15.2%), and thoughts of death or self-harm (item 9) had a slightly higher mean score among adherent participants (0.33 vs. 0.21), although endorsement was similar (16.7% vs. 18.2%). Both items had low endorsement overall, so these differences rest on a small number of participants.
+
+These descriptive patterns suggest that any association between depressive symptoms and adherence may be driven more by somatic symptoms (energy, appetite, and sleep) than by mood symptoms.
+
+### 3. Individual PHQ Items vs. PrEP Adherence (`phq_1` to `phq_10`)
+
+Each PHQ-9 item was entered in its own unadjusted model. Items 1-9 are scored 0-3, so estimates are per one-point increase. Item 10 (depressed most days in the past year) is yes/no, so its estimate compares "yes" with "no". Two approaches were used:
+
+- **Logistic regression** gives the odds ratio (OR) of adherence.
+- **Modified Poisson regression** (Poisson GLM with robust sandwich standard errors; Zou, 2004) gives the RR. Adherence is common here (24 of 57, 42%), so the OR overstates the RR, and the RR is easier to interpret.
+
+Holm adjustment accounts for the 10 tests in each approach. The functional difficulty question (phq_11) is not a symptom and is analysed separately in Section 4.
+
+```{r item_distributions, message=FALSE}
+# response distribution of every question in the analytical sample
+phq_df |>
+  select(all_of(c(all_items, "phq_11"))) |>
+  pivot_longer(everything(), names_to = "item", values_to = "score") |>
+  count(item, score) |>
+  pivot_wider(names_from = score, values_from = n, values_fill = 0, names_prefix = "score_") |>
+  arrange(as.numeric(str_remove(item, "phq_"))) |>
+  knitr::kable(caption = "Response distribution of each PHQ question (PrEP users)")
+```
+
+```{r robust_poisson_helper, message = F}
+# robust (HC0 sandwich) standard errors for a Poisson GLM, written out so that
+# no extra packages are needed (gives the same result as sandwich::vcovHC(type = "HC0"))
+tidy_modified_poisson = function(model) {
+  X = model.matrix(model)
+  mu = fitted(model)
+  y = model$y
+  bread = solve(crossprod(X, X * mu))
+  meat = crossprod(X * (y - mu))
+  robust_se = sqrt(diag(bread %*% meat %*% bread))
+
+  tibble(
+    term = names(coef(model)),
+    log_rr = coef(model),
+    std.error = robust_se
+  ) |>
+    mutate(
+      estimate = exp(log_rr),
+      conf.low = exp(log_rr - qnorm(0.975) * std.error),
+      conf.high = exp(log_rr + qnorm(0.975) * std.error),
+      p.value = 2 * pnorm(-abs(log_rr / std.error))
+    ) |>
+    select(term, estimate, std.error, conf.low, conf.high, p.value)
+}
+```
+
+```{r item_models, message = F}
+# logistic regression: one model per question
+item_logistic =
+  map_dfr(all_items, \(item) {
+    glm(
+      reformulate(item, response = "adherence"),
+      data = phq_df,
+      family = binomial(link = "logit")
+    ) |>
+      tidy(conf.int = TRUE, exponentiate = TRUE) |>
+      filter(term == item)
+  }) |>
+  mutate(
+    model = "Logistic (OR)",
+    p_holm = p.adjust(p.value, method = "holm")
+  )
+
+# modified Poisson regression: one model per question
+item_poisson =
+  map_dfr(all_items, \(item) {
+    glm(
+      reformulate(item, response = "adherence"),
+      data = phq_df,
+      family = poisson(link = "log")
+    ) |>
+      tidy_modified_poisson() |>
+      filter(term == item)
+  }) |>
+  mutate(
+    model = "Modified Poisson (RR)",
+    p_holm = p.adjust(p.value, method = "holm")
+  )
+
+item_results =
+  bind_rows(item_logistic, item_poisson) |>
+  mutate(item_label = factor(phq_labels[term], levels = rev(phq_labels)))
+
+# side-by-side table
+item_results |>
+  mutate(est_ci = sprintf("%.2f (%.2f-%.2f)", estimate, conf.low, conf.high)) |>
+  select(item_label, model, est_ci, p.value, p_holm) |>
+  pivot_wider(
+    names_from = model,
+    values_from = c(est_ci, p.value, p_holm),
+    names_glue = "{model}: {.value}"
+  ) |>
+  arrange(desc(item_label)) |>
+  select(
+    item_label,
+    starts_with("Logistic"),
+    starts_with("Modified")
+  ) |>
+  knitr::kable(
+    digits = 3,
+    col.names = c("Question", "OR (95% CI)", "P-value", "Holm p",
+                  "RR (95% CI)", "P-value", "Holm p"),
+    caption = "PrEP adherence by PHQ question (unadjusted; per 1-point increase for items 1-9, yes vs no for item 10)"
+  )
+
+# forest plot comparing OR and RR for each question
+item_results |>
+  ggplot(aes(x = estimate, y = item_label, colour = model)) +
+  geom_vline(xintercept = 1, linetype = "dashed", colour = "grey50") +
+  geom_errorbar(
+    aes(xmin = conf.low, xmax = conf.high),
+    width = 0.3,
+    orientation = "y",
+    position = position_dodge(width = 0.6)
+  ) +
+  geom_point(size = 2.5, position = position_dodge(width = 0.6)) +
+  scale_x_log10() +
+  labs(
+    title = "PHQ Questions and 7-Day PrEP Adherence",
+    x = "Estimate (log scale)",
+    y = NULL,
+    colour = NULL
+  ) +
+  theme(plot.title.position = "plot")
+```
+
+
+#### 3.1 Summarizing the Unadjusted Item-Level Models
+
+No individual PHQ question was statistically significantly associated with 7-day oral PrEP adherence in unadjusted logistic or modified Poisson regression, before or after Holm correction. Consistent with the descriptive results, the strongest associations were inverse and involved somatic symptoms. Each one-point increase in tiredness or little energy (item 5) was associated with lower odds of adherence (OR = 0.56, 95% CI: 0.27-1.04, p = 0.087) and an estimated 31% lower probability of adherence (RR = 0.69, 95% CI: 0.44-1.09). Appetite or weight changes (item 4; OR = 0.61, 95% CI: 0.31-1.12, p = 0.130) and sleep problems (item 3; OR = 0.67, 95% CI: 0.35-1.18, p = 0.191) showed similar inverse associations. Participants who reported feeling depressed most days in the past year (item 10) had lower odds of adherence than those who did not (OR = 0.44, 95% CI: 0.14-1.33, p = 0.151; RR = 0.64, 95% CI: 0.35-1.15).
+
+Eight of the ten PHQ-9 items had estimates below 1. Psychomotor changes (item 8) and thoughts of death or self-harm (item 9) had estimates above 1 (OR = 1.31 for each), but with wide confidence intervals. All Holm-adjusted p-values were 0.87 or higher.
+
+RRs were consistently closer to the null than ORs. This is expected because adherence was common (42%), so ORs exaggerate the relative difference in probability. Both methods agreed on the direction of every estimate.
+
+#### 3.2 Adjusted Item-Level Models
+
+Each question was refitted with age (`under21`) and educational attainment (`educatb`), the same adjustment set as Section 1.
+
+```{r item_models_adjusted, message = F}
+# adjusted logistic regression: one model per question
+item_logistic_adj =
+  map_dfr(all_items, \(item) {
+    glm(
+      reformulate(c(item, "under21", "educatb"), response = "adherence"),
+      data = phq_df,
+      family = binomial(link = "logit")
+    ) |>
+      tidy(conf.int = TRUE, exponentiate = TRUE) |>
+      filter(term == item)
+  }) |>
+  mutate(
+    model = "Logistic (OR)",
+    p_holm = p.adjust(p.value, method = "holm")
+  )
+
+# adjusted modified Poisson regression: one model per question
+item_poisson_adj =
+  map_dfr(all_items, \(item) {
+    glm(
+      reformulate(c(item, "under21", "educatb"), response = "adherence"),
+      data = phq_df,
+      family = poisson(link = "log")
+    ) |>
+      tidy_modified_poisson() |>
+      filter(term == item)
+  }) |>
+  mutate(
+    model = "Modified Poisson (RR)",
+    p_holm = p.adjust(p.value, method = "holm")
+  )
+
+item_results_adj =
+  bind_rows(item_logistic_adj, item_poisson_adj) |>
+  mutate(item_label = factor(phq_labels[term], levels = rev(phq_labels)))
+
+# adjusted table
+item_results_adj |>
+  mutate(est_ci = sprintf("%.2f (%.2f-%.2f)", estimate, conf.low, conf.high)) |>
+  select(item_label, model, est_ci, p.value, p_holm) |>
+  pivot_wider(
+    names_from = model,
+    values_from = c(est_ci, p.value, p_holm),
+    names_glue = "{model}: {.value}"
+  ) |>
+  arrange(desc(item_label)) |>
+  select(
+    item_label,
+    starts_with("Logistic"),
+    starts_with("Modified")
+  ) |>
+  knitr::kable(
+    digits = 3,
+    col.names = c("Question", "aOR (95% CI)", "P-value", "Holm p",
+                  "aRR (95% CI)", "P-value", "Holm p"),
+    caption = "PrEP adherence by PHQ question, adjusted for age and education"
+  )
+
+# comparing unadjusted and adjusted risk ratios
+bind_rows(
+  item_poisson |> mutate(adjustment = "Unadjusted"),
+  item_poisson_adj |> mutate(adjustment = "Adjusted (age, education)")
+) |>
+  mutate(
+    item_label = factor(phq_labels[term], levels = rev(phq_labels)),
+    adjustment = fct_inorder(adjustment)
+  ) |>
+  ggplot(aes(x = estimate, y = item_label, colour = adjustment)) +
+  geom_vline(xintercept = 1, linetype = "dashed", colour = "grey50") +
+  geom_errorbar(
+    aes(xmin = conf.low, xmax = conf.high),
+    width = 0.3,
+    orientation = "y",
+    position = position_dodge(width = 0.6)
+  ) +
+  geom_point(size = 2.5, position = position_dodge(width = 0.6)) +
+  scale_x_log10() +
+  labs(
+    title = "Unadjusted and Adjusted Risk Ratios by PHQ Question",
+    x = "Risk Ratio (log scale)",
+    y = NULL,
+    colour = NULL
+  ) +
+  theme(plot.title.position = "plot")
+```
+
+#### 3.3 Summarizing the Adjusted Item-Level Models
+
+Adjustment for age and education changed the item-level estimates slightly, indicating little confounding by these variables. Tiredness or little energy (item 5) remained the strongest association (adjusted OR = 0.50, 95% CI: 0.22-0.97, p = 0.063; adjusted RR = 0.66, 95% CI: 0.41-1.05, p = 0.080). The profile-likelihood confidence interval for the adjusted OR excluded 1, while the Wald p-value narrowly exceeded 0.05; this borderline result should be interpreted as weak evidence rather than a clear association. The association for feeling down, depressed, irritable or hopeless (item 1) strengthened after adjustment (OR = 0.73 unadjusted versus 0.60 adjusted, p = 0.159), as did appetite or weight changes (item 4; adjusted OR = 0.56, 95% CI: 0.27-1.05, p = 0.091).
+
+No adjusted estimate remained close to significance after Holm correction (smallest Holm p = 0.63). The forest plot shows that unadjusted and adjusted risk ratios overlapped almost completely for every question. Overall, adjustment did not change the interpretation: somatic symptoms showed the most consistent inverse association with adherence, but the evidence was not statistically conclusive.
+
+
+### 4. Functional Difficulty (`phq_11`) and PrEP Adherence
+
+`phq_11` asks how difficult the problems on the form have made it to work, take care of things at home or get along with other people (0-4). It is not part of the PHQ-9 total. It was analysed as a score (per level), as two yes/no cut-offs, and adjusted for the PHQ-9 total score to ask whether difficulty is related to adherence beyond symptom severity.
+
+```{r functional_difficulty, message = F}
+phq_df =
+  phq_df |>
+  mutate(
+    difficulty_any = as.integer(phq_11 >= 1),
+    difficulty_high = as.integer(phq_11 >= 2)
+  )
+
+# adherence by difficulty level
+phq_df |>
+  count(phq_11, adherence) |>
+  pivot_wider(
+    names_from = adherence,
+    values_from = n,
+    values_fill = 0,
+    names_prefix = "adherent_"
+  ) |>
+  knitr::kable(caption = "PrEP adherence by functional difficulty level")
+
+# model formulas
+difficulty_models = list(
+  "Per level (0-4)" = adherence ~ phq_11,
+  "Any difficulty (>= 1)" = adherence ~ difficulty_any,
+  "Higher difficulty (>= 2)" = adherence ~ difficulty_high,
+  "Per level, adjusted for PHQ-9 total" = adherence ~ phq_11 + phq_total_5
+)
+
+difficulty_terms = c("phq_11", "difficulty_any", "difficulty_high")
+
+# logistic regression (OR)
+difficulty_logistic =
+  imap_dfr(difficulty_models, \(fm, name) {
+    glm(fm, data = phq_df, family = binomial(link = "logit")) |>
+      tidy(conf.int = TRUE, exponentiate = TRUE) |>
+      filter(term %in% difficulty_terms) |>
+      mutate(model = name)
+  })
+
+# modified Poisson regression (RR)
+difficulty_poisson =
+  imap_dfr(difficulty_models, \(fm, name) {
+    glm(fm, data = phq_df, family = poisson(link = "log")) |>
+      tidy_modified_poisson() |>
+      filter(term %in% difficulty_terms) |>
+      mutate(model = name)
+  })
+
+left_join(
+  difficulty_logistic |>
+    mutate(or_ci = sprintf("%.2f (%.2f-%.2f)", estimate, conf.low, conf.high)) |>
+    select(model, or_ci, or_p = p.value),
+  difficulty_poisson |>
+    mutate(rr_ci = sprintf("%.2f (%.2f-%.2f)", estimate, conf.low, conf.high)) |>
+    select(model, rr_ci, rr_p = p.value),
+  by = "model"
+) |>
+  knitr::kable(
+    digits = 3,
+    col.names = c("Model", "OR (95% CI)", "P-value", "RR (95% CI)", "P-value"),
+    caption = "Functional difficulty and 7-day PrEP adherence"
+  )
+```
+
+#### 4.1 Summarizing Functional Difficulty and PrEP Adherence
+
+Functional difficulty was not associated with PrEP adherence. Each one-level increase in difficulty was associated with an OR of 1.22 (95% CI: 0.71-2.13, p = 0.466) and an RR of 1.12 (95% CI: 0.83-1.51). Results were similar when difficulty was dichotomised at any difficulty (OR = 1.42, 95% CI: 0.42-5.30) or at higher difficulty (OR = 1.69, 95% CI: 0.57-5.07), and after adjustment for age and education (OR = 1.18, 95% CI: 0.68-2.08).
+
+Unlike the symptom items, the estimates for functional difficulty were consistently above 1. After accounting for the PHQ-9 total score, the association moved further from the null (RR = 1.31, 95% CI: 0.96-1.77, p = 0.089), and remained similar after additional adjustment for age and education (RR = 1.28, 95% CI: 0.94-1.75, p = 0.110). This suggests that, at a given level of depressive symptoms, participants reporting greater functional impairment were, if anything, more likely to be adherent. One possible explanation is that participants more affected by their symptoms may be more engaged with health services. However, this was not statistically significant, and only one participant reported the highest level of difficulty.
+
+
+
+### 5. PHQ-9 Total Score Models
+
+The total score is scaled per 5 points, which matches the PHQ-9 severity bands (5, 10, 15, 20). For comparison with Section 1, the same models were also fitted for moderate-to-severe depressive symptom status (`depressiveb`, PHQ-9 >= 10). Each exposure was modeled with logistic regression (OR) and modified Poisson regression (RR), unadjusted and adjusted for age and education.
+
+```{r total_score_models, message = F}
+# exposures: continuous total score (per 5 points) and moderate-to-severe status (score >= 10)
+exposure_models = list(
+  "PHQ-9 total (per 5 points)" = c("phq_total_5"),
+  "Moderate-to-severe symptoms (>= 10)" = c("depressiveb")
+)
+
+total_results =
+  imap_dfr(exposure_models, \(exposure, exposure_name) {
+    unadj_formula = reformulate(exposure, response = "adherence")
+    adj_formula = reformulate(c(exposure, "under21", "educatb"), response = "adherence")
+
+    bind_rows(
+      glm(unadj_formula, data = phq_df, family = binomial(link = "logit")) |>
+        tidy(conf.int = TRUE, exponentiate = TRUE) |>
+        mutate(model = "Logistic (OR)", adjustment = "Unadjusted"),
+      glm(adj_formula, data = phq_df, family = binomial(link = "logit")) |>
+        tidy(conf.int = TRUE, exponentiate = TRUE) |>
+        mutate(model = "Logistic (OR)", adjustment = "Adjusted (age, education)"),
+      glm(unadj_formula, data = phq_df, family = poisson(link = "log")) |>
+        tidy_modified_poisson() |>
+        mutate(model = "Modified Poisson (RR)", adjustment = "Unadjusted"),
+      glm(adj_formula, data = phq_df, family = poisson(link = "log")) |>
+        tidy_modified_poisson() |>
+        mutate(model = "Modified Poisson (RR)", adjustment = "Adjusted (age, education)")
+    ) |>
+      filter(term == exposure) |>
+      mutate(exposure = exposure_name)
+  })
+
+total_results |>
+  select(exposure, model, adjustment, estimate, conf.low, conf.high, p.value) |>
+  knitr::kable(
+    digits = 3,
+    col.names = c("Exposure", "Model", "Adjustment", "Estimate",
+                  "Lower 95% CI", "Upper 95% CI", "P-value"),
+    caption = "PHQ-9 total score and moderate-to-severe status: unadjusted and adjusted associations with PrEP adherence"
+  )
+
+# forest plot of total score and status estimates
+total_results |>
+  mutate(
+    label = paste0(exposure, "\n", adjustment),
+    label = fct_rev(fct_inorder(label))
+  ) |>
+  ggplot(aes(x = estimate, y = label, colour = model)) +
+  geom_vline(xintercept = 1, linetype = "dashed", colour = "grey50") +
+  geom_errorbar(
+    aes(xmin = conf.low, xmax = conf.high),
+    width = 0.3,
+    orientation = "y",
+    position = position_dodge(width = 0.6)
+  ) +
+  geom_point(size = 2.5, position = position_dodge(width = 0.6)) +
+  scale_x_log10() +
+  labs(
+    title = "PHQ-9 Total Score, Depressive Symptom Status and PrEP Adherence",
+    x = "Estimate (log scale)",
+    y = NULL,
+    colour = NULL
+  ) +
+  theme(plot.title.position = "plot")
+
+# Fisher's exact test for moderate-to-severe status (replicating Ouma et al., 2025)
+dep_adh_table =
+  phq_df |>
+  with(table(depressiveb, adherence))
+
+dep_adh_table
+
+fisher.test(dep_adh_table) |>
+  tidy()
+```
+
+#### 5.1 Summarizing the Total Score and Depressive Symptom Status Models
+
+Higher PHQ-9 total scores were associated with lower PrEP adherence, although this association was not statistically significant. Each 5-point increase in total score was associated with an OR of 0.64 (95% CI: 0.31-1.22, p = 0.189) unadjusted and 0.57 (95% CI: 0.27-1.13, p = 0.123) after adjustment for age and education. The corresponding risk ratios were 0.77 (95% CI: 0.52-1.12) and 0.72 (95% CI: 0.48-1.09), indicating an estimated 23-28% lower probability of adherence per 5-point increase.
+
+The models for moderate-to-severe depressive symptom status reproduced Section 1 (unadjusted OR = 0.41, 95% CI: 0.06-1.98; adjusted OR = 0.35, 95% CI: 0.05-1.79). The corresponding risk ratios were 0.56 (95% CI: 0.16-1.92) unadjusted and 0.52 (95% CI: 0.14-1.86) adjusted: 25.0% (2 of 8) of participants with moderate-to-severe symptoms were adherent, compared with 44.9% (22 of 49) of those without.
+
+Fisher's exact test gave the same conclusion as the published study (p = 0.446 here versus p = 0.44 in Ouma et al., 2025). Moderate-to-severe symptoms were reported by 18.2% of non-adherent and 8.3% of adherent participants, close to the published 18.5% and 8.0%; the small difference reflects the exclusion of participant 50-008.
+
+The forest plot shows that every estimate fell below 1, but every confidence interval crossed 1. Using the continuous total score produced much narrower confidence intervals than the binary status (RR 95% CI width 0.52-1.12 vs. 0.16-1.92), because it uses information from all 57 participants rather than contrasting only the 8 participants above the cut-off with everyone else. The continuous score therefore provides a more precise, but still inconclusive, estimate of the same inverse association.
+
+### 6. Variation Across Individual-Level Characteristics (Effect Modification)
+
+For each third variable, we fit (1) a model with the PHQ-9 total score and the third variable, and (2) a model that adds their interaction. A likelihood ratio test (LRT) compares the two models. We also report the stratum-specific odds ratio for the PHQ-9 total score in each subgroup.
+
+```{r effect_modification, message = F, warning = F}
+# candidate effect modifiers with reasonable cell sizes
+modifiers = c(
+  under21 = "Age < 21",
+  educatb = "Education",
+  marital = "Marital status",
+  salaried = "Salaried employment",
+  partner_age = "Partner age",
+  multiple_partners = "Multiple partners",
+  ipv_past_month = "Intimate partner violence"
+)
+
+em_results =
+  map_dfr(names(modifiers), \(v) {
+    d =
+      phq_df |>
+      filter(!is.na(.data[[v]])) |>
+      mutate(
+        modifier = as.character(.data[[v]]),
+        modifier = recode(modifier, "0" = "No", "1" = "Yes")
+      )
+
+    main_model = glm(adherence ~ phq_total_5 + modifier, data = d, family = binomial)
+    int_model = glm(adherence ~ phq_total_5 * modifier, data = d, family = binomial)
+    p_int = anova(main_model, int_model, test = "LRT")$`Pr(>Chi)`[2]
+
+    d |>
+      group_by(modifier) |>
+      group_modify(\(s, key) {
+        glm(adherence ~ phq_total_5, data = s, family = binomial) |>
+          tidy(conf.int = TRUE, exponentiate = TRUE) |>
+          filter(term == "phq_total_5") |>
+          mutate(n = nrow(s), n_adherent = sum(s$adherence))
+      }) |>
+      ungroup() |>
+      mutate(variable = modifiers[[v]], p_interaction = p_int)
+  })
+
+# Holm correction across the seven interaction tests
+em_results =
+  em_results |>
+  left_join(
+    em_results |>
+      distinct(variable, p_interaction) |>
+      mutate(p_interaction_holm = p.adjust(p_interaction, method = "holm")),
+    by = c("variable", "p_interaction")
+  )
+
+em_results |>
+  select(variable, modifier, n, n_adherent, estimate, conf.low, conf.high, p_interaction, p_interaction_holm) |>
+  knitr::kable(
+    digits = 3,
+    col.names = c("Characteristic", "Subgroup", "n", "Adherent", "OR (per 5 points)",
+                  "Lower 95% CI", "Upper 95% CI", "Interaction p (LRT)", "Holm p"),
+    caption = "Stratum-specific associations between PHQ-9 total score and PrEP adherence"
+  )
+
+# forest plot of stratum-specific odds ratios
+em_results |>
+  mutate(
+    label = paste0(variable, ": ", modifier, " (n = ", n, ")"),
+    label = fct_rev(fct_inorder(label))
+  ) |>
+  ggplot(aes(x = estimate, y = label, colour = variable)) +
+  geom_vline(xintercept = 1, linetype = "dashed", colour = "grey50") +
+  geom_errorbar(aes(xmin = conf.low, xmax = conf.high), width = 0.2, orientation = "y") +
+  geom_point(size = 3) +
+  scale_x_log10() +
+  labs(
+    title = "PHQ-9 Total Score and PrEP Adherence by Subgroup",
+    x = "Odds Ratio per 5-point Increase (log scale)",
+    y = NULL
+  ) +
+  theme(
+    legend.position = "none",
+    plot.title.position = "plot"
+  )
+```
+
+#### 6.1 Summarizing Effect Modification
+
+Age was the only characteristic for which the association between PHQ-9 total score and adherence differed significantly (interaction LRT p = 0.043). Among participants aged 21 and older (n = 33), each 5-point increase in PHQ-9 total score was associated with substantially lower odds of adherence (OR = 0.30, 95% CI: 0.08-0.79). Among participants under 21 (n = 24), there was no clear association (OR = 1.39, 95% CI: 0.46-4.42). However, after Holm correction for the seven characteristics tested, this interaction was no longer statistically significant (Holm p = 0.304).
+
+There was no evidence that the association differed by education (p = 0.381), marital status (p = 0.743), salaried employment (p = 0.435), partner age (p = 0.727), multiple partners (p = 0.453) or IPV (p = 0.366). In most subgroups, the stratum-specific odds ratio was below 1, consistent with the overall inverse association. The exceptions were participants reporting multiple partners (OR = 1.10, n = 13) and IPV (OR = 1.27, n = 9), both very small subgroups with wide confidence intervals.
+
+#### 6.2 Age as an Effect Modifier
+
+```{r age_interaction, message = F}
+# interaction model for age
+age_int_model =
+  glm(adherence ~ phq_total_5 * under21, data = phq_df, family = binomial(link = "logit"))
+
+age_int_model |>
+  tidy(conf.int = TRUE, exponentiate = TRUE) |>
+  knitr::kable(digits = 3, caption = "PHQ-9 total score x age interaction model")
+
+# interaction model additionally adjusted for education
+glm(adherence ~ phq_total_5 * under21 + educatb, data = phq_df, family = binomial(link = "logit")) |>
+  tidy(conf.int = TRUE, exponentiate = TRUE) |>
+  knitr::kable(digits = 3, caption = "PHQ-9 total score x age interaction model, adjusted for education")
+
+# stratum-specific risk ratios by age group (modified Poisson)
+phq_df |>
+  mutate(age_group = if_else(under21, "Under 21", "21 and older")) |>
+  group_by(age_group) |>
+  group_modify(\(s, key) {
+    glm(adherence ~ phq_total_5, data = s, family = poisson(link = "log")) |>
+      tidy_modified_poisson() |>
+      filter(term == "phq_total_5") |>
+      mutate(n = nrow(s), n_adherent = sum(s$adherence))
+  }) |>
+  ungroup() |>
+  select(age_group, n, n_adherent, estimate, conf.low, conf.high, p.value) |>
+  knitr::kable(
+    digits = 3,
+    col.names = c("Age group", "n", "Adherent", "RR (per 5 points)",
+                  "Lower 95% CI", "Upper 95% CI", "P-value"),
+    caption = "Stratum-specific risk ratios for PHQ-9 total score by age group"
+  )
+
+# predicted probability of adherence across PHQ-9 total score by age group
+expand_grid(
+  phq_total = 0:16,
+  under21 = c(FALSE, TRUE)
+) |>
+  mutate(phq_total_5 = phq_total / 5) |>
+  mutate(pred = predict(age_int_model, newdata = pick(everything()), type = "response")) |>
+  mutate(age_group = if_else(under21, "Under 21", "21 and older")) |>
+  ggplot(aes(x = phq_total, y = pred, colour = age_group)) +
+  geom_line(linewidth = 1) +
+  scale_y_continuous(labels = scales::label_percent(), limits = c(0, 1)) +
+  labs(
+    title = "Predicted PrEP Adherence by PHQ-9 Total Score and Age",
+    x = "PHQ-9 total score",
+    y = "Predicted probability of adherence",
+    colour = "Age group"
+  )
+```
+
+#### 6.3 Summarizing Age as an Effect Modifier
+
+The interaction model estimated that the association between PHQ-9 total score and adherence was weaker among participants under 21 than among those aged 21 and older (interaction OR = 4.71, 95% CI: 1.05-25.31, Wald p = 0.053). Additional adjustment for education did not change this estimate (interaction OR = 4.64, 95% CI: 1.03-24.78, p = 0.055), so the age difference was not explained by differences in education.
+
+Modified Poisson regression gave the same pattern. Among participants aged 21 and older, each 5-point increase in PHQ-9 total score was associated with a 47% lower probability of adherence (RR = 0.53, 95% CI: 0.32-0.86, p = 0.011). Among participants under 21, there was no clear association (RR = 1.22, 95% CI: 0.64-2.36, p = 0.547). The predicted probability plot illustrates this difference: predicted adherence falls steeply with increasing PHQ-9 score among older participants but stays roughly flat among younger participants.
+
+This finding should be treated as exploratory. It was one of seven interactions tested and did not survive Holm correction; it rests on 33 and 24 participants; and scores among participants under 21 only ranged from 0 to 12, so the predicted curves at higher scores are extrapolations. It is nonetheless a plausible hypothesis for larger studies, given that Ouma et al. (2025) note that younger and older girls and women in Western Kenya have different HIV risk profiles and PrEP adherence patterns.
+
+## HIV Risk Exposures and Seven-Day PrEP Adherence
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(digits=4,
+        fig.width=9,
+        fig.height=9)
+
+library(tidyverse)
+
+source("./source/load_kenya_df.R")
+source("./source/clean_data.R")
+```
+
+```{r load and clean data, include=FALSE}
+
+prep_df = load_kenya_df() |> 
+  clean_data(rename_cols = TRUE)
+
+prep_adherence <- prep_df |>
+  filter(prep_use == 1L, !is.na(adherence_7d))
+```
+
+### 1. Analytic Sample
+
+We measured whether various HIV risk exposures were associated with 7 day PrEP adherence among young women in Western Kenya who reported having used PrEP. Adherence is defined as having used PrEP for at least five out of the past seven days. `r prep_df %>% filter(prep_use == 1) |> count() |> pull(n)` participants reported PrEP use. Of these, `r prep_df |> filter(prep_use == 1) %>% count(adherence_7d) |> filter(adherence_7d == 0) |> pull(n)` fell below the threshold and `r prep_df |> filter(prep_use == 1) %>% count(adherence_7d) |> filter(adherence_7d == 1) |> pull(n)` met the threshold. There was one missing adherence response, which was excluded from the analysis.
+
+```{r create summary histogram, fig.height = 5}
+prep_df |>
+  filter(prep_use == 1L) |>
+  mutate(
+    adherence_status = case_when(
+      adherence_7d == 1L ~ "Met threshold",
+      adherence_7d == 0L ~ "Below threshold",
+      is.na(adherence_7d) ~ "Missing"
+    ),
+    adherence_status = factor(
+      adherence_status,
+      levels = c("Met threshold", "Below threshold", "Missing")
+    )
+  ) |>
+  count(adherence_status) |>
+  ggplot(aes(x = adherence_status, y = n, fill = adherence_status)) +
+  geom_col(width = 0.7) +
+  geom_text(aes(label = n), vjust = -0.5, size = 4) +
+  scale_y_continuous(
+    limits = c(0, 40),
+    expand = expansion(mult = c(0, 0.02))
+  ) +
+  scale_fill_viridis_d(option = "D", begin = 0, end = 1, guide = "none") +
+  labs(
+    title = "Seven-day PrEP Adherence Among Reported Users",
+    x = NULL,
+    y = "Participants",
+    caption = "PrEP Adherence"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title = element_text(hjust = 0.5, face = "bold"),
+    panel.grid.major.x = element_blank(),
+    panel.grid.minor = element_blank()
+  )
+```
+
+### 2. Descriptive Analysis
+
+#### 2.1 Adherence by HIV Risk Exposure
+
+We pivot the exposure columns longer to easily compare.
+
+```{r pivot by exposure}
+exposure_vars <- c(
+  "transactional_sex",
+  "condomless_last_sex",
+  "multiple_partners",
+  "partner_age",
+  "partner_hiv_positive",
+  "perceived_hiv_risk",
+  "pep_past_month",
+  "sti_past_month",
+  "ipv_past_month"
+)
+
+adherence_by_exposure <- prep_adherence |>
+  select(adherence_7d, all_of(exposure_vars)) |>
+  pivot_longer(
+    cols = all_of(exposure_vars),
+    names_to = "exposure",
+    values_to = "response",
+    values_transform = list(response = as.character)
+  ) |>
+  drop_na(response) |>
+  group_by(exposure, response) |>
+  summarize(
+    n = n(),
+    n_adherent = sum(adherence_7d),
+    prop_adherent = mean(adherence_7d),
+    .groups = "drop"
+  )
+```
+
+#### 2.2 Adherence Proportions and 95% Confidence Intervals
+
+We make a group of plots to examine the relationship between prep use and various exposures.
+
+```{r create adherence plots}
+adherence_plot_data <- adherence_by_exposure |>
+  mutate(
+    ci = map2(n_adherent, n, \(events, total) {
+      binom.test(events, total) |>
+        broom::tidy() |>
+        select(conf.low, conf.high)
+    }),
+    response_label = case_when(
+      exposure == "condomless_last_sex" & response == "0" ~ "Used a condom",
+      exposure == "condomless_last_sex" & response == "1" ~ "Condomless",
+      response == "0" ~ "No",
+      response == "1" ~ "Yes",
+      TRUE ~ str_to_sentence(response)
+    ),
+    group_label = str_c(response_label, " (", n_adherent, "/", n, ")"),
+    exposure_label = str_to_sentence(str_replace_all(exposure, "_", " "))
+  ) |>
+  unnest(ci)
+
+ggplot(adherence_plot_data, aes(x = prop_adherent, y = group_label)) +
+  geom_segment(
+    aes(x = conf.low, xend = conf.high, yend = group_label),
+    color = "grey55",
+    linewidth = 0.8
+  ) +
+  geom_point(
+    aes(color = prop_adherent),
+    size = 3
+  ) +
+  facet_wrap(
+    vars(exposure_label),
+    scales = "free_y",
+    ncol = 2
+  ) +
+  scale_x_continuous(
+    labels = scales::label_percent(),
+    limits = c(0, 1),
+    breaks = seq(0, 1, by = 0.25)
+  ) +
+  scale_color_viridis_c(
+    option = "D",
+    begin = 0,
+    end = 0.9,
+    guide = "none"
+  ) +
+  labs(
+    title = "Seven-day PrEP Adherence by Participant Characteristics",
+    x = "Met adherence threshold",
+    y = NULL,
+    caption = "Lines show 95% binomial confidence intervals."
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title = element_text(hjust = 0.5, face = "bold"),
+    strip.text = element_text(face = "bold"),
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor = element_blank()
+  )
+```
+The largest difference was by reported transactional sex, although the 95% confidence interval extends to close to 50%. Adherence was lower among those who reported an STI diagnoses compared to those who did not. 
+
+### 3. Fisher’s Exact Tests
+
+#### 3.1 Transactional Sex and PrEP Adherence
+
+```{r}
+
+tx_chart = prep_adherence |>
+  group_by(transactional_sex) |>
+  summarize(
+    n = n(),
+    n_adherent = sum(adherence_7d),
+    pct_adherent = round(100 * mean(adherence_7d), 1),
+    .groups = "drop"
+  )
+
+knitr::kable(tx_chart)
+```
+
+Among participants who reported PrEP use and had a recorded adherence outcome, 0 of 6 who reported transactional sex met the seven day adherence threshold, compared to 24 of 51 (47.1%) who did not report transactional sex.
+
+#### 3.2 Tests Across Exposures and Holm Adjustment
+
+We use Fisher's exact test because several exposure groups were small. We also run the test against the other exposure groups, including a Holm adjustment to account for type 1 error.
+
+```{r}
+fisher_p <- function(exposure, data) {
+  data |>
+    select(all_of(exposure), adherence_7d) |>
+    table() |>
+    fisher.test() |>
+    broom::tidy() |>
+    pull(p.value)
+}
+
+fisher_results <- tibble(exposure = exposure_vars) |>
+  mutate(
+    p_value = purrr::map_dbl(exposure, fisher_p, data = prep_adherence),
+    p_holm = p.adjust(p_value, method = "holm")
+  ) |>
+  arrange(p_value)
+
+tx_p <- fisher_results |>
+  filter(exposure == "transactional_sex") |>
+  pull(p_value)
+
+fisher_results |>
+  transmute(
+    Exposure = str_to_sentence(str_replace_all(exposure, "_", " ")),
+    `Unadjusted p-value` = p_value,
+    `Holm-adjusted p-value` = p_holm
+  ) |>
+  knitr::kable(digits = 3)
+```
+The unadjusted Fisher's test gives us an unadjusted p-value of `r tx_p`, for transactional sex, the only statistically significant outcome. After performing a Holm adjustment to account for this, none of the risk factors are statistically significant after this adjustment.
+
 
 <center>
 ![](mental health.png){width=50%}
