@@ -15,7 +15,7 @@ Our team brings academic and professional interest in infectious disease epidemi
 <br>
 
 # Related Work
-* One study, *Effect of Depression on Adherence to Oral PrEP Among Men and Women in East Africa* conducted by [Velloza et al., 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6295199/), found a similar inverse relationship between probable depression and PrEP adherence, with stronger statistical evidence of an association. 
+* One study, *Effect of Depression on Adherence to Oral PrEP Among Men and Women in East Africa*, conducted by [Velloza et al., 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6295199/), found a similar inverse relationship between probable depression and PrEP adherence, with stronger statistical evidence of an association. 
 * One review condcuted by [Miller et al., 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8583073/) examined the relationship between depression and PrEP adherence, among other variables, among men who have sex with men in the U.S. 
   * Six studies found no association between PrEP adherence and depression, while six others found an association, including three qualitative studies. 
 * These mixed findings suggest that the relationship between depression and PrEP adherence remains inconclusive.
@@ -37,7 +37,7 @@ Our team initially set out to investigate the U.S. HIV treatment landscape using
 <br>
 
 <center>
-![](prep.png){width=33%}
+![](prep.png){width=30%}
 </center>
 
 <br>
@@ -46,7 +46,7 @@ Our team initially set out to investigate the U.S. HIV treatment landscape using
 # Data
 
 ## Source
-We obtained our data from Ouma et al. (2025), *Evaluation of depressive symptoms, HIV vulnerability and oral PrEP use and adherence among adolescent girls and young women in Western Kenya: a cross-sectional study*. [Data Dryad](https://datadryad.org/dataset/doi:10.5061/dryad.6q573n6b9).
+We obtained our data from Ouma et al. (2025), *Evaluation of depressive symptoms, HIV vulnerability and oral PrEP use and adherence among adolescent girls and young women in Western Kenya: A cross-sectional study* [Data Dryad](https://datadryad.org/dataset/doi:10.5061/dryad.6q573n6b9).
 
 This analysis uses cross-sectional survey data (N=300) published publicly on Dryad by Ouma & Graham, 2026. Participants were young women enrolled an randomized controlled trial at a study site in Western Kenya through the Kenya Medical Research Institute from 2023 to 2024.
 
@@ -54,7 +54,7 @@ This analysis uses cross-sectional survey data (N=300) published publicly on Dry
 The data was available as a CSV download.
 
 ## Cleaning
-We standardized column names with`janitor::clean-names`, and renamed certain column names for readability purposes(e.g. `risk` was renamed `perceived_hiv_risk`). String responses were cleaned, and corrected for consistency ("dont know" was turned to "don't know"). Binary (yes/no) responses were changed to 1 and 0 for analysis purposes. 
+We standardized column names with`janitor::clean-names`, and renamed certain column names for readability purposes (e.g., `risk` was renamed `perceived_hiv_risk`). String responses were cleaned, and corrected for consistency ("dont know" was turned to "don't know"). Binary (yes/no) responses were changed to 1 and 0 for analysis purposes. 
 
 <br>
 
@@ -964,7 +964,7 @@ Each PHQ-9 item was entered in its own unadjusted model. Items 1-9 are scored 0-
 - **Logistic regression** gives the odds ratio (OR) of adherence.
 - **Modified Poisson regression** (Poisson GLM with robust sandwich standard errors; Zou, 2004) gives the RR. Adherence is common here (24 of 57, 42%), so the OR overstates the RR, and the RR is easier to interpret.
 
-Holm adjustment accounts for the 10 tests in each approach. The functional difficulty question (phq_11) is not a symptom and is analysed separately in Section 4.
+Holm adjustment accounts for the 10 tests in each approach. The functional difficulty question (`phq_11`) is not a symptom and is analysed separately in Section 4.
 
 ```{r item_distributions, message=FALSE}
 # response distribution of every question in the analytical sample
@@ -1732,9 +1732,11 @@ The unadjusted Fisher's test gives us an unadjusted p-value of `r tx_p`, for tra
 
 <br>
 <br>
+<br>
 
 # Discussion
 Our team initially hypothesized that higher PHQ-9 scores would be associated with lower oral PrEP adherence. While the direction of our point estimates somewhat aligned with this expectation, there is not a clear-cut relationship based on this dataset. These findings reflect the broader mixed evidence documented in prior studies. For instance, Velloza et al. (2018) observed a significant inverse relationship between probable depression and oral PrEP adherence among men and women in East Africa, whereas the systematic review by Miller et al. (2021) found mixed results across studies, with half reporting an association between depression and PrEP adherence and half finding none. Our results reinforce that depressive symptoms alone may not fully explain PrEP adherence without accounting for sample precision and overlapping structural, relational, and behavioral barriers.
+
 Beyond our primary hypothesis, examining the Ouma & Graham (2026) dataset reveals important insights into where prevention gaps occur for young women in Western Kenya. Most notably, over four-fifths of the 300 surveyed participants were not using PrEP at all, indicating that initial PrEP uptake and ongoing retention represent a much larger barrier than daily adherence among active users alone. Additionally, descriptive trends show that interpersonal and economic vulnerabilities, such as transactional sex, tend to cluster alongside both depressive symptoms and non-adherence. These insights suggest that effective HIV prevention strategies for young women in this setting cannot focus on mental health or taking PrEP in isolation, but must address both upstream PrEP access and the broader social and economic stressors shaping daily adherence.
 
 ### Limitations
