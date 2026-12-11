@@ -391,7 +391,7 @@ interventions.</p>
 <h1>Related Work</h1>
 <ul>
 <li>One study, <em>Effect of Depression on Adherence to Oral PrEP Among
-Men and Women in East Africa</em> conducted by <a
+Men and Women in East Africa</em>, conducted by <a
 href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6295199/">Velloza et al.,
 2018</a>, found a similar inverse relationship between probable
 depression and PrEP adherence, with stronger statistical evidence of an
@@ -438,7 +438,7 @@ PHQ-9 total score ≥ 10) with PrEP adherence?</li>
 </ul>
 <p><br></p>
 <center>
-<img src="prep.png" style="width:33.0%" />
+<img src="prep.png" style="width:30.0%" />
 </center>
 <p><br> <br></p>
 </div>
@@ -448,8 +448,8 @@ PHQ-9 total score ≥ 10) with PrEP adherence?</li>
 <h2>Source</h2>
 <p>We obtained our data from Ouma et al. (2025), <em>Evaluation of
 depressive symptoms, HIV vulnerability and oral PrEP use and adherence
-among adolescent girls and young women in Western Kenya: a
-cross-sectional study</em>. <a
+among adolescent girls and young women in Western Kenya: A
+cross-sectional study</em> <a
 href="https://datadryad.org/dataset/doi:10.5061/dryad.6q573n6b9">Data
 Dryad</a>.</p>
 <p>This analysis uses cross-sectional survey data (N=300) published
@@ -465,12 +465,11 @@ Kenya through the Kenya Medical Research Institute from 2023 to
 <div id="cleaning" class="section level2">
 <h2>Cleaning</h2>
 <p>We standardized column names with<code>janitor::clean-names</code>,
-and renamed certain column names for readability
-purposes(e.g. <code>risk</code> was renamed
-<code>perceived_hiv_risk</code>). String responses were cleaned, and
-corrected for consistency (“dont know” was turned to “don’t know”).
-Binary (yes/no) responses were changed to 1 and 0 for analysis
-purposes.</p>
+and renamed certain column names for readability purposes (e.g.,
+<code>risk</code> was renamed <code>perceived_hiv_risk</code>). String
+responses were cleaned, and corrected for consistency (“dont know” was
+turned to “don’t know”). Binary (yes/no) responses were changed to 1 and
+0 for analysis purposes.</p>
 <p><br></p>
 </div>
 </div>
@@ -1888,8 +1887,8 @@ common here (24 of 57, 42%), so the OR overstates the RR, and the RR is
 easier to interpret.</li>
 </ul>
 <p>Holm adjustment accounts for the 10 tests in each approach. The
-functional difficulty question (phq_11) is not a symptom and is analysed
-separately in Section 4.</p>
+functional difficulty question (<code>phq_11</code>) is not a symptom
+and is analysed separately in Section 4.</p>
 <pre class="r"><code># response distribution of every question in the analytical sample
 phq_df |&gt;
   select(all_of(c(all_items, &quot;phq_11&quot;))) |&gt;
@@ -3700,7 +3699,7 @@ adjustment.</p>
 <center>
 <img src="mental%20health.png" style="width:60.0%" />
 </center>
-<p><br> <br></p>
+<p><br> <br> <br></p>
 </div>
 </div>
 </div>
@@ -3719,20 +3718,20 @@ found mixed results across studies, with half reporting an association
 between depression and PrEP adherence and half finding none. Our results
 reinforce that depressive symptoms alone may not fully explain PrEP
 adherence without accounting for sample precision and overlapping
-structural, relational, and behavioral barriers. Beyond our primary
-hypothesis, examining the Ouma &amp; Graham (2026) dataset reveals
-important insights into where prevention gaps occur for young women in
-Western Kenya. Most notably, over four-fifths of the 300 surveyed
-participants were not using PrEP at all, indicating that initial PrEP
-uptake and ongoing retention represent a much larger barrier than daily
-adherence among active users alone. Additionally, descriptive trends
-show that interpersonal and economic vulnerabilities, such as
-transactional sex, tend to cluster alongside both depressive symptoms
-and non-adherence. These insights suggest that effective HIV prevention
-strategies for young women in this setting cannot focus on mental health
-or taking PrEP in isolation, but must address both upstream PrEP access
-and the broader social and economic stressors shaping daily
-adherence.</p>
+structural, relational, and behavioral barriers.</p>
+<p>Beyond our primary hypothesis, examining the Ouma &amp; Graham (2026)
+dataset reveals important insights into where prevention gaps occur for
+young women in Western Kenya. Most notably, over four-fifths of the 300
+surveyed participants were not using PrEP at all, indicating that
+initial PrEP uptake and ongoing retention represent a much larger
+barrier than daily adherence among active users alone. Additionally,
+descriptive trends show that interpersonal and economic vulnerabilities,
+such as transactional sex, tend to cluster alongside both depressive
+symptoms and non-adherence. These insights suggest that effective HIV
+prevention strategies for young women in this setting cannot focus on
+mental health or taking PrEP in isolation, but must address both
+upstream PrEP access and the broader social and economic stressors
+shaping daily adherence.</p>
 <div id="limitations" class="section level3">
 <h3>Limitations</h3>
 <p>Several limitations should be considered when interpreting these
