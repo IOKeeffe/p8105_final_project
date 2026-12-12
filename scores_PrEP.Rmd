@@ -28,7 +28,7 @@ scale_fill_discrete = scale_fill_viridis_d
 ```
 
 # Methods
-Following Ouma et al. (2026), modified Poisson regression with robust standard errors was used to estimate risk ratios (RR). Because few participants were adherent (25 in the published study; 24 in our analytic sample), the published study did not model adherence. We report item-level and interaction models as exploratory, alongside logistic regression for comparison with our analysis of how moderate-to-severe depressive symptoms are associated with PrEP adherence in the past 7 days.
+Following Ouma & Graham (2026), modified Poisson regression with robust standard errors was used to estimate risk ratios (RR). Because few participants were adherent (25 in the published study; 24 in our analytic sample), the published study did not model adherence. We report item-level and interaction models as exploratory, alongside logistic regression for comparison with our analysis of how moderate-to-severe depressive symptoms are associated with PrEP adherence in the past 7 days.
 
 # 1. Analytic Sample
 
@@ -770,4 +770,4 @@ Across every way of measuring depressive symptoms, the estimates pointed in the 
 
 The association appeared to be concentrated among participants aged 21 and older (RR = 0.53 per 5 points, 95% CI: 0.32-0.86), but this interaction did not survive correction for multiple testing. Functional difficulty showed no clear association with adherence.
 
-These findings are consistent with Ouma et al. (2026) and with the EDA Section 1 results: there is a consistent but statistically inconclusive inverse relationship between depressive symptoms and PrEP adherence. Larger studies with objective adherence measures are needed to determine whether specific symptoms, such as fatigue, or specific groups, such as older AGYW, should be prioritised for mental health support within PrEP programmes.
+These findings are consistent with Ouma & Graham (2026) and with the EDA Section 1 results: there is a consistent but statistically inconclusive inverse relationship between depressive symptoms and PrEP adherence. Larger studies with objective adherence measures are needed to determine whether specific symptoms, such as fatigue, or specific groups, such as older AGYW, should be prioritised for mental health support within PrEP programmes.
