@@ -1,27 +1,26 @@
 {
-    "id": "87058CB1",
-    "path": "~/Desktop/P8015 Coding/Final Project/Final Project/data.Rmd",
-    "project_path": "data.Rmd",
+    "id": "A33D65CD",
+    "path": "~/Desktop/P8015 Coding/Final Project/Final Project/index.Rmd",
+    "project_path": "index.Rmd",
     "type": "r_markdown",
     "hash": "0",
     "contents": "",
     "dirty": false,
-    "created": 1797097501828.0,
+    "created": 1797102417972.0,
     "source_on_save": false,
     "relative_order": 3,
     "properties": {
-        "tempName": "Untitled1",
         "source_window_id": "",
         "Source": "Source",
-        "cursorPosition": "17,275",
-        "scrollLine": "0"
+        "cursorPosition": "45,114",
+        "scrollLine": "31"
     },
     "folds": "",
-    "lastKnownWriteTime": 1797024282,
+    "lastKnownWriteTime": 1797024310,
     "encoding": "UTF-8",
     "collab_server": "",
     "source_window": "",
-    "last_content_update": 1797024282,
+    "last_content_update": 1797024310,
     "read_only": false,
     "read_only_alternatives": []
 }

@@ -46,7 +46,8 @@ Our team initially set out to investigate the U.S. HIV treatment landscape using
 # Data
 
 ## Source
-We obtained our data from Ouma et al. (2025), *Evaluation of depressive symptoms, HIV vulnerability and oral PrEP use and adherence among adolescent girls and young women in Western Kenya: A cross-sectional study* [Data Dryad](https://datadryad.org/dataset/doi:10.5061/dryad.6q573n6b9).
+We obtained our data from Ouma and Graham (2025), *Evaluation of depressive symptoms, HIV vulnerability and oral PrEP use and adherence among adolescent girls and young women in Western Kenya: A cross-sectional study*.
+* [Data Dryad](https://datadryad.org/dataset/doi:10.5061/dryad.6q573n6b9).
 
 This analysis uses cross-sectional survey data (N=300) published publicly on Dryad by Ouma & Graham, 2026. Participants were young women enrolled an randomized controlled trial at a study site in Western Kenya through the Kenya Medical Research Institute from 2023 to 2024.
 
@@ -1740,7 +1741,7 @@ These findings indicate a negative relationship between depressive symptoms and 
 
 Our team initially hypothesized that higher PHQ-9 scores and moderate-to-severe depressive symptom status would be associated with lower PrEP adherence. While the direction of our point estimates somewhat aligned with this expectation, there is not a clear-cut relationship based on current literature. For instance, Velloza et al. (2018) observed a significant negative relationship between probable depression and oral PrEP adherence among men and women in East Africa, whereas the systematic review by Miller et al. (2021) found mixed results across studies, with half reporting an association between depression and PrEP adherence and half finding none. Our results reinforce the notion that depressive symptoms alone do not fully explain PrEP adherence without accounting for sample precision and overlapping structural, relational, and behavioral barriers.
 
-Looking closely at the Ouma and Graham (2026) dataset reveals an important insight into where HIV prevention gaps occur for young women in Western Kenya. Notably, more than four-fifths of the 300 surveyed participants were not using PrEP at all since their last clinic visit. This suggests that initial PrEP uptake and ongoing retention are a larger barrier than daily pill-taking among active PrEP users alone.
+Looking closely at the Ouma and Graham (2025) dataset reveals an important insight into where HIV prevention gaps occur for young women in Western Kenya. Notably, more than four-fifths of the 300 surveyed participants were not using PrEP at all since their last clinic visit. This suggests that initial PrEP uptake and ongoing retention are a larger barrier than daily pill-taking among active PrEP users alone.
 
 In the future, longitudinal studies could track how PrEP adherence fluctuates over time during periods of heightened psychological distress, as well as how individual resilience helps sustain consistent use. Clarifying these underlying pathways can inform tailored interventions, such as peer support networks, to better support retention. Building on this evidence, implementation science should evaluate integrated HIV prevention models that pair mental health care with strategies addressing upstream PrEP access, economic insecurity, and relationship dynamics among young women in Western Kenya. Ultimately, these insight could demonstrate that effective PrEP adherence strategies cannot focus on depressive symptoms in isolation, but must account for the broader social and structural realities shaping young women's lives.
 
