@@ -1,4 +1,0 @@
-"0",""
-"0","# Wilcoxon rank-sum test comparing total score distributions"
-"0","wilcox.test(phq_total ~ adherence, data = phq_df, exact = FALSE) |>"
-"0","  tidy()"

@@ -41,9 +41,9 @@ Our team initially set out to investigate the U.S. HIV treatment landscape using
 # Data
 
 ## Source
-We obtained our data from Ouma & Graham (2025), *Evaluation of depressive symptoms, HIV vulnerability and oral PrEP use and adherence among adolescent girls and young women in Western Kenya: A cross-sectional study*. [Data Dryad](https://datadryad.org/dataset/doi:10.5061/dryad.6q573n6b9).
+We obtained our data from Ouma & Graham (2026), *Evaluation of depressive symptoms, HIV vulnerability and oral PrEP use and adherence among adolescent girls and young women in Western Kenya: A cross-sectional study*. [Data Dryad](https://datadryad.org/dataset/doi:10.5061/dryad.6q573n6b9).
 
-This analysis uses cross-sectional survey data (N=300) published publicly on Dryad by Ouma & Graham, 2025. Participants were young women enrolled an randomized controlled trial at a study site in Western Kenya through the Kenya Medical Research Institute from 2023 to 2024.
+This analysis uses cross-sectional survey data (N=300) published publicly on Dryad by Ouma & Graham, 2026. Participants were young women enrolled an randomized controlled trial at a study site in Western Kenya through the Kenya Medical Research Institute from 2023 to 2024.
 
 ## Scraping Method
 The data was available as a CSV download.
@@ -1327,7 +1327,7 @@ total_results |>
   ) +
   theme(plot.title.position = "plot")
 
-# Fisher's exact test for moderate-to-severe status (replicating Ouma et al., 2025)
+# Fisher's exact test for moderate-to-severe status (replicating Ouma et al., 2026)
 dep_adh_table =
   phq_df |>
   with(table(depressiveb, adherence))
@@ -1344,7 +1344,7 @@ Higher PHQ-9 total scores were associated with lower PrEP adherence, although th
 
 The models for moderate-to-severe depressive symptom status reproduced Section 1 (unadjusted OR = 0.41, 95% CI: 0.06-1.98; adjusted OR = 0.35, 95% CI: 0.05-1.79). The corresponding risk ratios were 0.56 (95% CI: 0.16-1.92) unadjusted and 0.52 (95% CI: 0.14-1.86) adjusted: 25.0% (2 of 8) of participants with moderate-to-severe symptoms were adherent, compared with 44.9% (22 of 49) of those without.
 
-Fisher's exact test gave the same conclusion as the published study (p = 0.446 here versus p = 0.44 in Ouma et al., 2025). Moderate-to-severe symptoms were reported by 18.2% of non-adherent and 8.3% of adherent participants, close to the published 18.5% and 8.0%; the small difference reflects the exclusion of participant 50-008.
+Fisher's exact test gave the same conclusion as the published study (p = 0.446 here versus p = 0.44 in Ouma et al., 2026). Moderate-to-severe symptoms were reported by 18.2% of non-adherent and 8.3% of adherent participants, close to the published 18.5% and 8.0%; the small difference reflects the exclusion of participant 50-008.
 
 The forest plot shows that every estimate fell below 1, but every confidence interval crossed 1. Using the continuous total score produced much narrower confidence intervals than the binary status (RR 95% CI width 0.52-1.12 vs. 0.16-1.92), because it uses information from all 57 participants rather than contrasting only the 8 participants above the cut-off with everyone else. The continuous score therefore provides a more precise, but still inconclusive, estimate of the same inverse association.
 
@@ -1497,7 +1497,7 @@ The interaction model estimated that the association between PHQ-9 total score a
 
 Modified Poisson regression gave the same pattern. Among participants aged 21 and older, each 5-point increase in PHQ-9 total score was associated with a 47% lower probability of adherence (RR = 0.53, 95% CI: 0.32-0.86, p = 0.011). Among participants under 21, there was no clear association (RR = 1.22, 95% CI: 0.64-2.36, p = 0.547). The predicted probability plot illustrates this difference: predicted adherence falls steeply with increasing PHQ-9 score among older participants but stays roughly flat among younger participants.
 
-This finding should be treated as exploratory. It was one of seven interactions tested and did not survive Holm correction; it rests on 33 and 24 participants; and scores among participants under 21 only ranged from 0 to 12, so the predicted curves at higher scores are extrapolations. It is nonetheless a plausible hypothesis for larger studies, given that Ouma & Graham (2025) note that younger and older girls and women in Western Kenya have different HIV risk profiles and PrEP adherence patterns.
+This finding should be treated as exploratory. It was one of seven interactions tested and did not survive Holm correction; it rests on 33 and 24 participants; and scores among participants under 21 only ranged from 0 to 12, so the predicted curves at higher scores are extrapolations. It is nonetheless a plausible hypothesis for larger studies, given that Ouma & Graham (2026) note that younger and older girls and women in Western Kenya have different HIV risk profiles and PrEP adherence patterns.
 
 ## HIV Risk Exposures and Seven-Day PrEP Adherence
 
@@ -1735,7 +1735,7 @@ These findings indicate a negative relationship between depressive symptoms and 
 
 Our team initially hypothesized that higher PHQ-9 scores and moderate-to-severe depressive symptom status would be associated with lower PrEP adherence. While the direction of our point estimates somewhat aligned with this expectation, there is not a clear-cut relationship based on current literature. For instance, Velloza et al. (2018) observed a significant negative relationship between probable depression and oral PrEP adherence among men and women in East Africa, whereas the systematic review by Miller et al. (2021) found mixed results across studies, with half reporting an association between depression and PrEP adherence and half finding none. Our results reinforce the notion that depressive symptoms alone do not fully explain PrEP adherence without accounting for sample precision and overlapping structural, relational, and behavioral barriers.
 
-Looking closely at the Ouma & Graham (2025) dataset reveals an important insight into where HIV prevention gaps occur for young women in Western Kenya. Notably, more than four-fifths of the 300 surveyed participants were not using PrEP at all since their last clinic visit. This suggests that initial PrEP uptake and ongoing retention are a larger barrier than daily pill-taking among active PrEP users alone.
+Looking closely at the Ouma & Graham (2026) dataset reveals an important insight into where HIV prevention gaps occur for young women in Western Kenya. Notably, more than four-fifths of the 300 surveyed participants were not using PrEP at all since their last clinic visit. This suggests that initial PrEP uptake and ongoing retention are a larger barrier than daily pill-taking among active PrEP users alone.
 
 In the future, longitudinal studies could track how PrEP adherence fluctuates over time during periods of heightened psychological distress, as well as how individual resilience helps sustain consistent use. Clarifying these underlying pathways can inform tailored interventions, such as peer support networks, to better support retention. Building on this evidence, implementation science should evaluate integrated HIV prevention models that pair mental health care with strategies addressing upstream PrEP access, economic insecurity, and relationship dynamics among young women in Western Kenya. Ultimately, these insight could demonstrate that effective PrEP adherence strategies cannot focus on depressive symptoms in isolation, but must account for the broader social and structural realities shaping young women's lives.
 
