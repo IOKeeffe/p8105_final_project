@@ -11,7 +11,7 @@
 
 
 
-<title>PHQ-9 Item Scores and PrEP Adherence</title>
+<title>scores_PrEP</title>
 
 <script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
 <script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
@@ -368,11 +368,14 @@ div.tocify {
 
 
 
-<h1 class="title toc-ignore">PHQ-9 Item Scores and PrEP Adherence</h1>
 
 </div>
 
 
+<div id="phq-9-item-scores-and-prep-adherence" class="section level1">
+<h1>PHQ-9 Item Scores and PrEP Adherence</h1>
+<p>Amitra Hoq 2026-12-06</p>
+</div>
 <div id="methods" class="section level1">
 <h1>Methods</h1>
 <p>Following Ouma et al. (2025), modified Poisson regression with robust
@@ -436,8 +439,8 @@ phq_df |&gt;
 ##   &lt;lgl&gt;                   &lt;dbl&gt; &lt;int&gt;
 ## 1 FALSE                       0    49
 ## 2 TRUE                        1     8</code></pre>
-<div id="summarizing-the-analytic-sample" class="section level2">
-<h2>1.1 Summarizing the Analytic Sample</h2>
+<div id="summarizing-the-analytic-sample" class="section level3">
+<h3>Summarizing the Analytic Sample</h3>
 <p>The analytic sample comprised of 57 PrEP users with available 7-day
 adherence information, of whom 24 (42.1%) were adherent and 33 (57.9%)
 were not adherent. Two participants from the full dataset were not
@@ -473,7 +476,15 @@ phq_df |&gt;
   ) |&gt;
   knitr::kable(digits = 2, caption = &quot;PHQ-9 total score by 7-day PrEP adherence&quot;)</code></pre>
 <table>
-<caption>PHQ-9 total score by 7-day PrEP adherence</caption>
+<colgroup>
+<col width="27%" />
+<col width="7%" />
+<col width="15%" />
+<col width="12%" />
+<col width="18%" />
+<col width="9%" />
+<col width="9%" />
+</colgroup>
 <thead>
 <tr class="header">
 <th align="left">adherence_status</th>
@@ -506,13 +517,14 @@ phq_df |&gt;
 </tr>
 </tbody>
 </table>
+<p>PHQ-9 total score by 7-day PrEP adherence</p>
 <pre class="r"><code># Wilcoxon rank-sum test comparing total score distributions
 wilcox.test(phq_total ~ adherence, data = phq_df, exact = FALSE) |&gt;
   tidy()</code></pre>
 <pre><code>## # A tibble: 1 × 4
-##   statistic p.value method                           alternative
-##       &lt;dbl&gt;   &lt;dbl&gt; &lt;chr&gt;                            &lt;chr&gt;      
-## 1      472.   0.222 Wilcoxon rank sum test with con… two.sided</code></pre>
+##   statistic p.value method                                           alternative
+##       &lt;dbl&gt;   &lt;dbl&gt; &lt;chr&gt;                                            &lt;chr&gt;      
+## 1      472.   0.222 Wilcoxon rank sum test with continuity correcti… two.sided</code></pre>
 <pre class="r"><code># boxplot of PHQ-9 total score by adherence
 phq_df |&gt;
   mutate(adherence_status = if_else(adherence == 1, &quot;Adherent&quot;, &quot;Non-adherent&quot;)) |&gt;
@@ -527,11 +539,10 @@ phq_df |&gt;
     y = &quot;PHQ-9 total score (0-27)&quot;
   ) +
   theme(legend.position = &quot;none&quot;)</code></pre>
-<p><img src="scores_PrEP_files/figure-html/total_score_by_adherence-1.png" alt="" width="90%" /></p>
-</div>
+<p><img src="scores_PrEP_files/figure-gfm/total_score_by_adherence-1.png" alt="" width="90%" /></p>
 <div id="summarizing-the-total-score-distributions"
-class="section level2">
-<h2>2.2 Summarizing the Total Score Distributions</h2>
+class="section level3">
+<h3>Summarizing the Total Score Distributions</h3>
 <p>Non-adherent participants had higher PHQ-9 total scores than adherent
 participants (mean = 5.85, SD = 4.56 vs. mean 4.38, SD = 3.44; median 6
 vs. 4). However, the distributions overlapped, and the difference was
@@ -546,8 +557,9 @@ inverse dose-response relationship between depressive symptoms and
 adherence, although the higher severity bands contain very few
 participants.</p>
 </div>
+</div>
 <div id="item-level-scores-by-adherence-status" class="section level2">
-<h2>2.3 Item-Level Scores by Adherence Status</h2>
+<h2>2.2 Item-Level Scores by Adherence Status</h2>
 <pre class="r"><code># long format: one row per participant per item
 phq_long =
   phq_df |&gt;
@@ -585,12 +597,11 @@ item_summary |&gt;
     caption = &quot;PHQ-9 item scores by 7-day PrEP adherence&quot;
   )</code></pre>
 <table>
-<caption>PHQ-9 item scores by 7-day PrEP adherence</caption>
 <colgroup>
-<col width="32%" />
-<col width="12%" />
-<col width="16%" />
-<col width="17%" />
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
 <col width="20%" />
 </colgroup>
 <thead>
@@ -668,6 +679,7 @@ item_summary |&gt;
 </tr>
 </tbody>
 </table>
+<p>PHQ-9 item scores by 7-day PrEP adherence</p>
 <pre class="r"><code># dot plot of mean item scores
 item_summary |&gt;
   ggplot(aes(x = mean_score, y = item_label, colour = adherence_status)) +
@@ -680,10 +692,9 @@ item_summary |&gt;
     colour = NULL
   ) +
   theme(plot.title.position = &quot;plot&quot;)</code></pre>
-<p><img src="scores_PrEP_files/figure-html/item_scores_by_adherence-1.png" alt="" width="90%" /></p>
-</div>
-<div id="summarizing-item-level-scores" class="section level2">
-<h2>2.4 Summarizing Item-Level Scores</h2>
+<p><img src="scores_PrEP_files/figure-gfm/item_scores_by_adherence-1.png" alt="" width="90%" /></p>
+<div id="summarizing-item-level-scores" class="section level3">
+<h3>Summarizing Item-Level Scores</h3>
 <p>For seven of the nine PHQ-9 symptoms (items 1-7), non-adherent
 participants had higher mean scores than adherent participants, and for
 six of these they also endorsed the symptom (score of 1 or more) more
@@ -706,6 +717,7 @@ depressive symptoms and adherence may be driven more by somatic symptoms
 (energy, appetite, and sleep) than by mood symptoms.</p>
 </div>
 </div>
+</div>
 <div id="individual-phq-items-vs.-prep-adherence-phq_1-to-phq_10"
 class="section level1">
 <h1>3. Individual PHQ Items vs. PrEP Adherence (<code>phq_1</code> to
@@ -723,8 +735,8 @@ common here (24 of 57, 42%), so the OR overstates the RR, and the RR is
 easier to interpret.</li>
 </ul>
 <p>Holm adjustment accounts for the 10 tests in each approach. The
-functional difficulty question (<code>phq_11</code>) is not a symptom
-and is analysed separately in Section 4.</p>
+functional difficulty question (phq_11) is not a symptom and is analysed
+separately in Section 4.</p>
 <pre class="r"><code># response distribution of every question in the analytical sample
 phq_df |&gt;
   select(all_of(c(all_items, &quot;phq_11&quot;))) |&gt;
@@ -734,8 +746,6 @@ phq_df |&gt;
   arrange(as.numeric(str_remove(item, &quot;phq_&quot;))) |&gt;
   knitr::kable(caption = &quot;Response distribution of each PHQ question (PrEP users)&quot;)</code></pre>
 <table>
-<caption>Response distribution of each PHQ question (PrEP
-users)</caption>
 <thead>
 <tr class="header">
 <th align="left">item</th>
@@ -837,6 +847,7 @@ users)</caption>
 </tr>
 </tbody>
 </table>
+<p>Response distribution of each PHQ question (PrEP users)</p>
 <pre class="r"><code># robust (HC0 sandwich) standard errors for a Poisson GLM, written out so that
 # no extra packages are needed (gives the same result as sandwich::vcovHC(type = &quot;HC0&quot;))
 tidy_modified_poisson = function(model) {
@@ -918,16 +929,14 @@ item_results |&gt;
     caption = &quot;PrEP adherence by PHQ question (unadjusted; per 1-point increase for items 1-9, yes vs no for item 10)&quot;
   )</code></pre>
 <table style="width:100%;">
-<caption>PrEP adherence by PHQ question (unadjusted; per 1-point
-increase for items 1-9, yes vs no for item 10)</caption>
 <colgroup>
-<col width="40%" />
-<col width="15%" />
-<col width="7%" />
-<col width="6%" />
-<col width="15%" />
-<col width="7%" />
-<col width="6%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -1033,6 +1042,8 @@ increase for items 1-9, yes vs no for item 10)</caption>
 </tr>
 </tbody>
 </table>
+<p>PrEP adherence by PHQ question (unadjusted; per 1-point increase for
+items 1-9, yes vs no for item 10)</p>
 <pre class="r"><code># forest plot comparing OR and RR for each question
 item_results |&gt;
   ggplot(aes(x = estimate, y = item_label, colour = model)) +
@@ -1052,10 +1063,10 @@ item_results |&gt;
     colour = NULL
   ) +
   theme(plot.title.position = &quot;plot&quot;)</code></pre>
-<p><img src="scores_PrEP_files/figure-html/item_models-1.png" alt="" width="90%" /></p>
+<p><img src="scores_PrEP_files/figure-gfm/item_models-1.png" alt="" width="90%" /></p>
 <div id="summarizing-the-unadjusted-item-level-models"
-class="section level2">
-<h2>3.1 Summarizing the Unadjusted Item-Level Models</h2>
+class="section level3">
+<h3>Summarizing the Unadjusted Item-Level Models</h3>
 <p>No individual PHQ question was statistically significantly associated
 with 7-day oral PrEP adherence in unadjusted logistic or modified
 Poisson regression, before or after Holm correction. Consistent with the
@@ -1080,41 +1091,44 @@ difference in probability. Both methods agreed on the direction of every
 estimate.</p>
 </div>
 <div id="adjusted-item-level-models" class="section level2">
-<h2>3.2 Adjusted Item-Level Models</h2>
+<h2>3.1 Adjusted Item-Level Models</h2>
 <p>Each question was refitted with age (<code>under21</code>) and
 educational attainment (<code>educatb</code>), the same adjustment set
 as Section 1.</p>
 <pre class="r"><code># adjusted logistic regression: one model per question
-item_logistic_adj &lt;- map_dfr(all_items, \(item) {
-  glm(
-    reformulate(c(item, &quot;under21&quot;, &quot;educatb&quot;), response = &quot;adherence&quot;),
-    data = phq_df,
-    family = binomial(link = &quot;logit&quot;)
-  ) |&gt;
-    tidy(conf.int = TRUE, exponentiate = TRUE) |&gt;
-    filter(term == item)
-}) |&gt;
+item_logistic_adj =
+  map_dfr(all_items, \(item) {
+    glm(
+      reformulate(c(item, &quot;under21&quot;, &quot;educatb&quot;), response = &quot;adherence&quot;),
+      data = phq_df,
+      family = binomial(link = &quot;logit&quot;)
+    ) |&gt;
+      tidy(conf.int = TRUE, exponentiate = TRUE) |&gt;
+      filter(term == item)
+  }) |&gt;
   mutate(
     model = &quot;Logistic (OR)&quot;,
     p_holm = p.adjust(p.value, method = &quot;holm&quot;)
   )
 
 # adjusted modified Poisson regression: one model per question
-item_poisson_adj &lt;- map_dfr(all_items, \(item) {
-  glm(
-    reformulate(c(item, &quot;under21&quot;, &quot;educatb&quot;), response = &quot;adherence&quot;),
-    data = phq_df,
-    family = poisson(link = &quot;log&quot;)
-  ) |&gt;
-    tidy_modified_poisson() |&gt;
-    filter(term == item)
-}) |&gt;
+item_poisson_adj =
+  map_dfr(all_items, \(item) {
+    glm(
+      reformulate(c(item, &quot;under21&quot;, &quot;educatb&quot;), response = &quot;adherence&quot;),
+      data = phq_df,
+      family = poisson(link = &quot;log&quot;)
+    ) |&gt;
+      tidy_modified_poisson() |&gt;
+      filter(term == item)
+  }) |&gt;
   mutate(
     model = &quot;Modified Poisson (RR)&quot;,
     p_holm = p.adjust(p.value, method = &quot;holm&quot;)
   )
 
-item_results_adj &lt;- bind_rows(item_logistic_adj, item_poisson_adj) |&gt;
+item_results_adj =
+  bind_rows(item_logistic_adj, item_poisson_adj) |&gt;
   mutate(item_label = factor(phq_labels[term], levels = rev(phq_labels)))
 
 # adjusted table
@@ -1134,23 +1148,19 @@ item_results_adj |&gt;
   ) |&gt;
   knitr::kable(
     digits = 3,
-    col.names = c(
-      &quot;Question&quot;, &quot;aOR (95% CI)&quot;, &quot;P-value&quot;, &quot;Holm p&quot;,
-      &quot;aRR (95% CI)&quot;, &quot;P-value&quot;, &quot;Holm p&quot;
-    ),
+    col.names = c(&quot;Question&quot;, &quot;aOR (95% CI)&quot;, &quot;P-value&quot;, &quot;Holm p&quot;,
+                  &quot;aRR (95% CI)&quot;, &quot;P-value&quot;, &quot;Holm p&quot;),
     caption = &quot;PrEP adherence by PHQ question, adjusted for age and education&quot;
   )</code></pre>
 <table style="width:100%;">
-<caption>PrEP adherence by PHQ question, adjusted for age and
-education</caption>
 <colgroup>
-<col width="40%" />
-<col width="15%" />
-<col width="7%" />
-<col width="6%" />
-<col width="15%" />
-<col width="7%" />
-<col width="6%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -1256,6 +1266,7 @@ education</caption>
 </tr>
 </tbody>
 </table>
+<p>PrEP adherence by PHQ question, adjusted for age and education</p>
 <pre class="r"><code># comparing unadjusted and adjusted risk ratios
 bind_rows(
   item_poisson |&gt; mutate(adjustment = &quot;Unadjusted&quot;),
@@ -1275,24 +1286,17 @@ bind_rows(
   ) +
   geom_point(size = 2.5, position = position_dodge(width = 0.6)) +
   scale_x_log10() +
-  scale_colour_viridis_d(option = &quot;D&quot;, begin = 0.15, end = 0.85) +
   labs(
     title = &quot;Unadjusted and Adjusted Risk Ratios by PHQ Question&quot;,
     x = &quot;Risk Ratio (log scale)&quot;,
     y = NULL,
     colour = NULL
   ) +
-  theme_minimal(base_size = 12) +
-  theme(
-    plot.title = element_text(hjust = 0.5, face = &quot;bold&quot;),
-    plot.title.position = &quot;plot&quot;,
-    panel.grid.minor = element_blank()
-  )</code></pre>
-<p><img src="scores_PrEP_files/figure-html/item_models_adjusted-1.png" alt="" width="90%" /></p>
-</div>
+  theme(plot.title.position = &quot;plot&quot;)</code></pre>
+<p><img src="scores_PrEP_files/figure-gfm/item_models_adjusted-1.png" alt="" width="90%" /></p>
 <div id="summarizing-the-adjusted-item-level-models"
-class="section level2">
-<h2>3.3 Summarizing the Adjusted Item-Level Models</h2>
+class="section level3">
+<h3>Summarizing the Adjusted Item-Level Models</h3>
 <p>Adjustment for age and education changed the item-level estimates
 slightly, indicating little confounding by these variables. Tiredness or
 little energy (item 5) remained the strongest association (adjusted OR =
@@ -1313,10 +1317,10 @@ somatic symptoms showed the most consistent inverse association with
 adherence, but the evidence was not statistically conclusive.</p>
 </div>
 </div>
+</div>
 <div id="functional-difficulty-phq_11-and-prep-adherence"
 class="section level1">
-<h1>4. Functional Difficulty (<code>phq_11</code>) and PrEP
-Adherence</h1>
+<h1>4. Functional Difficulty (phq_11) and PrEP Adherence</h1>
 <p><code>phq_11</code> asks how difficult the problems on the form have
 made it to work, take care of things at home or get along with other
 people (0-4). It is not part of the PHQ-9 total. It was analysed as a
@@ -1341,7 +1345,6 @@ phq_df |&gt;
   ) |&gt;
   knitr::kable(caption = &quot;PrEP adherence by functional difficulty level&quot;)</code></pre>
 <table>
-<caption>PrEP adherence by functional difficulty level</caption>
 <thead>
 <tr class="header">
 <th align="right">phq_11</th>
@@ -1377,6 +1380,7 @@ phq_df |&gt;
 </tr>
 </tbody>
 </table>
+<p>PrEP adherence by functional difficulty level</p>
 <pre class="r"><code># model formulas
 difficulty_models = list(
   &quot;Per level (0-4)&quot; = adherence ~ phq_11,
@@ -1420,13 +1424,12 @@ left_join(
     caption = &quot;Functional difficulty and 7-day PrEP adherence&quot;
   )</code></pre>
 <table>
-<caption>Functional difficulty and 7-day PrEP adherence</caption>
 <colgroup>
-<col width="41%" />
-<col width="19%" />
-<col width="9%" />
-<col width="19%" />
-<col width="9%" />
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -1468,9 +1471,10 @@ left_join(
 </tr>
 </tbody>
 </table>
+<p>Functional difficulty and 7-day PrEP adherence</p>
 <div id="summarizing-functional-difficulty-and-prep-adherence"
-class="section level2">
-<h2>4.1 Summarizing Functional Difficulty and PrEP Adherence</h2>
+class="section level3">
+<h3>Summarizing Functional Difficulty and PrEP Adherence</h3>
 <p>Functional difficulty was not associated with PrEP adherence. Each
 one-level increase in difficulty was associated with an OR of 1.22 (95%
 CI: 0.71-2.13, p = 0.466) and an RR of 1.12 (95% CI: 0.83-1.51). Results
@@ -1536,17 +1540,15 @@ total_results |&gt;
                   &quot;Lower 95% CI&quot;, &quot;Upper 95% CI&quot;, &quot;P-value&quot;),
     caption = &quot;PHQ-9 total score and moderate-to-severe status: unadjusted and adjusted associations with PrEP adherence&quot;
   )</code></pre>
-<table>
-<caption>PHQ-9 total score and moderate-to-severe status: unadjusted and
-adjusted associations with PrEP adherence</caption>
+<table style="width:100%;">
 <colgroup>
-<col width="28%" />
-<col width="17%" />
-<col width="20%" />
-<col width="7%" />
-<col width="10%" />
-<col width="10%" />
-<col width="6%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -1634,6 +1636,8 @@ adjusted associations with PrEP adherence</caption>
 </tr>
 </tbody>
 </table>
+<p>PHQ-9 total score and moderate-to-severe status: unadjusted and
+adjusted associations with PrEP adherence</p>
 <pre class="r"><code># forest plot of total score and status estimates
 total_results |&gt;
   mutate(
@@ -1657,7 +1661,7 @@ total_results |&gt;
     colour = NULL
   ) +
   theme(plot.title.position = &quot;plot&quot;)</code></pre>
-<p><img src="scores_PrEP_files/figure-html/total_score_models-1.png" alt="" width="90%" /></p>
+<p><img src="scores_PrEP_files/figure-gfm/total_score_models-1.png" alt="" width="90%" /></p>
 <pre class="r"><code># Fisher&#39;s exact test for moderate-to-severe status (replicating Ouma et al., 2025)
 dep_adh_table =
   phq_df |&gt;
@@ -1671,14 +1675,14 @@ dep_adh_table</code></pre>
 <pre class="r"><code>fisher.test(dep_adh_table) |&gt;
   tidy()</code></pre>
 <pre><code>## # A tibble: 1 × 6
-##   estimate p.value conf.low conf.high method         alternative
-##      &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt; &lt;chr&gt;          &lt;chr&gt;      
-## 1    0.415   0.446   0.0374      2.63 Fisher&#39;s Exac… two.sided</code></pre>
+##   estimate p.value conf.low conf.high method                         alternative
+##      &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt; &lt;chr&gt;                          &lt;chr&gt;      
+## 1    0.415   0.446   0.0374      2.63 Fisher&#39;s Exact Test for Count… two.sided</code></pre>
 <div
 id="summarizing-the-total-score-and-depressive-symptom-status-models"
-class="section level2">
-<h2>5.1 Summarizing the Total Score and Depressive Symptom Status
-Models</h2>
+class="section level3">
+<h3>Summarizing the Total Score and Depressive Symptom Status
+Models</h3>
 <p>Higher PHQ-9 total scores were associated with lower PrEP adherence,
 although this association was not statistically significant. Each
 5-point increase in total score was associated with an OR of 0.64 (95%
@@ -1774,18 +1778,16 @@ em_results |&gt;
     caption = &quot;Stratum-specific associations between PHQ-9 total score and PrEP adherence&quot;
   )</code></pre>
 <table style="width:100%;">
-<caption>Stratum-specific associations between PHQ-9 total score and
-PrEP adherence</caption>
 <colgroup>
-<col width="21%" />
-<col width="10%" />
-<col width="2%" />
-<col width="7%" />
-<col width="14%" />
-<col width="10%" />
-<col width="10%" />
-<col width="16%" />
-<col width="5%" />
+<col width="11%" />
+<col width="11%" />
+<col width="11%" />
+<col width="11%" />
+<col width="11%" />
+<col width="11%" />
+<col width="11%" />
+<col width="11%" />
+<col width="11%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -1957,6 +1959,8 @@ PrEP adherence</caption>
 </tr>
 </tbody>
 </table>
+<p>Stratum-specific associations between PHQ-9 total score and PrEP
+adherence</p>
 <pre class="r"><code># forest plot of stratum-specific odds ratios
 em_results |&gt;
   mutate(
@@ -1977,9 +1981,9 @@ em_results |&gt;
     legend.position = &quot;none&quot;,
     plot.title.position = &quot;plot&quot;
   )</code></pre>
-<p><img src="scores_PrEP_files/figure-html/effect_modification-1.png" alt="" width="90%" /></p>
-<div id="summarizing-effect-modification" class="section level2">
-<h2>6.1 Summarizing Effect Modification</h2>
+<p><img src="scores_PrEP_files/figure-gfm/effect_modification-1.png" alt="" width="90%" /></p>
+<div id="summarizing-effect-modification" class="section level3">
+<h3>Summarizing Effect Modification</h3>
 <p>Age was the only characteristic for which the association between
 PHQ-9 total score and adherence differed significantly (interaction LRT
 p = 0.043). Among participants aged 21 and older (n = 33), each 5-point
@@ -1999,7 +2003,7 @@ participants reporting multiple partners (OR = 1.10, n = 13) and IPV (OR
 intervals.</p>
 </div>
 <div id="age-as-an-effect-modifier" class="section level2">
-<h2>6.2 Age as an Effect Modifier</h2>
+<h2>6.1 Age as an Effect Modifier</h2>
 <pre class="r"><code># interaction model for age
 age_int_model =
   glm(adherence ~ phq_total_5 * under21, data = phq_df, family = binomial(link = &quot;logit&quot;))
@@ -2007,16 +2011,15 @@ age_int_model =
 age_int_model |&gt;
   tidy(conf.int = TRUE, exponentiate = TRUE) |&gt;
   knitr::kable(digits = 3, caption = &quot;PHQ-9 total score x age interaction model&quot;)</code></pre>
-<table>
-<caption>PHQ-9 total score x age interaction model</caption>
+<table style="width:100%;">
 <colgroup>
-<col width="30%" />
-<col width="11%" />
-<col width="12%" />
-<col width="12%" />
-<col width="10%" />
-<col width="11%" />
-<col width="12%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -2068,21 +2071,20 @@ age_int_model |&gt;
 </tr>
 </tbody>
 </table>
+<p>PHQ-9 total score x age interaction model</p>
 <pre class="r"><code># interaction model additionally adjusted for education
 glm(adherence ~ phq_total_5 * under21 + educatb, data = phq_df, family = binomial(link = &quot;logit&quot;)) |&gt;
   tidy(conf.int = TRUE, exponentiate = TRUE) |&gt;
   knitr::kable(digits = 3, caption = &quot;PHQ-9 total score x age interaction model, adjusted for education&quot;)</code></pre>
-<table>
-<caption>PHQ-9 total score x age interaction model, adjusted for
-education</caption>
+<table style="width:100%;">
 <colgroup>
-<col width="30%" />
-<col width="11%" />
-<col width="12%" />
-<col width="12%" />
-<col width="10%" />
-<col width="11%" />
-<col width="12%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -2143,6 +2145,7 @@ education</caption>
 </tr>
 </tbody>
 </table>
+<p>PHQ-9 total score x age interaction model, adjusted for education</p>
 <pre class="r"><code># stratum-specific risk ratios by age group (modified Poisson)
 phq_df |&gt;
   mutate(age_group = if_else(under21, &quot;Under 21&quot;, &quot;21 and older&quot;)) |&gt;
@@ -2161,14 +2164,12 @@ phq_df |&gt;
                   &quot;Lower 95% CI&quot;, &quot;Upper 95% CI&quot;, &quot;P-value&quot;),
     caption = &quot;Stratum-specific risk ratios for PHQ-9 total score by age group&quot;
   )</code></pre>
-<table>
-<caption>Stratum-specific risk ratios for PHQ-9 total score by age
-group</caption>
+<table style="width:100%;">
 <colgroup>
 <col width="16%" />
-<col width="3%" />
+<col width="5%" />
 <col width="11%" />
-<col width="23%" />
+<col width="22%" />
 <col width="16%" />
 <col width="16%" />
 <col width="10%" />
@@ -2205,6 +2206,7 @@ group</caption>
 </tr>
 </tbody>
 </table>
+<p>Stratum-specific risk ratios for PHQ-9 total score by age group</p>
 <pre class="r"><code># predicted probability of adherence across PHQ-9 total score by age group
 expand_grid(
   phq_total = 0:16,
@@ -2222,10 +2224,9 @@ expand_grid(
     y = &quot;Predicted probability of adherence&quot;,
     colour = &quot;Age group&quot;
   )</code></pre>
-<p><img src="scores_PrEP_files/figure-html/age_interaction-1.png" alt="" width="90%" /></p>
-</div>
-<div id="summarizing-age-as-an-effect-modifier" class="section level2">
-<h2>6.3 Summarizing Age as an Effect Modifier</h2>
+<p><img src="scores_PrEP_files/figure-gfm/age_interaction-1.png" alt="" width="90%" /></p>
+<div id="summarizing-age-as-an-effect-modifier" class="section level3">
+<h3>Summarizing Age as an Effect Modifier</h3>
 <p>The interaction model estimated that the association between PHQ-9
 total score and adherence was weaker among participants under 21 than
 among those aged 21 and older (interaction OR = 4.71, 95% CI:
@@ -2249,6 +2250,7 @@ extrapolations. It is nonetheless a plausible hypothesis for larger
 studies, given that Ouma et al. (2025) note that younger and older girls
 and women in Western Kenya have different HIV risk profiles and PrEP
 adherence patterns.</p>
+</div>
 </div>
 </div>
 <div id="limitations" class="section level1">
