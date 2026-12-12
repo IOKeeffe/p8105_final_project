@@ -59,7 +59,7 @@ We standardized column names with`janitor::clean-names`, and renamed certain col
 
 <br>
 
-# Exploratory Data Analysis, Additional Analysis, and Associated Results
+# Exploratory Data Analysis, Additional Analysis, and Results
 
 ## Depression Symptom Status and PrEP Adherence
 
@@ -1745,13 +1745,14 @@ Looking closely at the Ouma & Graham (2025) dataset reveals an important insight
 
 In the future, longitudinal studies could track how PrEP adherence fluctuates over time during periods of heightened psychological distress, as well as how individual resilience helps sustain consistent use. Clarifying these underlying pathways can inform tailored interventions, such as peer support networks, to better support retention. Building on this evidence, implementation science should evaluate integrated HIV prevention models that pair mental health care with strategies addressing upstream PrEP access, economic insecurity, and relationship dynamics among young women in Western Kenya. Ultimately, these insight could demonstrate that effective PrEP adherence strategies cannot focus on depressive symptoms in isolation, but must account for the broader social and structural realities shaping young women's lives.
 
+
 ### Limitations
 
 Several limitations should be considered when interpreting these findings.
 
-1. __Small analytic sample:__ The analytic sample comprised `r prep_analysis_df |> nrow()` participants, 8 of whom were in the depressive symptom subgroup. Furthermore, only 2 participants in this group were classified as adherent. This limited sample size reduces the precision of the estimated associations, and restricts the number of covariates that can reasonably be included in an adjusted model.
+1. __Small analytic sample:__ The analytic sample was very small. This limited sample size reduces the precision of the estimated associations, and restricts the number of covariates that can reasonably be included in an adjusted model.
 
-  a. __Note to consider:__ Additionally, a data-quality discrepancy was identified in which one participant reported no PrEP use, but was classified as adherent. This observation was excluded from the primary analysis because the analytic sample was restricted to participants reporting PrEP use. A sensitivity analysis incorporating this additional observation was not conducted because the validity of its adherence classification could not be established. Including a participant with an uncertain adherence classification could have produced a methodologically inappropriate alternative analysis. Further investigation using the original study documentation would be necessary to determine whether such an analysis is justified.
+  a. __Note to consider:__ A data-quality discrepancy was identified in which one participant reported no PrEP use, but was classified as adherent. This observation was excluded from the primary analysis because the analytic sample was restricted to participants reporting PrEP use. A sensitivity analysis incorporating this additional observation was not conducted because the validity of its adherence classification could not be established. Including a participant with an uncertain adherence classification could have produced a methodologically inappropriate alternative analysis. Further investigation using the original study documentation would be necessary to determine whether such an analysis is justified.
     
 2. __Missing adherence information:__ Adherence information was missing for 242 (80.7%) of the original 300 participants. Consequently, the primary analysis was restricted to participants reporting PrEP use with available adherence information. This substantial missingness may have introduced selection bias if participants with and without available adherence information differed systematically in their depressive symptom status or other relevant characteristics.
 
