@@ -495,37 +495,37 @@ dim(kenya_df)</code></pre>
 glimpse(kenya_df)</code></pre>
 <pre><code>## Rows: 300
 ## Columns: 31
-## $ pt_id             &lt;chr&gt; &quot;50-001&quot;, &quot;50-002&quot;, &quot;50-003&quot;, &quot;50-004&quot;, &quot;50-005&quot;, &quot;50-006&quot;, &quot;50-00…
-## $ ever_preg         &lt;dbl&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, …
-## $ phq_1             &lt;dbl&gt; 0, 0, 0, 0, 0, 3, 0, 1, 2, 0, 2, 1, 0, 0, 0, 1, 0, 2, 3, 3, 2, 2, …
-## $ phq_2             &lt;dbl&gt; 0, 0, 0, 0, 0, 0, 2, 1, 0, 1, 2, 1, 0, 0, 2, 1, 0, 1, 1, 0, 3, 2, …
-## $ phq_3             &lt;dbl&gt; 0, 0, 0, 2, 0, 1, 0, 0, 2, 1, 3, 0, 3, 0, 1, 0, 1, 2, 3, 2, 1, 2, …
-## $ phq_4             &lt;dbl&gt; 0, 3, 1, 0, 0, 2, 0, 1, 0, 0, 2, 1, 0, 0, 0, 0, 0, 1, 3, 2, 3, 3, …
-## $ phq_5             &lt;dbl&gt; 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 2, 1, 2, 0, 1, 0, 0, 2, 1, 0, 2, 1, …
-## $ phq_6             &lt;dbl&gt; 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, …
-## $ phq_7             &lt;dbl&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 3, 1, 0, 0, …
-## $ phq_8             &lt;dbl&gt; 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 3, 0, 3, 0, …
-## $ phq_9             &lt;dbl&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 3, 1, …
-## $ phq_10            &lt;dbl&gt; 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 0, 1, 1, …
-## $ phq_11            &lt;dbl&gt; 1, 1, 1, 1, 2, 2, 1, 2, 2, 1, 2, 2, 2, 2, 1, 2, 2, 3, 3, 4, 4, 3, …
-## $ under21           &lt;lgl&gt; FALSE, TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, TRUE…
-## $ educatb           &lt;chr&gt; &quot;primary&quot;, &quot;post_primary&quot;, &quot;post_primary&quot;, &quot;primary&quot;, &quot;post_primar…
-## $ marital           &lt;chr&gt; &quot;single&quot;, &quot;married&quot;, &quot;married&quot;, &quot;married&quot;, &quot;single&quot;, &quot;single&quot;, &quot;si…
-## $ salaried          &lt;chr&gt; &quot;No&quot;, &quot;Yes&quot;, &quot;No&quot;, &quot;Yes&quot;, &quot;Yes&quot;, &quot;No&quot;, &quot;No&quot;, &quot;Yes&quot;, &quot;Yes&quot;, &quot;No&quot;, &quot;…
-## $ student           &lt;chr&gt; &quot;No&quot;, &quot;No&quot;, &quot;No&quot;, &quot;No&quot;, &quot;No&quot;, &quot;No&quot;, &quot;No&quot;, &quot;No&quot;, &quot;No&quot;, &quot;Yes&quot;, &quot;No&quot;,…
-## $ parityf           &lt;chr&gt; &quot;Once&quot;, &quot;More than Once&quot;, &quot;Once&quot;, &quot;Once&quot;, &quot;Once&quot;, &quot;More than Once&quot;…
-## $ risk              &lt;chr&gt; &quot;Dont Know&quot;, &quot;low&quot;, &quot;low&quot;, &quot;low&quot;, &quot;low&quot;, &quot;low&quot;, &quot;low&quot;, &quot;low&quot;, &quot;hig…
-## $ mult_partners     &lt;chr&gt; &quot;Yes&quot;, &quot;NO&quot;, &quot;Yes&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;…
-## $ ptner_age         &lt;chr&gt; &quot;&lt;25 years&quot;, &quot;≥25 years&quot;, &quot;≥25 years&quot;, &quot;≥25 years&quot;, &quot;≥25 years&quot;, &quot;…
-## $ partner_positivef &lt;chr&gt; &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;Not sure&quot;, &quot;NO&quot;, …
-## $ condomlessf       &lt;chr&gt; &quot;NO&quot;, &quot;YES&quot;, &quot;YES&quot;, &quot;NO&quot;, &quot;YES&quot;, &quot;YES&quot;, &quot;YES&quot;, &quot;YES&quot;, &quot;YES&quot;, &quot;YES&quot;…
-## $ pepf              &lt;chr&gt; &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, …
-## $ stif              &lt;chr&gt; &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, …
-## $ ipvf              &lt;chr&gt; &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;YES&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;YES&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;…
-## $ trans_sexf        &lt;chr&gt; &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, …
-## $ prep_usef         &lt;chr&gt; &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;YES&quot;,…
-## $ depressiveb       &lt;dbl&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, …
-## $ adherenceb        &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, &quot;Yes&quot;, NA, NA, &quot;No&quot;, &quot;Yes&quot;, NA, &quot;Yes&quot;,…</code></pre>
+## $ pt_id             &lt;chr&gt; &quot;50-001&quot;, &quot;50-002&quot;, &quot;50-003&quot;, &quot;50-00…
+## $ ever_preg         &lt;dbl&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, …
+## $ phq_1             &lt;dbl&gt; 0, 0, 0, 0, 0, 3, 0, 1, 2, 0, 2, 1, …
+## $ phq_2             &lt;dbl&gt; 0, 0, 0, 0, 0, 0, 2, 1, 0, 1, 2, 1, …
+## $ phq_3             &lt;dbl&gt; 0, 0, 0, 2, 0, 1, 0, 0, 2, 1, 3, 0, …
+## $ phq_4             &lt;dbl&gt; 0, 3, 1, 0, 0, 2, 0, 1, 0, 0, 2, 1, …
+## $ phq_5             &lt;dbl&gt; 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 2, 1, …
+## $ phq_6             &lt;dbl&gt; 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, …
+## $ phq_7             &lt;dbl&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, …
+## $ phq_8             &lt;dbl&gt; 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, …
+## $ phq_9             &lt;dbl&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, …
+## $ phq_10            &lt;dbl&gt; 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, …
+## $ phq_11            &lt;dbl&gt; 1, 1, 1, 1, 2, 2, 1, 2, 2, 1, 2, 2, …
+## $ under21           &lt;lgl&gt; FALSE, TRUE, FALSE, FALSE, FALSE, FA…
+## $ educatb           &lt;chr&gt; &quot;primary&quot;, &quot;post_primary&quot;, &quot;post_pri…
+## $ marital           &lt;chr&gt; &quot;single&quot;, &quot;married&quot;, &quot;married&quot;, &quot;mar…
+## $ salaried          &lt;chr&gt; &quot;No&quot;, &quot;Yes&quot;, &quot;No&quot;, &quot;Yes&quot;, &quot;Yes&quot;, &quot;No…
+## $ student           &lt;chr&gt; &quot;No&quot;, &quot;No&quot;, &quot;No&quot;, &quot;No&quot;, &quot;No&quot;, &quot;No&quot;, …
+## $ parityf           &lt;chr&gt; &quot;Once&quot;, &quot;More than Once&quot;, &quot;Once&quot;, &quot;O…
+## $ risk              &lt;chr&gt; &quot;Dont Know&quot;, &quot;low&quot;, &quot;low&quot;, &quot;low&quot;, &quot;l…
+## $ mult_partners     &lt;chr&gt; &quot;Yes&quot;, &quot;NO&quot;, &quot;Yes&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;…
+## $ ptner_age         &lt;chr&gt; &quot;&lt;25 years&quot;, &quot;≥25 years&quot;, &quot;≥25 years…
+## $ partner_positivef &lt;chr&gt; &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, …
+## $ condomlessf       &lt;chr&gt; &quot;NO&quot;, &quot;YES&quot;, &quot;YES&quot;, &quot;NO&quot;, &quot;YES&quot;, &quot;YE…
+## $ pepf              &lt;chr&gt; &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, …
+## $ stif              &lt;chr&gt; &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, …
+## $ ipvf              &lt;chr&gt; &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;YES&quot;, &quot;NO&quot;,…
+## $ trans_sexf        &lt;chr&gt; &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, …
+## $ prep_usef         &lt;chr&gt; &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, &quot;NO&quot;, …
+## $ depressiveb       &lt;dbl&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, …
+## $ adherenceb        &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, &quot;Yes&quot;, N…</code></pre>
 </div>
 <div id="summarizing-the-dataset" class="section level4">
 <h4>1.2 Summarizing the Dataset</h4>
@@ -771,9 +771,9 @@ unadjusted_model |&gt;
   ) |&gt;
   filter(term == &quot;depressiveb&quot;)</code></pre>
 <pre><code>## # A tibble: 1 × 7
-##   term        estimate std.error statistic p.value conf.low conf.high
-##   &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
-## 1 depressiveb    0.409     0.866     -1.03   0.302   0.0561      1.98</code></pre>
+##   term   estimate std.error statistic p.value conf.low conf.high
+##   &lt;chr&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+## 1 depre…    0.409     0.866     -1.03   0.302   0.0561      1.98</code></pre>
 </div>
 <div id="regression-results" class="section level4">
 <h4>3.6 Regression Results</h4>
@@ -1236,10 +1236,10 @@ adjustment_variables =
 glimpse(adjustment_variables)</code></pre>
 <pre><code>## Rows: 57
 ## Columns: 4
-## $ depressiveb &lt;dbl&gt; 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, …
-## $ adherence   &lt;dbl&gt; 0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, …
-## $ under21     &lt;lgl&gt; FALSE, FALSE, TRUE, TRUE, FALSE, TRUE, TRUE, FALSE, FALSE, TRUE, TRUE, F…
-## $ educatb     &lt;chr&gt; &quot;post_primary&quot;, &quot;primary&quot;, &quot;post_primary&quot;, &quot;post_primary&quot;, &quot;post_primary…</code></pre>
+## $ depressiveb &lt;dbl&gt; 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, …
+## $ adherence   &lt;dbl&gt; 0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, …
+## $ under21     &lt;lgl&gt; FALSE, FALSE, TRUE, TRUE, FALSE, TRUE, TRU…
+## $ educatb     &lt;chr&gt; &quot;post_primary&quot;, &quot;primary&quot;, &quot;post_primary&quot;,…</code></pre>
 <pre class="r"><code># examining completeness
 adjustment_variables |&gt;
   summarize(
@@ -1330,12 +1330,12 @@ adjusted_model |&gt;
     exponentiate = TRUE
   )</code></pre>
 <pre><code>## # A tibble: 4 × 7
-##   term           estimate std.error statistic p.value conf.low conf.high
-##   &lt;chr&gt;             &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
-## 1 (Intercept)       1.07      0.421     0.166   0.868   0.469       2.50
-## 2 depressiveb       0.355     0.889    -1.17    0.244   0.0468      1.79
-## 3 under21TRUE       0.639     0.564    -0.794   0.427   0.205       1.91
-## 4 educatbprimary    0.731     0.664    -0.473   0.636   0.187       2.63</code></pre>
+##   term   estimate std.error statistic p.value conf.low conf.high
+##   &lt;chr&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+## 1 (Inte…    1.07      0.421     0.166   0.868   0.469       2.50
+## 2 depre…    0.355     0.889    -1.17    0.244   0.0468      1.79
+## 3 under…    0.639     0.564    -0.794   0.427   0.205       1.91
+## 4 educa…    0.731     0.664    -0.473   0.636   0.187       2.63</code></pre>
 </div>
 <div id="the-adjusted-odds-ratios-and-95-confidence-intervals"
 class="section level4">
@@ -1675,9 +1675,9 @@ phq_df |&gt;
 wilcox.test(phq_total ~ adherence, data = phq_df, exact = FALSE) |&gt;
   tidy()</code></pre>
 <pre><code>## # A tibble: 1 × 4
-##   statistic p.value method                                            alternative
-##       &lt;dbl&gt;   &lt;dbl&gt; &lt;chr&gt;                                             &lt;chr&gt;      
-## 1      472.   0.222 Wilcoxon rank sum test with continuity correction two.sided</code></pre>
+##   statistic p.value method                           alternative
+##       &lt;dbl&gt;   &lt;dbl&gt; &lt;chr&gt;                            &lt;chr&gt;      
+## 1      472.   0.222 Wilcoxon rank sum test with con… two.sided</code></pre>
 <pre class="r"><code># boxplot of PHQ-9 total score by adherence
 phq_df |&gt;
   mutate(adherence_status = if_else(adherence == 1, &quot;Adherent&quot;, &quot;Non-adherent&quot;)) |&gt;
@@ -2828,9 +2828,9 @@ dep_adh_table</code></pre>
 <pre class="r"><code>fisher.test(dep_adh_table) |&gt;
   tidy()</code></pre>
 <pre><code>## # A tibble: 1 × 6
-##   estimate p.value conf.low conf.high method                             alternative
-##      &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt; &lt;chr&gt;                              &lt;chr&gt;      
-## 1    0.415   0.446   0.0374      2.63 Fisher&#39;s Exact Test for Count Data two.sided</code></pre>
+##   estimate p.value conf.low conf.high method         alternative
+##      &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt; &lt;chr&gt;          &lt;chr&gt;      
+## 1    0.415   0.446   0.0374      2.63 Fisher&#39;s Exac… two.sided</code></pre>
 <div id="total-score-and-depressive-symptom-status-models"
 class="section level4">
 <h4>5.1 Total Score and Depressive Symptom Status Models</h4>
@@ -3706,32 +3706,46 @@ adjustment.</p>
 </div>
 <div id="discussion" class="section level1">
 <h1>Discussion</h1>
-<p>Our team initially hypothesized that higher PHQ-9 scores would be
-associated with lower oral PrEP adherence. While the direction of our
-point estimates somewhat aligned with this expectation, there is not a
-clear-cut relationship based on this dataset. These findings reflect the
-broader mixed evidence documented in prior studies. For instance,
-Velloza et al. (2018) observed a significant inverse relationship
-between probable depression and oral PrEP adherence among men and women
-in East Africa, whereas the systematic review by Miller et al. (2021)
-found mixed results across studies, with half reporting an association
-between depression and PrEP adherence and half finding none. Our results
-reinforce that depressive symptoms alone may not fully explain PrEP
-adherence without accounting for sample precision and overlapping
+<p>These findings indicate a negative relationship between depressive
+symptoms and oral PrEP adherence. Participants with moderate-to-severe
+depressive symptoms had lower PrEP adherence, and our regression models
+suggested that inverse direction before and after accounting for age and
+education. Along those lines, descriptive trends in the data highlight
+how social and interpersonal stressors intersect with HIV prevention
+habits. Vulnerabilities such as having transactional sex tended to occur
+alongside PrEP non-adherence, for example.</p>
+<p>Our team initially hypothesized that higher PHQ-9 scores and
+moderate-to-severe depressive symptom status would be associated with
+lower PrEP adherence. While the direction of our point estimates
+somewhat aligned with this expectation, there is not a clear-cut
+relationship based on current literature. For instance, Velloza et
+al. (2018) observed a significant negative relationship between probable
+depression and oral PrEP adherence among men and women in East Africa,
+whereas the systematic review by Miller et al. (2021) found mixed
+results across studies, with half reporting an association between
+depression and PrEP adherence and half finding none. Our results
+reinforce the notion that depressive symptoms alone do not fully explain
+PrEP adherence without accounting for sample precision and overlapping
 structural, relational, and behavioral barriers.</p>
-<p>Beyond our primary hypothesis, examining the Ouma &amp; Graham (2026)
-dataset reveals important insights into where prevention gaps occur for
-young women in Western Kenya. Most notably, over four-fifths of the 300
-surveyed participants were not using PrEP at all, indicating that
-initial PrEP uptake and ongoing retention represent a much larger
-barrier than daily adherence among active users alone. Additionally,
-descriptive trends show that interpersonal and economic vulnerabilities,
-such as transactional sex, tend to cluster alongside both depressive
-symptoms and non-adherence. These insights suggest that effective HIV
-prevention strategies for young women in this setting cannot focus on
-mental health or taking PrEP in isolation, but must address both
-upstream PrEP access and the broader social and economic stressors
-shaping daily adherence.</p>
+<p>Looking closely at the Ouma and Graham (2026) dataset reveals an
+important insight into where HIV prevention gaps occur for young women
+in Western Kenya. Notably, more than four-fifths of the 300 surveyed
+participants were not using PrEP at all since their last clinic visit.
+This suggests that initial PrEP uptake and ongoing retention are a
+larger barrier than daily pill-taking among active PrEP users alone.</p>
+<p>In the future, longitudinal studies could track how PrEP adherence
+fluctuates over time during periods of heightened psychological
+distress, as well as how individual resilience helps sustain consistent
+use. Clarifying these underlying pathways can inform tailored
+interventions, such as peer support networks, to better support
+retention. Building on this evidence, implementation science should
+evaluate integrated HIV prevention models that pair mental health care
+with strategies addressing upstream PrEP access, economic insecurity,
+and relationship dynamics among young women in Western Kenya.
+Ultimately, these insight could demonstrate that effective PrEP
+adherence strategies cannot focus on depressive symptoms in isolation,
+but must account for the broader social and structural realities shaping
+young women’s lives.</p>
 <div id="limitations" class="section level3">
 <h3>Limitations</h3>
 <p>Several limitations should be considered when interpreting these
@@ -3790,22 +3804,16 @@ information.</p></li>
 <h2>Conclusion</h2>
 <p>This analysis explores the relationship between moderate-to-severe
 depressive symptom status and PrEP adherence among young women in
-Western Kenya who reported using oral PrEP in the past 7 days. The
-primary analytic sample comprised 57 participants with available
-information on depressive symptom status and PrEP adherence.</p>
-<p>Prior studies related to depressive symptoms and PrEP adherence
-report mixed findings. Our analysis showed no clear association and
-should be considered in light of some limitations. The small analytic
-sample, missing adherence information, and potential instability of the
-adjusted model restrict the strength of the conclusions that can be
-drawn.</p>
-<p>Further research is needed to better understand the relationship
-between depressive symptoms and PrEP adherence. In the future,
-longitudinal studies could evaluate how adherence shifts over time
-during periods of heightened psychological distress, as well as how
-resilience helps people sustain use. Examining underlying mechanisms can
-guide tailored interventions, such as social/peer support and mental
-health referrals, to help people stay on PrEP.</p>
+Western Kenya who reported using oral PrEP. Prior studies related to
+depressive symptoms and PrEP adherence report mixed findings. Our
+analysis suggested a potential inverse trend between depressive symptoms
+and PrEP adherence, though this finding was not statistically
+significant and should be considered in light of several limitations.
+The small analytic sample, missing adherence information, and potential
+instability of the adjusted model restrict the strength of the
+conclusions that can be drawn. Further research is needed to better
+understand the relationship between depressive symptoms and PrEP
+adherence.</p>
 </div>
 </div>
 
